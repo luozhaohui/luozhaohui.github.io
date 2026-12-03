@@ -9,28 +9,77 @@
   </url>
   
   <url>
-    <loc>https://luozhaohui.github.io/post/2026/2026-05-04-analysis-thinking/</loc>
-    <lastmod>2026-05-04T20:00:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://luozhaohui.github.io/categories/</loc>
-    <lastmod>2026-05-04T20:00:00+08:00</lastmod>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
     <loc>https://luozhaohui.github.io/post/</loc>
-    <lastmod>2026-05-04T20:00:00+08:00</lastmod>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
     <loc>https://luozhaohui.github.io/tags/</loc>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/post/2026/2026-12-02-getting-along-with-ai/</loc>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/tags/%E7%AE%A1%E7%90%86/</loc>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/tags/%E6%95%99%E8%82%B2/</loc>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/tags/%E7%A7%91%E6%8A%80/</loc>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/</loc>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</loc>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/categories/%E6%9D%82%E8%B0%88/</loc>
+    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/post/2026/2026-05-04-analysis-thinking/</loc>
     <lastmod>2026-05-04T20:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -66,13 +115,6 @@
   
   <url>
     <loc>https://luozhaohui.github.io/tags/%E7%BB%8F%E6%B5%8E/</loc>
-    <lastmod>2026-05-04T20:00:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://luozhaohui.github.io/</loc>
     <lastmod>2026-05-04T20:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -401,13 +443,6 @@
   </url>
   
   <url>
-    <loc>https://luozhaohui.github.io/tags/%E7%A7%91%E6%8A%80/</loc>
-    <lastmod>2025-06-07T11:14:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://luozhaohui.github.io/tags/%E9%87%8F%E5%AD%90%E7%90%86%E8%AE%BA/</loc>
     <lastmod>2025-06-07T11:14:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -464,21 +499,7 @@
   </url>
   
   <url>
-    <loc>https://luozhaohui.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</loc>
-    <lastmod>2025-03-15T22:14:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://luozhaohui.github.io/post/2025/2025-03-15-history-of-ai/</loc>
-    <lastmod>2025-03-15T22:14:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://luozhaohui.github.io/categories/%E6%9D%82%E8%B0%88/</loc>
     <lastmod>2025-03-15T22:14:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -500,13 +521,6 @@
   
   <url>
     <loc>https://luozhaohui.github.io/categories/%E6%8A%80%E8%89%BA/</loc>
-    <lastmod>2025-01-05T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://luozhaohui.github.io/tags/%E6%95%99%E8%82%B2/</loc>
     <lastmod>2025-01-05T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

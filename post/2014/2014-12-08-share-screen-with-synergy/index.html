@@ -39,7 +39,7 @@
 
 
 
-<meta name="generator" content="Hugo 0.158.0" />
+<meta name="generator" content="Hugo 0.149.0" />
 
 
 <link rel="canonical" href="https://luozhaohui.github.io/post/2014/2014-12-08-share-screen-with-synergy/" />
@@ -60,7 +60,7 @@
 
 
 
-<link rel="stylesheet" href="/sass/jane.min.6a399a5e27a909b782486a19123d9ed033b125ce4333aa0c3a047bd40dc1a543.css" integrity="sha256-ajmaXiepCbeCSGoZEj2e0DOxJc5DM6oMOgR71A3BpUM=" media="screen" crossorigin="anonymous">
+<link rel="stylesheet" href="/sass/jane.min.5b437cf6e65c813281321deb964e207ce17ae80e1ff41125c4285826ea7ea0ef.css" integrity="sha256-W0N89uZcgTKBMh3rlk4gfOF66A4f9BElxChYJup&#43;oO8=" media="screen" crossorigin="anonymous">
 
 
 
@@ -414,16 +414,16 @@ Mac 版 QuickSynergy 界面比 Ubuntu 版要简洁一些，启动 QuickSynergy�
 由于 Mac 机键盘与非 Mac 机键盘的物理按键不同，所以在 Ubuntu 机器上的 Ctrl + C 并不能在 Mac 系统上产生同样的效果，这就需要在 Synergy 的配置文件中添加按键映射关系。首先关闭 Ubuntu 系统上的 QuickSynergy（每次启动 QuickSynergy 都会重新生成新的 synergy.conf），再在作为服务器的机器上的 terminal 中输入命令：</p>
 </li>
 </ol>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>gedit ~/.quicksynergy/synergy.conf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>gedit ~/.quicksynergy/synergy.conf
 </span></span></code></pre></div><p>打开 synergy.conf，修改其内容如下：
 <code>xml section: screens kesalin-ubuntu: kesalin-iMac: ctrl = meta meta = ctrl alt = alt super = super end section: links kesalin-ubuntu: left = kesalin-iMac kesalin-iMac: right = kesalin-ubuntu end </code></p>
 <p>然后在 terminal 上输入命令：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/bin/synergys -c ~/.quicksynergy/synergy.conf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/bin/synergys -c ~/.quicksynergy/synergy.conf
 </span></span></code></pre></div><p>根据特定配置启动 synergys 服务端，就可以实现按键映射了。</p>
 <p>为了避免每次启动系统之后都需要敲入上面的启动命令，可以在 Ubuntu 的启动项中添加上面的命令：点击 Perference-&gt;Startup Applications Perferences-&gt;Add，在 command 栏输入：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/bin/synergys -c ~/.quicksynergy/synergy.conf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/bin/synergys -c ~/.quicksynergy/synergy.conf
 </span></span></code></pre></div><p>即可。注意由于每次启动 QuickSynergy 都会重新生成新的 synergy.conf 覆盖我们修改好的配置文件，所以最好将修改好的 synergy.conf 拷贝备份为 synergy-keymap.conf，然后使用命令：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/bin/synergys -c ~/.quicksynergy/synergy-keymap.conf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/usr/bin/synergys -c ~/.quicksynergy/synergy-keymap.conf
 </span></span></code></pre></div><p>作为自启动命令。</p>
 <h2 id="参考链接">参考链接</h2>
 <p><a href="https://help.ubuntu.com/community/SynergyHowto">SynergyHowto</a><br>
@@ -654,7 +654,7 @@ Mac 版 QuickSynergy 界面比 Ubuntu 版要简洁一些，启动 QuickSynergy�
 
 
 
-<script type="text/javascript" src="/js/main.f62f0fcbd973595351eeeefb324854b3665e976c1f8c192d43ae9de750f8fd10.js" integrity="sha256-9i8Py9lzWVNR7u77MkhUs2Zel2wfjBktQ66d51D4/RA=" crossorigin="anonymous"></script>
+<script type="text/javascript" src="/js/main.9766ae69c589e7b8f1abb68f0b8b07f77558b3c14a8fea8a36648c86d9244f73.js" integrity="sha256-l2auacWJ57jxq7aPC4sH93VYs8FKj&#43;qKNmSMhtkkT3M=" crossorigin="anonymous"></script>
 
 
 
