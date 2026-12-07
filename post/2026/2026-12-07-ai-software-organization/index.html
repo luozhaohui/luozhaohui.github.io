@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html
+  lang="zh-cn"
+  itemscope
+  itemtype="http://schema.org/WebPage"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>
+          AI 将如何重构软件公司的组织形态？ - 飘飘白云：所读，所观，所思
+        </title>
+    
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes"/>
+
+<meta name="MobileOptimized" content="width"/>
+<meta name="HandheldFriendly" content="true"/>
+
+
+<meta name="applicable-device" content="pc,mobile">
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="author" content="飘飘白云" /><meta name="description" content="当 AI 提高软件研发的执行速度，软件公司该如何分工、决策和培养人才？从科技公司的实践出发，讨论研发流程和组织结构的变化。" />
+
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.149.0" />
+
+
+<link rel="canonical" href="https://luozhaohui.github.io/post/2026/2026-12-07-ai-software-organization/" />
+
+
+
+
+
+<link rel="icon" href="/image/favicon.png" />
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/sass/jane.min.5b437cf6e65c813281321deb964e207ce17ae80e1ff41125c4285826ea7ea0ef.css" integrity="sha256-W0N89uZcgTKBMh3rlk4gfOF66A4f9BElxChYJup&#43;oO8=" media="screen" crossorigin="anonymous">
+
+
+
+
+
+
+
+<meta property="og:url" content="https://luozhaohui.github.io/post/2026/2026-12-07-ai-software-organization/">
+  <meta property="og:site_name" content="飘飘白云：所读，所观，所思">
+  <meta property="og:title" content="AI 将如何重构软件公司的组织形态？">
+  <meta property="og:description" content="当 AI 提高软件研发的执行速度，软件公司该如何分工、决策和培养人才？从科技公司的实践出发，讨论研发流程和组织结构的变化。">
+  <meta property="og:locale" content="zh_cn">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-07T00:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-07T00:00:00+08:00">
+    <meta property="article:tag" content="科技">
+    <meta property="article:tag" content="人工智能">
+    <meta property="article:tag" content="管理">
+
+  <meta itemprop="name" content="AI 将如何重构软件公司的组织形态？">
+  <meta itemprop="description" content="当 AI 提高软件研发的执行速度，软件公司该如何分工、决策和培养人才？从科技公司的实践出发，讨论研发流程和组织结构的变化。">
+  <meta itemprop="datePublished" content="2026-12-07T00:00:00+08:00">
+  <meta itemprop="dateModified" content="2026-12-07T00:00:00+08:00">
+  <meta itemprop="wordCount" content="7754">
+  <meta itemprop="keywords" content="科技,人工智能,管理">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI 将如何重构软件公司的组织形态？">
+  <meta name="twitter:description" content="当 AI 提高软件研发的执行速度，软件公司该如何分工、决策和培养人才？从科技公司的实践出发，讨论研发流程和组织结构的变化。">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+  </head>
+  <body>
+    <div id="back-to-top"></div>
+
+    <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="/" class="logo">飘飘白云：所读，所观，所思</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/">首页</a>
+          
+        
+      </li><li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/post/">归档</a>
+          
+        
+      </li><li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/tags/">标签</a>
+          
+        
+      </li><li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/categories/">分类</a>
+          
+        
+      </li><li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/about/">关于</a>
+          
+        
+      </li><li class="mobile-menu-item">
+        
+          
+          <div class="mobile-menu-parent">
+            <span class="mobile-submenu-open"></span>
+            <a href="https://luozhaohui.github.io/">
+              读书如抽丝
+            </a>
+          </div>
+          <ul class="mobile-submenu-list">
+            
+              <li>
+                <a href="https://luozhaohui.github.io/book/recommend/">推荐书籍</a>
+              </li>
+            
+              <li>
+                <a href="https://luozhaohui.github.io/book/mindset/">心智成长</a>
+              </li>
+            
+              <li>
+                <a href="https://luozhaohui.github.io/post/taoyuanming/2025-11-22-index/">陶渊明</a>
+              </li>
+            
+              <li>
+                <a href="https://luozhaohui.github.io/post/taoyuanming/2025-11-22-chronicle/">陶渊明年谱与接受史</a>
+              </li>
+            
+              <li>
+                <a href="https://luozhaohui.github.io/post/annual-reading/annual-readings/">历年阅读</a>
+              </li>
+            
+          </ul>
+        
+      </li>
+    
+
+    
+  </ul>
+</nav>
+
+
+    
+
+    
+
+    
+
+
+    <header id="header" class="header">
+      <div class="logo-wrapper">
+  <a href="/" class="logo">
+    
+      飘飘白云：所读，所观，所思
+    
+  </a>
+</div>
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/">首页</a>
+          
+
+        
+
+      </li>
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/post/">归档</a>
+          
+
+        
+
+      </li>
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/tags/">标签</a>
+          
+
+        
+
+      </li>
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/categories/">分类</a>
+          
+
+        
+
+      </li>
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://luozhaohui.github.io/about/">关于</a>
+          
+
+        
+
+      </li>
+    
+        <li class="menu-item">
+        
+          
+          <a class="menu-item-link menu-parent" href="https://luozhaohui.github.io/">读书如抽丝</a>
+          <ul class="submenu">
+            
+              <li class="submenu-item">
+                <a href="https://luozhaohui.github.io/book/recommend/">推荐书籍</a>
+              </li>
+            
+              <li class="submenu-item">
+                <a href="https://luozhaohui.github.io/book/mindset/">心智成长</a>
+              </li>
+            
+              <li class="submenu-item">
+                <a href="https://luozhaohui.github.io/post/taoyuanming/2025-11-22-index/">陶渊明</a>
+              </li>
+            
+              <li class="submenu-item">
+                <a href="https://luozhaohui.github.io/post/taoyuanming/2025-11-22-chronicle/">陶渊明年谱与接受史</a>
+              </li>
+            
+              <li class="submenu-item">
+                <a href="https://luozhaohui.github.io/post/annual-reading/annual-readings/">历年阅读</a>
+              </li>
+            
+          </ul>
+
+        
+
+      </li>
+    
+
+    
+    
+
+    
+  </ul>
+</nav>
+
+    </header>
+
+    <div id="mobile-panel">
+      <main id="main" class="main bg-llight wallpaper">
+        <div class="content-wrapper">
+    <div id="content" class="content">
+      <article class="post">
+        
+        <header class="post-header">
+          <h1 class="post-title">AI 将如何重构软件公司的组织形态？</h1>
+          
+
+          <div class="post-meta">
+  <div class="post-meta-author">
+    
+      <a href="/about">
+        <span class="post-meta-author-name">
+          飘飘白云
+        </span>
+      </a>
+    
+  </div>
+
+  <div class="post-meta-time">
+    <time datetime="2026-12-07">
+      2026-12-07
+    </time>
+  </div>
+
+  
+
+
+  <div class="post-meta__right">
+    
+
+    <div class="post-meta-category">
+        <a href="https://luozhaohui.github.io/categories/%E6%9D%82%E8%B0%88/"> 杂谈 </a>
+          
+      </div>
+
+
+    
+    
+
+
+    
+    
+  </div>
+</div>
+
+        </header>
+
+        
+        <div class="post-content">
+          <p>结合我们之前讨论的<a href="/post/2026/2026-12-02-getting-along-with-ai/">「需求—决策—执行—反馈闭环」框架</a>，我认为，<code>AI</code> 对软件公司最深远的影响，并不是让工程师写代码的速度提高几倍，也不只是减少工程师的数量，而是<strong>改变整个组织的生产关系、分工方式、决策机制和人才价值体系。</strong></p>
+<p>过去的软件公司，是围绕稀缺的工程执行能力建立起来的组织；未来的软件公司，将越来越多地围绕稀缺的价值发现能力、决策能力和人类注意力建立组织。</p>
+<p>截至 <code>2026</code> 年 <code>12</code> 月，<code>Anthropic</code>、<code>OpenAI</code>、<code>Google</code>、<code>Microsoft</code> 等领先科技公司已经公开了相当有价值的内部实践。其中一些变化，已经不再是理论上的预测，而是正在发生的组织变革。</p>
+<hr>
+<h2 id="一硅谷领先科技公司正在发生什么">一、硅谷领先科技公司正在发生什么？</h2>
+<h3 id="1-anthropic扁平化组织模糊岗位边界分散决策权"><code>1</code>. <code>Anthropic</code>：扁平化组织、模糊岗位边界、分散决策权</h3>
+<p><code>Anthropic</code> 的实践尤其值得研究，因为它不仅在研发 <code>AI</code>，也在用 <code>AI</code> 改造自身的组织。</p>
+<h4 id="内部生产力与人才结构的变化">内部生产力与人才结构的变化</h4>
+<p><code>Anthropic</code> 于 <code>2026</code> 年 <code>10</code> 月 <code>16</code> 日发布了一份基于公司内部员工、招聘、工作产出和 <code>AI</code> 使用数据的研究报告：《<code>How employment is changing at Anthropic</code>》。</p>
+<table>
+  <thead>
+      <tr>
+          <th>指标</th>
+          <th>数值</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>AI Agent</code> 与员工工作时长之比</td>
+          <td><strong><code>6 : 1</code></strong></td>
+          <td>截至 <code>2026</code> 年 <code>8</code> 月，交互式 <code>Agent</code> 工作时长口径</td>
+      </tr>
+      <tr>
+          <td>初级技术人才招聘占比</td>
+          <td><strong><code>27%</code> → <code>9%</code></strong></td>
+          <td>不是初级员工总数下降，而是招聘结构变化</td>
+      </tr>
+      <tr>
+          <td>工程师与产品经理比例</td>
+          <td><strong><code>17 : 1</code></strong></td>
+          <td>较 <code>2025</code> 年进一步提高</td>
+      </tr>
+      <tr>
+          <td>管理者提交代码数量</td>
+          <td><strong>约 <code>2</code> 倍</strong></td>
+          <td>管理者也在更多地直接参与产品构建</td>
+      </tr>
+  </tbody>
+</table>
+<p>更值得注意的是，<code>Anthropic</code> 的招聘管理者开始更加重视候选人的<strong>自主性（<code>Autonomy</code>）和判断力（<code>Judgment</code>）</strong>，而不是单纯的技术领域知识和实现能力。人类注意力已经成为制约 <code>AI</code> 产出的重要瓶颈。</p>
+<h4 id="claude-code-团队如何改变组织方式"><code>Claude Code</code> 团队如何改变组织方式？</h4>
+<p><code>2026</code> 年 <code>6</code> 月 <code>3</code> 日，<code>Claude Code</code> 与 <code>Claude Cowork</code> 的工程负责人公开介绍了团队的组织变革。</p>
+<table>
+  <thead>
+      <tr>
+          <th>维度</th>
+          <th>过去</th>
+          <th>现在</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>产品规划</td>
+          <td>制定半年 <code>Roadmap</code></td>
+          <td>即时规划（<code>Just-in-Time Planning</code>）</td>
+      </tr>
+      <tr>
+          <td>需求验证</td>
+          <td>编写设计文档、逐级评审</td>
+          <td>快速构建原型，获取真实反馈</td>
+      </tr>
+      <tr>
+          <td>获取信息</td>
+          <td>寻找代码作者、询问同事</td>
+          <td>优先让 <code>AI</code> 检索和分析</td>
+      </tr>
+      <tr>
+          <td><code>Code Review</code></td>
+          <td>人工审查所有细节</td>
+          <td><code>AI</code> 处理常规问题，人审查关键风险</td>
+      </tr>
+      <tr>
+          <td>产品经理</td>
+          <td>主要编写需求和规划</td>
+          <td>直接使用 <code>AI</code> 构建原型、编写代码</td>
+      </tr>
+      <tr>
+          <td>工程师</td>
+          <td>主要负责技术实现</td>
+          <td>参与产品设计、需求发现</td>
+      </tr>
+      <tr>
+          <td>管理者</td>
+          <td>分配任务、协调人员</td>
+          <td>亲自参与构建，支持自主小团队</td>
+      </tr>
+      <tr>
+          <td>组织结构</td>
+          <td>相对固定的职能分工</td>
+          <td>扁平化、灵活的小团队（<code>Pods</code>）</td>
+      </tr>
+  </tbody>
+</table>
+<p><code>Claude Code</code> 团队还建立了三个基本原则：全员深度使用自己的 <code>AI</code> 产品；尽可能保持组织扁平，管理者先以 <code>IC</code>（<code>Individual Contributor</code>，个人贡献者）的身份参与交付；允许员工主动质疑和废除已经失去价值的流程。</p>
+<p>在统一的产品使命下，各个小团队拥有较大的自主权，可以自行决定规划方式、工作流程和自动化策略。</p>
+<p>招聘方面，他们尤其关注两类人才：</p>
+<ul>
+<li><strong>具有产品品味和创造力的构建者（<code>Creative Builders</code>）。</strong></li>
+<li><strong>具备深厚系统技术能力的专家（<code>Deep Systems Experts</code>）。</strong></li>
+</ul>
+<p>单纯的代码产出速度，已经不再是他们最看重的能力。</p>
+<p>这与我们之前的讨论高度一致：<strong>将执行能力交给 <code>AI</code>，将更多的组织资源投入需求发现、决策和复杂问题的解决。</strong></p>
+<h3 id="2-openai从-software-engineering-走向-harness-engineering"><code>2</code>. <code>OpenAI</code>：从 <code>Software Engineering</code> 走向 <code>Harness Engineering</code></h3>
+<p><code>2026</code> 年 <code>2</code> 月 <code>11</code> 日，<code>OpenAI</code> 发表了一篇非常值得软件公司技术管理者阅读的文章：</p>
+<p><a href="https://openai.com/index/harness-engineering/">Harness engineering: leveraging Codex in an agent-first world</a></p>
+<p><code>OpenAI</code> 的一个内部团队进行了为期五个月的实验：开发一个真实的软件产品，但不允许工程师直接编写代码。</p>
+<table>
+  <thead>
+      <tr>
+          <th>指标</th>
+          <th>数值</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>初期核心工程师</td>
+          <td><strong><code>3</code> 人</strong></td>
+      </tr>
+      <tr>
+          <td><code>AI</code> 生成的代码</td>
+          <td><strong>约 <code>100</code> 万行</strong></td>
+      </tr>
+      <tr>
+          <td>累计 <code>Pull Requests</code></td>
+          <td><strong>约 <code>1,500</code> 个</strong></td>
+      </tr>
+      <tr>
+          <td>估算开发耗时</td>
+          <td><strong>传统方式的 <code>1/10</code></strong></td>
+      </tr>
+  </tbody>
+</table>
+<p>这些代码不仅包括业务代码，还包括测试、<code>CI/CD</code>、文档、监控系统和内部开发工具。该项目后来扩展到七名工程师，并拥有数百名内部用户。</p>
+<p>需要说明的是，这是一个特定的新建项目实验，并不代表 <code>OpenAI</code> 所有项目都采用这种方式，十倍效率也是团队自身的估算。</p>
+<h4 id="工程师不写代码那么工程师做什么">工程师不写代码，那么工程师做什么？</h4>
+<p><code>OpenAI</code> 将新的工程方式称为 <strong><code>Harness Engineering</code>（智能体支撑体系工程）</strong>。</p>
+<p>它的核心不是研究如何写出更好的 <code>Prompt</code>，而是建立一个能够让 <code>AI</code> 持续、可靠、自主工作的工程环境。</p>
+<p><img src="/image/posts/2026/ai-software-organization/01_harness_engineering.png" alt="基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式"></p>
+<p><em>基于 <code>OpenAI</code> 公开实践归纳的工程组织模式。</em></p>
+<p>在这个实验中，<code>AI</code> 可以自主完成一系列工作：</p>
+<ol>
+<li>理解需求、分析代码库。</li>
+<li>复现问题并记录证据。</li>
+<li>实现功能或修复问题。</li>
+<li>运行测试、操作软件界面。</li>
+<li>分析日志、性能指标。</li>
+<li>提交 <code>PR</code>，处理 <code>Review</code> 意见。</li>
+<li>修复构建失败，迭代直至满足要求。</li>
+<li>在权限允许时合并代码，遇到关键判断时请求人工介入。</li>
+</ol>
+<p>工程师的主要工作变成了设计系统、定义目标、建立约束，以及完善 <code>AI</code> 的执行与反馈闭环。</p>
+<p><strong>过去的工程师在构建软件，未来的工程师还要构建能够持续构建软件的系统。</strong></p>
+<p>这是一种更高层次的工程活动。</p>
+<h3 id="3-google代码生产不再是主要瓶颈审查与集成成为瓶颈"><code>3</code>. <code>Google</code>：代码生产不再是主要瓶颈，审查与集成成为瓶颈</h3>
+<p><code>Google</code> 在 <code>2026</code> 年 <code>Cloud Next</code> 大会上公布：</p>
+<ul>
+<li><code>75%</code> 的新增代码由 <code>AI</code> 生成，并由工程师批准，此前为 <code>50%</code>。</li>
+<li>工程师开始组织多个自主 <code>Agent</code> 协同工作。</li>
+<li>一个复杂的代码迁移项目，在人与 <code>AI Agent</code> 协作下，完成速度达到此前的六倍。</li>
+</ul>
+<p>这些属于 <code>Google</code> 公开披露的内部数据，并不等同于整个公司的生产效率提升了相同比例。</p>
+<p>更有价值的是，<code>Google CTO</code> 办公室在 <code>2026</code> 年 <code>4</code> 月公开分享了 <code>AI</code> 编程带来的新问题。</p>
+<p>代码生成速度大幅提高之后，他们发现：</p>
+<ul>
+<li><code>PR</code> 过于庞大，人工无法有效 <code>Review</code>。</li>
+<li>多个 <code>Agent</code> 并行修改相同代码，造成大量 <code>Merge Conflict</code>。</li>
+<li>跨时区 <code>Review</code> 和审批阻塞研发流程。</li>
+<li>工程师出现审批疲劳，容易机械地批准 <code>AI</code> 生成的内容。</li>
+</ul>
+<p>为此，他们强化了自动化测试、架构约束、<code>AI</code> 风险分析和审查机制，将人工注意力集中在架构和关键风险上。</p>
+<p>这说明，<code>AI</code> 并不会自动消除软件研发的瓶颈，而是不断改变瓶颈所在的位置。</p>
+<p><strong>如果生产代码的能力提高了十倍，而组织审查代码的能力没有改变，那么新增的生产力就会积压在 <code>Review</code> 环节。</strong></p>
+<h3 id="4-cursor打破前端后端qa-和产品经理的角色边界"><code>4</code>. <code>Cursor</code>：打破前端、后端、<code>QA</code> 和产品经理的角色边界</h3>
+<p>根据 <code>McKinsey</code> 对 <code>Cursor</code> 的案例研究，<code>Cursor</code> 已经开始采用更加宽泛的全栈职责和小团队组织模式。</p>
+<p>其内部实践包括：</p>
+<table>
+  <thead>
+      <tr>
+          <th>传统分工</th>
+          <th><code>Cursor</code> 的实践</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>前端、后端、<code>QA</code> 分离</td>
+          <td>更宽泛的全栈职责</td>
+      </tr>
+      <tr>
+          <td><code>PM</code> 提需求，工程师实现</td>
+          <td><code>PM</code> 直接参与测试与产品构建</td>
+      </tr>
+      <tr>
+          <td>设计师输出设计稿</td>
+          <td>设计师直接构建代码原型</td>
+      </tr>
+      <tr>
+          <td>多个部门共同交付</td>
+          <td>每个 <code>Release</code> 有明确的直接负责人（<code>DRI</code>）</td>
+      </tr>
+      <tr>
+          <td>固定团队边界</td>
+          <td>小团队、跨领域项目协作</td>
+      </tr>
+  </tbody>
+</table>
+<p><code>2026</code> 年 <code>2</code> 月，<code>Cursor</code> 公开了其内部 <code>Agent</code> 的运行方式：为 <code>Agent</code> 提供独立的虚拟机和完整开发环境，让 <code>AI</code> 能够运行自己构建的软件，生成截图、视频和日志，证明工作是否正确完成。</p>
+<p><code>2026</code> 年 <code>9</code> 月，<code>Cursor</code> 又公布了 <code>Projects</code> 工作模式，能够维持长期项目上下文，并将大规模任务分解给多个 <code>Agent</code> 执行。他们已经在内部使用这种模式完成代码迁移、设计系统维护以及产品功能开发。</p>
+<p>这意味着工程师管理的对象，正在从具体代码文件转变为任务、目标、系统和 <code>Agent</code>。</p>
+<h3 id="5-microsoft个人效率提升不等于团队效率提升"><code>5</code>. <code>Microsoft</code>：个人效率提升不等于团队效率提升</h3>
+<p><code>Microsoft</code> 虽然总部不在硅谷，但它的组织实践非常具有参考价值。</p>
+<p><code>2026</code> 年 <code>9</code> 月 <code>3</code> 日，<code>Microsoft Digital</code> 公开总结了其内部 <code>AI</code> 研发转型经验。</p>
+<p>他们最初让工程师自行使用 <code>AI</code> 工具，结果发现：<strong>个人开发效率提高了，却没有转化为团队整体效率的提高。</strong></p>
+<p>原因在于传统软件开发流程存在太多人工交接，每一次交接都可能导致原始需求、业务意图和技术约束的丢失。</p>
+<p>于是，<code>Microsoft Digital</code> 开始推行：</p>
+<p><strong><code>Spec-Driven Development</code>（规格驱动开发，<code>SDD</code>）。</strong></p>
+<p>其核心是建立一份持续演进、可以被人和 <code>AI</code> 共同理解的规格文档，其中包含业务目标、需求、技术约束、边界条件和测试标准。</p>
+<p>产品经理、架构师、工程师、测试人员和 <code>AI Agent</code> 围绕同一份规格工作，而不再仅仅依赖逐级传递的信息。</p>
+<p>这也验证了一个重要原则：</p>
+<p><strong>在 <code>AI</code> 时代，需求的清晰性、准确性和完整性，比以往任何时候都更加重要。</strong></p>
+<h3 id="6-meta组织扁平化并不总是成功的"><code>6</code>. <code>Meta</code>：组织扁平化并不总是成功的</h3>
+<p><code>Meta</code> 则提供了一个值得警惕的案例。</p>
+<p>据 <code>Reuters</code>、<code>WIRED</code> 等媒体在 <code>2026</code> 年的报道，<code>Meta</code> 开始将大量工程人才转移到 <code>Applied AI</code> 等组织，同时尝试减少管理层级，让部分管理者转向直接创造价值的岗位。</p>
+<p>但是，大规模的组织调整也造成了员工不满、沟通问题和组织不稳定。<code>2026</code> 年 <code>6</code> 月，<code>Meta CTO</code> 在内部承认，部分 <code>AI</code> 重组的推行过程存在严重问题。</p>
+<p>这说明：</p>
+<ul>
+<li>减少管理者不等于消除管理瓶颈。</li>
+<li>减少层级不等于实现决策权下放。</li>
+<li>组织扁平化不等于让老板直接管理更多人。</li>
+<li>强制员工使用 <code>AI</code> 不等于真正完成 <code>AI</code> 转型。</li>
+</ul>
+<p><strong>真正有效的扁平化，必须同时伴随着信息透明、决策权下放、责任明确和反馈闭环的重建。</strong></p>
+<hr>
+<h2 id="二ai-将从根本上改变软件公司的组织结构">二、<code>AI</code> 将从根本上改变软件公司的组织结构</h2>
+<h3 id="1-从金字塔型组织走向网络型组织"><code>1</code>. 从金字塔型组织走向网络型组织</h3>
+<p>传统软件公司的组织结构，本质上是为了组织大量专业人员共同完成复杂任务。</p>
+<p><img src="/image/posts/2026/ai-software-organization/02_organization_structure.png" alt="传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织"></p>
+<p>未来更有可能出现的是由若干小型、高自主性的团队组成的网络型组织。</p>
+<p>每个团队都能够相对独立地完成需求、决策、执行和反馈闭环，而不需要为每一个问题跨越多个部门。</p>
+<p>公司高层主要负责战略方向、价值标准、资源分配和重大风险决策，而不是审批每一个具体任务。</p>
+<p>这实际上是一种<strong>战略集中、战术分布、执行并行、反馈开放</strong>的组织结构。</p>
+<h3 id="2-从按专业技能分工转向按价值目标分工"><code>2</code>. 从按专业技能分工转向按价值目标分工</h3>
+<p>传统软件公司往往按照技能和专业领域划分部门：</p>
+<table>
+  <thead>
+      <tr>
+          <th>传统职能型组织</th>
+          <th><code>AI</code> 原生价值型组织</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>UI/UX Team</code></td>
+          <td>用户体验团队</td>
+      </tr>
+      <tr>
+          <td><code>Frontend Team</code></td>
+          <td>产品功能团队</td>
+      </tr>
+      <tr>
+          <td><code>Backend Team</code></td>
+          <td>业务能力团队</td>
+      </tr>
+      <tr>
+          <td><code>QA Team</code></td>
+          <td>产品质量与反馈体系</td>
+      </tr>
+      <tr>
+          <td><code>DevOps Team</code></td>
+          <td>共享工程基础设施</td>
+      </tr>
+      <tr>
+          <td><code>Project Management Team</code></td>
+          <td>产品与业务目标负责人</td>
+      </tr>
+  </tbody>
+</table>
+<p>传统组织强调每个人负责自己擅长的环节，未来组织则更强调每个团队能够独立交付什么价值。</p>
+<p>例如，一个地图导航软件公司，传统上可能按照 <code>UI</code>、地图渲染、路径规划、数据处理、平台适配、测试等专业职能组织项目。</p>
+<p>未来可以更多地围绕用户价值组织团队，例如：</p>
+<ul>
+<li>地图视觉体验团队。</li>
+<li>导航与驾驶体验团队。</li>
+<li>系统性能与稳定性团队。</li>
+<li>客户定制与交付团队。</li>
+<li>共享技术平台团队。</li>
+</ul>
+<p>每个价值团队都拥有一定的跨技术栈能力，并利用 <code>AI</code> 完成大量跨领域的工作。</p>
+<p>底层引擎、核心算法、安全和复杂系统架构仍然需要专业团队，不能简单取消专业分工。但产品交付不应该过度受限于部门边界。</p>
+<h3 id="3-中层管理者的价值将被重新定义"><code>3</code>. 中层管理者的价值将被重新定义</h3>
+<p>传统中层管理者的很多工作，实际上属于信息处理和协调工作。</p>
+<table>
+  <thead>
+      <tr>
+          <th>管理活动</th>
+          <th><code>AI</code> 的影响</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>收集项目进度</td>
+          <td>高度可自动化</td>
+      </tr>
+      <tr>
+          <td>撰写 <code>Weekly Report</code></td>
+          <td>高度可自动化</td>
+      </tr>
+      <tr>
+          <td>整理会议纪要</td>
+          <td>高度可自动化</td>
+      </tr>
+      <tr>
+          <td>跟踪 <code>JIRA Ticket</code></td>
+          <td>高度可自动化</td>
+      </tr>
+      <tr>
+          <td>汇总项目风险</td>
+          <td>大量可自动化</td>
+      </tr>
+      <tr>
+          <td>常规任务协调</td>
+          <td>部分可自动化</td>
+      </tr>
+      <tr>
+          <td>战略判断</td>
+          <td><code>AI</code> 辅助，人类负责</td>
+      </tr>
+      <tr>
+          <td>复杂利益协调</td>
+          <td>仍需要较强的人际能力</td>
+      </tr>
+      <tr>
+          <td>人才培养</td>
+          <td><code>AI</code> 辅助，人类负责</td>
+      </tr>
+      <tr>
+          <td>建立组织文化</td>
+          <td>仍需要人类领导力</td>
+      </tr>
+  </tbody>
+</table>
+<p>未来最容易被压缩的管理岗位，是那些主要依赖信息不对称、任务传递和流程审批而存在的岗位。</p>
+<p>而真正有价值的管理者，需要具备以下能力：理解业务、发现机会、制定战略、作出取舍、培养人才、设计组织机制，并清除阻碍团队创造价值的障碍。</p>
+<p>未来优秀的技术管理者，很可能重新成为 <strong><code>Player-Coach</code>（教练型实干者）</strong>，既具备管理与决策能力，又能直接参与产品和技术建设。</p>
+<p>《孙子兵法》有言：</p>
+<blockquote>
+<p>将能而君不御者胜。</p></blockquote>
+<p>管理的最高价值，不是控制每一项具体工作，而是建立一个即使不需要自己事事干预，也能够持续作出高质量决策的组织。</p>
+<h3 id="4-工程师将出现新的能力分化"><code>4</code>. 工程师将出现新的能力分化</h3>
+<p>未来工程师的主要发展方向，可能不再局限于传统的 <code>Junior</code>、<code>Senior</code>、<code>Staff</code>、<code>Principal</code> 等技术成长路线，而是逐渐形成几种不同的能力类型。</p>
+<table>
+  <thead>
+      <tr>
+          <th>人才类型</th>
+          <th>核心能力</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>Product Engineer</code></td>
+          <td>产品品味、用户洞察、需求发现、快速构建</td>
+      </tr>
+      <tr>
+          <td><code>Systems Engineer</code></td>
+          <td>深厚技术积累、复杂系统设计、性能优化</td>
+      </tr>
+      <tr>
+          <td><code>AI-Native Engineer</code></td>
+          <td><code>Agent</code> 编排、上下文管理、自动化执行</td>
+      </tr>
+      <tr>
+          <td><code>Harness Engineer</code></td>
+          <td>构建 <code>AI</code> 工作环境、技术约束和反馈闭环</td>
+      </tr>
+      <tr>
+          <td><code>Technical Leader</code></td>
+          <td>技术战略、架构决策、资源取舍</td>
+      </tr>
+      <tr>
+          <td><code>Domain Expert</code></td>
+          <td>行业知识、领域规律、专业判断</td>
+      </tr>
+  </tbody>
+</table>
+<p>其中，我认为有两类人才尤其重要。</p>
+<p><strong>第一类：具有产品品味和自主创造能力的通才。</strong></p>
+<p>他们能够发现问题，定义需求，快速构建原型，并独立完成从想法到产品的过程。他们不必精通所有技术，但能够理解技术边界，并有效驾驭 <code>AI</code>。</p>
+<p><strong>第二类：拥有深厚专业能力的专家。</strong></p>
+<p>例如 <code>GPU</code> 渲染、操作系统、编译器、分布式系统、嵌入式系统、复杂算法和性能优化领域的专家。</p>
+<p>他们的价值不再仅仅是编写复杂代码，而是知道 <code>AI</code> 生成的方案是否正确，能否识别隐藏的问题，以及如何建立可靠的系统约束。</p>
+<p><code>AI</code> 并不会让技术深度失去意义。相反，当普通技术实现越来越廉价时，真正能够解决困难问题、作出高质量技术判断的专家，可能具有更大的杠杆效应。</p>
+<hr>
+<h2 id="三ai-时代最大的组织瓶颈决策吞吐量">三、<code>AI</code> 时代最大的组织瓶颈：决策吞吐量</h2>
+<p>这一点与我们之前讨论的理论框架直接相关。</p>
+<p>假设一家软件公司的执行能力在引入 <code>AI</code> 后提高了五倍，但公司的需求发现、战略决策和反馈闭环能力没有发生变化。</p>
+<p>下面是一个简化的组织吞吐量模型。</p>
+<p><img src="/image/posts/2026/ai-software-organization/03_decision_bottleneck.png" alt="AI 时代的组织瓶颈模型：需求发现 12，决策 10，执行 50，反馈闭环 15"></p>
+<p><em>图中数值用于演示瓶颈效应，假设各环节处理同等规模的任务。</em></p>
+<p>组织实际吞吐量 = min(需求发现能力, 决策能力, 执行能力, 反馈闭环能力) = 10 项/周。</p>
+<p>执行能力利用率 = 10 / 50 × 100% = 20%。</p>
+<p>可以看到，如果所有决策都必须由少数管理者完成，那么无论工程师的执行能力提高到什么程度，整个公司的产出仍然受制于管理者的决策能力。</p>
+<p>甚至会出现一种反直觉的现象：<code>AI</code> 越强大，公司内部积压的问题反而越多。</p>
+<p>工程师可以快速实现十种方案，但老板没有时间判断应该选择哪一种。</p>
+<p>工程师可以一天完成多个功能，但产品经理没有足够的时间定义下一阶段的需求。</p>
+<p><code>AI</code> 可以快速生成大量 <code>PR</code>，但 <code>Review</code>、审批和集成流程跟不上。</p>
+<p>因此，<code>AI</code> 时代的企业不仅要扩展执行能力，还要扩展决策能力。</p>
+<h3 id="从集中式决策走向分布式决策">从集中式决策走向分布式决策</h3>
+<p>借用计算机系统的概念来看：</p>
+<p>传统公司类似于一个拥有大量并行计算单元，却只有一个串行调度节点的系统。</p>
+<p>未来公司需要更加类似于一个分布式系统。</p>
+<table>
+  <thead>
+      <tr>
+          <th>计算机系统概念</th>
+          <th>企业组织对应关系</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>CPU Bottleneck</code></td>
+          <td>老板或管理层的决策瓶颈</td>
+      </tr>
+      <tr>
+          <td><code>Parallel Computing</code></td>
+          <td>多个团队自主开展工作</td>
+      </tr>
+      <tr>
+          <td><code>Distributed System</code></td>
+          <td>分布式决策机制</td>
+      </tr>
+      <tr>
+          <td><code>Shared Memory</code></td>
+          <td>企业共享知识库</td>
+      </tr>
+      <tr>
+          <td><code>Protocol</code></td>
+          <td>组织规则与技术规范</td>
+      </tr>
+      <tr>
+          <td><code>Feedback Loop</code></td>
+          <td>组织反馈闭环</td>
+      </tr>
+      <tr>
+          <td><code>Observability</code></td>
+          <td>信息透明、实时监控</td>
+      </tr>
+      <tr>
+          <td><code>Fault Tolerance</code></td>
+          <td>容错、试错、快速回滚</td>
+      </tr>
+      <tr>
+          <td><code>Scalability</code></td>
+          <td>组织的可扩展性</td>
+      </tr>
+  </tbody>
+</table>
+<p>一个组织能否持续壮大，取决于它能否突破创始人和少数管理者个人认知能力的上限。</p>
+<p><strong>决策权应该尽可能交给最接近问题、最了解问题，并且有能力承担相应责任的人。</strong></p>
+<p>当然，涉及不可逆决策、重大资源投入、安全和合规的问题，依然需要集中治理。</p>
+<hr>
+<h2 id="四软件研发流程将如何改变">四、软件研发流程将如何改变？</h2>
+<p>传统的软件研发流程：</p>
+<p><img src="/image/posts/2026/ai-software-organization/04_traditional_workflow.png" alt="传统软件研发流程：以人工交接和串行流程为主"></p>
+<p><code>AI</code> 原生的软件研发流程：</p>
+<p><img src="/image/posts/2026/ai-software-organization/05_ai_native_workflow.png" alt="AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环"></p>
+<p><code>AI</code> 原生研发流程强调的不是取消流程，而是将大量依赖人工协调的流程，转化为自动化、可验证、可持续演进的系统。</p>
+<p>传统的 <code>Scrum</code>、<code>Sprint</code>、<code>Stand-up</code>、<code>Story Point</code> 等机制，也需要重新审视。</p>
+<p>这些机制很大程度上是为了管理稀缺的人工执行资源而设计的。当执行成本和执行周期发生根本性变化时，其价值也会发生变化。</p>
+<p>未来更重要的指标，可能是从发现问题到实现用户价值的时间，而不是完成了多少 <code>Story Point</code>。</p>
+<hr>
+<h2 id="五企业真正需要建设的-ai-基础设施">五、企业真正需要建设的 <code>AI</code> 基础设施</h2>
+<p>很多传统软件公司所谓的 <code>AI</code> 转型，只是给工程师购买 <code>Cursor</code>、<code>Claude Code</code>、<code>Codex</code> 或 <code>GitHub Copilot</code> 的账号。</p>
+<p>这只是第一步。</p>
+<p>真正的 <code>AI</code> 原生公司，需要将自身的组织知识和工程能力转化为 <code>AI</code> 可以理解、调用、验证的基础设施。</p>
+<table>
+  <thead>
+      <tr>
+          <th>基础设施</th>
+          <th>建设内容</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>Knowledge Infrastructure</code></td>
+          <td>产品知识、技术文档、历史决策、客户需求</td>
+      </tr>
+      <tr>
+          <td><code>Context Engineering</code></td>
+          <td>为 <code>AI</code> 提供准确、完整、及时的上下文</td>
+      </tr>
+      <tr>
+          <td><code>Spec-Driven Development</code></td>
+          <td>结构化需求、边界条件、技术规格</td>
+      </tr>
+      <tr>
+          <td><code>Agent Infrastructure</code></td>
+          <td><code>Agent</code> 调度、工具调用、并行执行环境</td>
+      </tr>
+      <tr>
+          <td><code>Harness Engineering</code></td>
+          <td>架构规则、技术约束、自动化工具</td>
+      </tr>
+      <tr>
+          <td><code>Evaluation Infrastructure</code></td>
+          <td>自动化测试、性能基准、质量标准</td>
+      </tr>
+      <tr>
+          <td><code>Observability</code></td>
+          <td>日志、指标、运行状态、风险监测</td>
+      </tr>
+      <tr>
+          <td><code>Security &amp; Governance</code></td>
+          <td>数据安全、访问权限、审计与责任</td>
+      </tr>
+      <tr>
+          <td><code>Feedback Infrastructure</code></td>
+          <td>用户反馈、数据分析、需求和战略修正</td>
+      </tr>
+  </tbody>
+</table>
+<p>这些基础设施未来可能成为软件公司最重要的核心资产之一。</p>
+<p><code>AI</code> 模型本身可能逐渐商品化，大部分公司都可以获得相近的基础模型能力。</p>
+<p>但不同公司拥有的领域知识、架构质量、需求理解、测试体系、用户数据和反馈闭环能力，却存在巨大差异。</p>
+<p><code>Google Cloud</code> 的 <code>DORA 2025</code> 年研究也指出，<code>AI</code> 更像是一种放大器，能够放大组织既有的优势，也能够放大组织既有的缺陷。真正的收益来自底层组织系统的改善，而不仅仅来自工具本身。</p>
+<p><strong>未来公司的竞争力，不仅取决于使用了什么 <code>AI</code>，更取决于它建立了一个什么样的环境让 <code>AI</code> 创造价值。</strong></p>
+<hr>
+<h2 id="六传统软件公司应该如何进行-ai-转型">六、传统软件公司应该如何进行 <code>AI</code> 转型？</h2>
+<p>对于一家已经拥有大量历史代码、多个产品线、成熟客户和复杂技术体系的软件公司，我不建议一开始就进行大规模裁员或者组织重组。</p>
+<p>更合理的方式是逐步改变生产方式，再根据新的生产方式调整组织。</p>
+<table>
+  <thead>
+      <tr>
+          <th>阶段</th>
+          <th>核心目标</th>
+          <th>主要措施</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>第一阶段</td>
+          <td><code>AI</code> 辅助个人</td>
+          <td>全员使用 <code>AI</code>、代码生成、调试、文档、信息检索</td>
+      </tr>
+      <tr>
+          <td>第二阶段</td>
+          <td><code>AI</code> 融入研发流程</td>
+          <td>自动 <code>Review</code>、测试、缺陷分析、<code>CI/CD</code></td>
+      </tr>
+      <tr>
+          <td>第三阶段</td>
+          <td>建立共享基础设施</td>
+          <td>知识库、<code>Agent</code> 环境、规格驱动、反馈闭环</td>
+      </tr>
+      <tr>
+          <td>第四阶段</td>
+          <td>建立自主小团队</td>
+          <td>跨职能协作、端到端负责、决策权下放</td>
+      </tr>
+      <tr>
+          <td>第五阶段</td>
+          <td><code>AI</code> 原生组织</td>
+          <td>人类主导价值与战略，<code>Agent</code> 承担大量执行</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="绩效考核体系也必须改变">绩效考核体系也必须改变</h3>
+<table>
+  <thead>
+      <tr>
+          <th>不宜作为核心考核指标</th>
+          <th>更有价值的考核指标</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>代码行数</td>
+          <td>实际创造的产品价值</td>
+      </tr>
+      <tr>
+          <td>完成 <code>Ticket</code> 数量</td>
+          <td>解决问题的质量与影响</td>
+      </tr>
+      <tr>
+          <td>工作时长</td>
+          <td>有效产出及质量</td>
+      </tr>
+      <tr>
+          <td>管理人数</td>
+          <td>组织能力的提升</td>
+      </tr>
+      <tr>
+          <td><code>AI Token</code> 消耗量</td>
+          <td><code>AI</code> 带来的实际业务收益</td>
+      </tr>
+      <tr>
+          <td><code>Story Point</code></td>
+          <td>从需求到交付的周期</td>
+      </tr>
+      <tr>
+          <td>完成上级指令</td>
+          <td>主动发现与解决问题</td>
+      </tr>
+      <tr>
+          <td>个人完成多少工作</td>
+          <td>建立了多少可复用能力</td>
+      </tr>
+  </tbody>
+</table>
+<p>如果绩效机制依然奖励工作量、管理人数、代码数量和流程复杂度，那么员工就缺乏真正推动自动化和组织精简的动力。</p>
+<hr>
+<h2 id="七未来软件公司的四层能力架构">七、未来软件公司的四层能力架构</h2>
+<p>回到我们最初的「需求—决策—执行—反馈闭环」框架，我认为未来软件公司的组织，可以围绕这四种能力重新构建。</p>
+<p><img src="/image/posts/2026/ai-software-organization/06_four_layer_framework.png" alt="未来软件公司的四层能力架构：需求、决策、执行、反馈闭环"></p>
+<p>这里还有一个很重要的原则：</p>
+<p>这四层不应该被固化为四个等级森严的管理部门。理想情况下，每一个具有自主性的产品团队，都应该在自己的职责范围内具备完整的四环节能力。</p>
+<p>否则，公司只不过是用新的术语重新建立了旧的官僚体系。</p>
+<h2 id="八未来五年软件公司可能出现的十大变化">八、未来五年软件公司可能出现的十大变化</h2>
+<table>
+  <thead>
+      <tr>
+          <th>传统软件公司</th>
+          <th><code>AI</code> 原生软件公司</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>大团队</td>
+          <td>小团队、高杠杆</td>
+      </tr>
+      <tr>
+          <td>金字塔组织</td>
+          <td>分布式网络组织</td>
+      </tr>
+      <tr>
+          <td>职能驱动</td>
+          <td>价值驱动</td>
+      </tr>
+      <tr>
+          <td>集中式决策</td>
+          <td>分布式决策</td>
+      </tr>
+      <tr>
+          <td>人工执行</td>
+          <td>人与 <code>Agent</code> 协同执行</td>
+      </tr>
+      <tr>
+          <td>管理工程师</td>
+          <td>管理目标、系统与 <code>Agent</code></td>
+      </tr>
+      <tr>
+          <td>信息逐级传递</td>
+          <td>共享知识与透明信息</td>
+      </tr>
+      <tr>
+          <td>固定周期的项目管理</td>
+          <td>持续交付、即时规划</td>
+      </tr>
+      <tr>
+          <td>人工驱动的质量检查</td>
+          <td>自动化反馈闭环</td>
+      </tr>
+      <tr>
+          <td>重视技能与工作量</td>
+          <td>重视判断、品味与创造价值</td>
+      </tr>
+  </tbody>
+</table>
+<p>这些是基于目前公开案例作出的趋势推演，并非所有企业已经实现的组织形态。<code>AI</code> 厂商的内部实践也具有特殊性，不能直接等比例复制到所有传统软件公司。</p>
+<p>尤其是初级工程师的培养、复杂系统的维护、组织责任、客户信任和重大风险治理，仍然是 <code>AI</code> 原生组织必须解决的问题。</p>
+<h2 id="结语ai-不仅是一场技术革命更是一场组织革命">结语：<code>AI</code> 不仅是一场技术革命，更是一场组织革命</h2>
+<p>工业革命改变了人类组织体力劳动的方式，信息革命改变了人类组织信息的方式，而 <code>AI</code> 革命正在改变人类组织认知和执行能力的方式。</p>
+<p>过去，软件公司的竞争力往往来自于拥有多少优秀工程师，以及能够组织多少人共同完成一项复杂工程。</p>
+<p>未来，软件公司的竞争力将越来越取决于：</p>
+<ul>
+<li>是否能够发现真正有价值的需求；</li>
+<li>是否能够持续作出高质量的决策；</li>
+<li>是否能够驾驭大规模 <code>AI</code> 执行能力；</li>
+<li>是否拥有快速、可靠的反馈闭环；</li>
+<li>是否能够突破少数管理者个人认知能力的上限。</li>
+</ul>
+<p>《周易·系辞下》有言：</p>
+<blockquote>
+<p>穷则变，变则通，通则久。</p></blockquote>
+<p>如果生产力已经发生了根本变化，而组织结构、管理模式、决策机制和人才评价体系仍然停留在过去，那么 <code>AI</code> 带来的生产力提升，就可能被旧有的组织机制所消耗。</p>
+<p><strong>未来真正领先的软件公司，不是拥有最多 <code>AI</code> 工具的公司，也不是裁掉最多工程师的公司，而是最早完成组织机制与 <code>AI</code> 生产力重新匹配的公司。</strong></p>
+<p><code>AI</code> 解决的是生产力问题，而企业管理者需要解决的是生产关系问题。</p>
+<hr>
+<h2 id="值得深入阅读的原始资料">值得深入阅读的原始资料</h2>
+<p>以下六篇资料尤其适合软件公司的 <code>CTO</code>、技术负责人和组织管理者阅读。</p>
+<table>
+  <thead>
+      <tr>
+          <th>机构</th>
+          <th>文章</th>
+          <th>发布时间</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>Anthropic</code></td>
+          <td><a href="https://www.anthropic.com/research/employment-at-anthropic">How employment is changing at Anthropic</a></td>
+          <td><code>2026.10</code></td>
+      </tr>
+      <tr>
+          <td><code>Microsoft</code></td>
+          <td><a href="https://www.microsoft.com/insidetrack/blog/engineering-the-frontier-firm-sharing-our-ai-native-approach-to-software-development/">Engineering the Frontier Firm</a></td>
+          <td><code>2026.09</code></td>
+      </tr>
+      <tr>
+          <td><code>Anthropic</code></td>
+          <td><a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">Running an AI-native engineering org</a></td>
+          <td><code>2026.06</code></td>
+      </tr>
+      <tr>
+          <td><code>Google</code></td>
+          <td><a href="https://cloud.google.com/transform/when-ai-writes-the-code-who-reviews-it-cto-google-cloud">When AI writes the code, who reviews it?</a></td>
+          <td><code>2026.04</code></td>
+      </tr>
+      <tr>
+          <td><code>OpenAI</code></td>
+          <td><a href="https://openai.com/index/harness-engineering/">Harness engineering</a></td>
+          <td><code>2026.02</code></td>
+      </tr>
+      <tr>
+          <td><code>DORA</code></td>
+          <td><a href="https://dora.dev/research/2025/dora-report/">State of AI-assisted Software Development</a></td>
+          <td><code>2025</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>其中，最推荐阅读 <strong><code>Anthropic</code> 的组织实践和 <code>OpenAI</code> 的 <code>Harness Engineering</code></strong>。前者回答如何重新组织人，后者回答如何重新组织生产力。将两者结合起来，才能真正理解 <code>AI</code> 原生软件公司的未来形态。</p>
+
+        </div>
+
+        
+        
+
+
+
+        
+        
+<div class="post-reward">
+  <input type="checkbox" name="reward" id="reward" hidden />
+  <label class="reward-button" for="reward">赞赏支持</label>
+  <div class="qr-code">
+    
+    
+      <label class="qr-code-image" for="reward">
+        <img class="image" src="/image/pay/weixinpay.png">
+        <span>微信打赏</span>
+      </label>
+    
+      <label class="qr-code-image" for="reward">
+        <img class="image" src="/image/pay/alipay.png">
+        <span>支付宝打赏</span>
+      </label>
+  </div>
+</div>
+
+
+        <footer class="post-footer">
+          <div class="post-tags">
+              <a href="https://luozhaohui.github.io/tags/%E7%A7%91%E6%8A%80/">科技</a>
+                <a href="https://luozhaohui.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">人工智能</a>
+                <a href="https://luozhaohui.github.io/tags/%E7%AE%A1%E7%90%86/">管理</a>
+                
+            </div>
+
+
+          
+          <nav class="post-nav">
+            
+            
+              <a class="next" href="/post/2026/2026-12-02-getting-along-with-ai/">
+                <span class="next-text nav-default">当执行不再稀缺：AI时代，什么才是人真正重要的能力？</span>
+                <span class="prev-text nav-mobile">下一篇</span>
+                
+                <i class="iconfont">
+                  <svg class="icon" viewBox="0 0 1024 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="18" height="18">
+  <path d="M332.091514 74.487481l-75.369571 89.491197c-10.963703 12.998035-10.285251 32.864502 1.499144 44.378743l286.278095 300.375162L266.565125 819.058374c-11.338233 12.190647-11.035334 32.285311 0.638543 44.850487l80.46666 86.564541c11.680017 12.583596 30.356378 12.893658 41.662889 0.716314l377.434212-421.426145c11.332093-12.183484 11.041474-32.266891-0.657986-44.844348l-80.46666-86.564541c-1.772366-1.910513-3.706415-3.533476-5.750981-4.877077L373.270379 71.774697C361.493148 60.273758 343.054193 61.470003 332.091514 74.487481z"></path>
+</svg>
+
+                </i>
+              </a>
+          </nav>
+        </footer>
+      </article>
+
+      
+      
+
+
+      
+      
+
+  
+
+  
+  
+    <div class="post">
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="luozhaohui/luozhaohui.github.io"
+    data-repo-id="MDEwOlJlcG9zaXRvcnk4Njc3MzkxNA=="
+    data-category="Announcements"
+    data-category-id="DIC_kwDOBSwQms4CZgMx"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="light"
+    data-lang="zh-CN"
+    
+      data-loading="lazy"
+    
+    crossorigin="anonymous"
+    async
+  ></script>
+</div>
+
+  
+
+  
+  
+
+  
+
+  
+
+    
+
+  
+
+  
+
+
+    </div>
+
+    
+    
+
+
+  </div>
+
+      </main>
+
+      <footer id="footer" class="footer">
+        <div class="icon-links">
+  
+  
+    <a href="mailto:kesalin@gmail.com" rel="me noopener" class="iconfont"
+      title="email" >
+      <svg class="icon" viewBox="0 0 1451 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="36" height="36">
+  <path d="M664.781909 681.472759 0 97.881301C0 3.997201 71.046997 0 71.046997 0L474.477909 0 961.649408 0 1361.641813 0C1361.641813 0 1432.688811 3.997201 1432.688811 97.881301L771.345323 681.472759C771.345323 681.472759 764.482731 685.154773 753.594283 688.65053L753.594283 688.664858C741.602731 693.493018 729.424896 695.068979 718.077952 694.839748 706.731093 695.068979 694.553173 693.493018 682.561621 688.664858L682.561621 688.65053C671.644501 685.140446 664.781909 681.472759 664.781909 681.472759L664.781909 681.472759ZM718.063616 811.603883C693.779541 811.016482 658.879232 802.205449 619.10784 767.734955 542.989056 701.759633 0 212.052267 0 212.052267L0 942.809523C0 942.809523 0 1024 83.726336 1024L682.532949 1024 753.579947 1024 1348.948139 1024C1432.688811 1024 1432.688811 942.809523 1432.688811 942.809523L1432.688811 212.052267C1432.688811 212.052267 893.138176 701.759633 817.019477 767.734955 777.248 802.205449 742.347691 811.03081 718.063616 811.603883L718.063616 811.603883Z"></path>
+</svg>
+
+    </a>
+  
+    <a href="https://www.douban.com/people/kesalin/" rel="me noopener" class="iconfont"
+      title="douban"  target="_blank"
+      >
+      <svg class="icon" style="" viewBox="0 0 1024 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="36" height="36">
+  <path d="M926.917973 37.80608C959.65184 37.80608 986.19392 64.34816 986.19392 97.082027L986.19392 926.917973C986.19392 959.65184 959.65184 986.19392 926.917973 986.19392L97.082027 986.19392C64.34816 986.19392 37.80608 959.65184 37.80608 926.917973L37.80608 97.082027C37.80608 64.34816 64.34816 37.80608 97.082027 37.80608zM176.653653 176.19968 176.653653 252.678827 825.658027 252.678827 825.658027 176.19968zM217.719467 316.146347 217.719467 628.08064 273.524053 628.08064 341.292373 770.39616 157.259093 770.39616 157.259093 845.417813 842.949973 845.417813 842.949973 770.39616 654.226773 770.39616 722.899627 628.08064 783.67744 628.08064 783.67744 316.146347zM684.885333 392.891733 684.885333 553.987413 312.576 553.987413 312.576 392.891733zM570.770773 770.39616 426.653013 770.39616 359.621973 628.08064 639.443627 628.08064z"></path>
+</svg>
+
+    </a>
+
+
+<a href="https://luozhaohui.github.io/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+    class="iconfont" title="rss" target="_blank">
+    <svg class="icon" viewBox="0 0 1024 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="30" height="30">
+  <path d="M819.157333 1024C819.157333 574.592 449.408 204.8 0 204.8V0c561.706667 0 1024 462.293333 1024 1024h-204.842667zM140.416 743.04a140.8 140.8 0 0 1 140.501333 140.586667A140.928 140.928 0 0 1 140.074667 1024C62.72 1024 0 961.109333 0 883.626667s62.933333-140.544 140.416-140.586667zM678.784 1024h-199.04c0-263.210667-216.533333-479.786667-479.744-479.786667V345.173333c372.352 0 678.784 306.517333 678.784 678.826667z"></path>
+</svg>
+
+  </a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - <a class="theme-link" href="https://github.com/xianmin/hugo-theme-jane">Jane</a>
+  </span>
+
+  <span class="copyright-year">
+    &copy;
+    
+      2006 -
+    2026
+    <span class="heart">
+      
+      <i class="iconfont">
+        <svg class="icon" viewBox="0 0 1025 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="14" height="14">
+  <path d="M1000.1 247.9c-15.5-37.3-37.6-70.6-65.7-98.9-54.4-54.8-125.8-85-201-85-85.7 0-166 39-221.4 107.4C456.6 103 376.3 64 290.6 64c-75.1 0-146.5 30.4-201.1 85.6-28.2 28.5-50.4 61.9-65.8 99.3-16 38.8-24 79.9-23.6 122.2 0.7 91.7 40.1 177.2 108.1 234.8 3.1 2.6 6 5.1 8.9 7.8 14.9 13.4 58 52.8 112.6 102.7 93.5 85.5 209.9 191.9 257.5 234.2 7 6.1 15.8 9.5 24.9 9.5 9.2 0 18.1-3.4 24.9-9.5 34.5-30.7 105.8-95.9 181.4-165 74.2-67.8 150.9-138 195.8-178.2 69.5-57.9 109.6-144.4 109.9-237.3 0.1-42.5-8-83.6-24-122.2z"
+   fill="#8a8a8a"></path>
+</svg>
+
+      </i>
+    </span><span class="author">
+        飘飘白云
+        
+      </span></span>
+
+  
+  
+
+  
+</div>
+
+      </footer>
+
+      <div class="button__back-to-top">
+        <a href="#back-to-top">
+          <i class="iconfont">
+            
+            <svg class="icon" viewBox="0 0 1024 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="35" height="35">
+  <path d="M510.866688 227.694839 95.449397 629.218702l235.761562 0-2.057869 328.796468 362.40389 0L691.55698 628.188232l241.942331-3.089361L510.866688 227.694839zM63.840492 63.962777l894.052392 0 0 131.813095L63.840492 195.775872 63.840492 63.962777 63.840492 63.962777zM63.840492 63.962777"></path>
+</svg>
+
+          </i>
+        </a>
+      </div>
+    </div>
+    
+<script type="text/javascript" src="/lib/jquery/jquery-3.2.1.min.js"></script>
+  <script type="text/javascript" src="/lib/slideout/slideout-1.0.1.min.js"></script>
+
+
+
+
+<script type="text/javascript" src="/js/main.9766ae69c589e7b8f1abb68f0b8b07f77558b3c14a8fea8a36648c86d9244f73.js" integrity="sha256-l2auacWJ57jxq7aPC4sH93VYs8FKj&#43;qKNmSMhtkkT3M=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
