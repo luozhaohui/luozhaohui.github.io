@@ -18,7 +18,7 @@
       
       <guid>https://luozhaohui.github.io/post/2026/2026-12-07-ai-software-organization/</guid>
       
-        <description>&lt;p&gt;结合我们之前讨论的&lt;a href=&#34;https://luozhaohui.github.io/post/2026/2026-12-02-getting-along-with-ai/&#34;&gt;「需求—决策—执行—反馈闭环」框架&lt;/a&gt;，我认为，&lt;code&gt;AI&lt;/code&gt; 对软件公司最深远的影响，并不是让工程师写代码的速度提高几倍，也不只是减少工程师的数量，而是&lt;strong&gt;改变整个组织的生产关系、分工方式、决策机制和人才价值体系。&lt;/strong&gt;&lt;/p&gt;
+        <description>&lt;p&gt;从&lt;a href=&#34;https://luozhaohui.github.io/post/2026/2026-12-02-getting-along-with-ai/&#34;&gt;「需求—决策—执行—反馈闭环」框架&lt;/a&gt;来看，&lt;code&gt;AI&lt;/code&gt; 能让工程师写代码更快，也可能减少团队所需的工程师人数。对软件公司而言，最深远的影响在于&lt;strong&gt;改变整个组织的生产关系、分工方式、决策机制和人才价值体系&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;过去的软件公司，是围绕稀缺的工程执行能力建立起来的组织；未来的软件公司，将越来越多地围绕稀缺的价值发现能力、决策能力和人类注意力建立组织。&lt;/p&gt;
 &lt;p&gt;截至 &lt;code&gt;2026&lt;/code&gt; 年 &lt;code&gt;12&lt;/code&gt; 月，&lt;code&gt;Anthropic&lt;/code&gt;、&lt;code&gt;OpenAI&lt;/code&gt;、&lt;code&gt;Google&lt;/code&gt;、&lt;code&gt;Microsoft&lt;/code&gt; 等领先科技公司已经公开了相当有价值的内部实践。其中一些变化，已经不再是理论上的预测，而是正在发生的组织变革。&lt;/p&gt;
 &lt;hr&gt;
@@ -120,7 +120,7 @@
 &lt;li&gt;&lt;strong&gt;具备深厚系统技术能力的专家（&lt;code&gt;Deep Systems Experts&lt;/code&gt;）。&lt;/strong&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;单纯的代码产出速度，已经不再是他们最看重的能力。&lt;/p&gt;
-&lt;p&gt;这与我们之前的讨论高度一致：&lt;strong&gt;将执行能力交给 &lt;code&gt;AI&lt;/code&gt;，将更多的组织资源投入需求发现、决策和复杂问题的解决。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这些做法让团队把更多执行工作交给 &lt;code&gt;AI&lt;/code&gt;，从而有更多资源用于&lt;strong&gt;发现需求、作出决策和解决复杂问题&lt;/strong&gt;。&lt;/p&gt;
 &lt;h3 id=&#34;2-openai从-software-engineering-走向-harness-engineering&#34;&gt;&lt;code&gt;2&lt;/code&gt;. &lt;code&gt;OpenAI&lt;/code&gt;：从 &lt;code&gt;Software Engineering&lt;/code&gt; 走向 &lt;code&gt;Harness Engineering&lt;/code&gt;&lt;/h3&gt;
 &lt;p&gt;&lt;code&gt;2026&lt;/code&gt; 年 &lt;code&gt;2&lt;/code&gt; 月 &lt;code&gt;11&lt;/code&gt; 日，&lt;code&gt;OpenAI&lt;/code&gt; 发表了一篇非常值得软件公司技术管理者阅读的文章：&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://openai.com/index/harness-engineering/&#34;&gt;Harness engineering: leveraging Codex in an agent-first world&lt;/a&gt;&lt;/p&gt;
@@ -296,15 +296,7 @@
   &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;传统组织强调每个人负责自己擅长的环节，未来组织则更强调每个团队能够独立交付什么价值。&lt;/p&gt;
-&lt;p&gt;例如，一个地图导航软件公司，传统上可能按照 &lt;code&gt;UI&lt;/code&gt;、地图渲染、路径规划、数据处理、平台适配、测试等专业职能组织项目。&lt;/p&gt;
-&lt;p&gt;未来可以更多地围绕用户价值组织团队，例如：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;地图视觉体验团队。&lt;/li&gt;
-&lt;li&gt;导航与驾驶体验团队。&lt;/li&gt;
-&lt;li&gt;系统性能与稳定性团队。&lt;/li&gt;
-&lt;li&gt;客户定制与交付团队。&lt;/li&gt;
-&lt;li&gt;共享技术平台团队。&lt;/li&gt;
-&lt;/ul&gt;
+&lt;p&gt;围绕价值目标组建团队时，可以将产品、设计、开发和测试等能力集中到同一个团队，由团队负责从需求验证到交付后的反馈，并根据实际使用效果决定下一步改进方向。&lt;/p&gt;
 &lt;p&gt;每个价值团队都拥有一定的跨技术栈能力，并利用 &lt;code&gt;AI&lt;/code&gt; 完成大量跨领域的工作。&lt;/p&gt;
 &lt;p&gt;底层引擎、核心算法、安全和复杂系统架构仍然需要专业团队，不能简单取消专业分工。但产品交付不应该过度受限于部门边界。&lt;/p&gt;
 &lt;h3 id=&#34;3-中层管理者的价值将被重新定义&#34;&gt;&lt;code&gt;3&lt;/code&gt;. 中层管理者的价值将被重新定义&lt;/h3&gt;
@@ -402,7 +394,7 @@
       &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;其中，我认为有两类人才尤其重要。&lt;/p&gt;
+&lt;p&gt;其中，两类人才尤其重要。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;第一类：具有产品品味和自主创造能力的通才。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;他们能够发现问题，定义需求，快速构建原型，并独立完成从想法到产品的过程。他们不必精通所有技术，但能够理解技术边界，并有效驾驭 &lt;code&gt;AI&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;第二类：拥有深厚专业能力的专家。&lt;/strong&gt;&lt;/p&gt;
@@ -411,7 +403,6 @@
 &lt;p&gt;&lt;code&gt;AI&lt;/code&gt; 并不会让技术深度失去意义。相反，当普通技术实现越来越廉价时，真正能够解决困难问题、作出高质量技术判断的专家，可能具有更大的杠杆效应。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;三ai-时代最大的组织瓶颈决策吞吐量&#34;&gt;三、&lt;code&gt;AI&lt;/code&gt; 时代最大的组织瓶颈：决策吞吐量&lt;/h2&gt;
-&lt;p&gt;这一点与我们之前讨论的理论框架直接相关。&lt;/p&gt;
 &lt;p&gt;假设一家软件公司的执行能力在引入 &lt;code&gt;AI&lt;/code&gt; 后提高了五倍，但公司的需求发现、战略决策和反馈闭环能力没有发生变化。&lt;/p&gt;
 &lt;p&gt;下面是一个简化的组织吞吐量模型。&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34; alt=&#34;AI 时代的组织瓶颈模型：需求发现 12，决策 10，执行 50，反馈闭环 15&#34;&gt;&lt;/p&gt;
@@ -545,8 +536,8 @@
 &lt;p&gt;&lt;strong&gt;未来公司的竞争力，不仅取决于使用了什么 &lt;code&gt;AI&lt;/code&gt;，更取决于它建立了一个什么样的环境让 &lt;code&gt;AI&lt;/code&gt; 创造价值。&lt;/strong&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;六传统软件公司应该如何进行-ai-转型&#34;&gt;六、传统软件公司应该如何进行 &lt;code&gt;AI&lt;/code&gt; 转型？&lt;/h2&gt;
-&lt;p&gt;对于一家已经拥有大量历史代码、多个产品线、成熟客户和复杂技术体系的软件公司，我不建议一开始就进行大规模裁员或者组织重组。&lt;/p&gt;
-&lt;p&gt;更合理的方式是逐步改变生产方式，再根据新的生产方式调整组织。&lt;/p&gt;
+&lt;p&gt;对于已经拥有大量历史代码、多个产品线、成熟客户和复杂技术体系的软件公司，更稳妥的做法是先逐步改变生产方式。&lt;/p&gt;
+&lt;p&gt;新的生产方式逐渐成形后，再据此决定如何调整组织，包括是否需要大规模裁员或重组。&lt;/p&gt;
 &lt;table&gt;
   &lt;thead&gt;
       &lt;tr&gt;
@@ -629,7 +620,7 @@
 &lt;p&gt;如果绩效机制依然奖励工作量、管理人数、代码数量和流程复杂度，那么员工就缺乏真正推动自动化和组织精简的动力。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;七未来软件公司的四层能力架构&#34;&gt;七、未来软件公司的四层能力架构&lt;/h2&gt;
-&lt;p&gt;回到我们最初的「需求—决策—执行—反馈闭环」框架，我认为未来软件公司的组织，可以围绕这四种能力重新构建。&lt;/p&gt;
+&lt;p&gt;未来的软件公司可以围绕需求发现、决策、执行和反馈闭环四种能力重新设计组织结构。&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.png&#34; alt=&#34;未来软件公司的四层能力架构：需求、决策、执行、反馈闭环&#34;&gt;&lt;/p&gt;
 &lt;p&gt;这里还有一个很重要的原则：&lt;/p&gt;
 &lt;p&gt;这四层不应该被固化为四个等级森严的管理部门。理想情况下，每一个具有自主性的产品团队，都应该在自己的职责范围内具备完整的四环节能力。&lt;/p&gt;
