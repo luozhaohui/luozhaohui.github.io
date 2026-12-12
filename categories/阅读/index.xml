@@ -4919,7 +4919,7 @@
 &lt;strong&gt;豆瓣链接&lt;/strong&gt;： &lt;a href=&#34;https://book.douban.com/subject/1148282/&#34;&gt;https://book.douban.com/subject/1148282/&lt;/a&gt;&lt;br&gt;
 &lt;strong&gt;出版信息&lt;/strong&gt;： Harold Abelson、Gerald Jay Sussman、Julie Sussman / 裘宗燕 / 机械工业出版社 / 2004-2 / 45.00元&lt;br&gt;
 &lt;strong&gt;标签&lt;/strong&gt;： 软件开发                &lt;strong&gt;评分&lt;/strong&gt; ：&lt;strong&gt;★★★★★&lt;/strong&gt;&lt;br&gt;
-&lt;strong&gt;我的评论&lt;/strong&gt;： 跳过语法、开发环境等杂碎，直接享受纯思维的乐趣，也只有scheme这么纯的语言能够做到：程序抽象、数据抽象、语言抽象、机器抽象，顺带介绍了lambda表达式、流、惰性求值、寄存器、垃圾回收、编译与解释等等概念。当作程序入门读难度有点大，也许&lt;!-- raw HTML omitted --&gt;更适合担当此任。从今而后，我要把程序员分为两种：一种读过SICP，另一种没读过SICP。&lt;/p&gt;&lt;/blockquote&gt;
+&lt;strong&gt;我的评论&lt;/strong&gt;： 跳过语法、开发环境等杂碎，直接享受纯思维的乐趣，也只有 &lt;code&gt;scheme&lt;/code&gt; 这么纯的语言能够做到：程序抽象、数据抽象、语言抽象、机器抽象，顺带介绍了 &lt;code&gt;lambda&lt;/code&gt; 表达式、流、惰性求值、寄存器、垃圾回收、编译与解释等等概念。当作程序入门读难度有点大，也许《&lt;code&gt;How to Design Programs&lt;/code&gt;》更适合担当此任。从今而后，我要把程序员分为两种：一种读过 &lt;code&gt;SICP&lt;/code&gt;，另一种没读过 &lt;code&gt;SICP&lt;/code&gt;。&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h4 id=&#34;no6-c-api设计&#34;&gt;No.6 C++ API设计&lt;/h4&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;图书名称&lt;/strong&gt;： &lt;a href=&#34;https://book.douban.com/subject/24869855/&#34;&gt;C++ API设计&lt;/a&gt;&lt;br&gt;
