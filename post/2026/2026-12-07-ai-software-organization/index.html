@@ -81,7 +81,7 @@
   <meta itemprop="description" content="当 AI 加快软件研发，需求发现、决策和结果验证如何跟上？从科技公司的实践出发，讨论研发流程、组织分工和人才评价的变化。">
   <meta itemprop="datePublished" content="2026-12-07T00:00:00+08:00">
   <meta itemprop="dateModified" content="2026-12-07T00:00:00+08:00">
-  <meta itemprop="wordCount" content="7789">
+  <meta itemprop="wordCount" content="7751">
   <meta itemprop="keywords" content="人工智能,组织管理">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AI 将如何重构软件公司的组织形态？">
@@ -360,16 +360,16 @@
 
         
         <div class="post-content">
-          <p>随着 AI 迅速普及，软件公司“被迫”走向 <code>AI</code> 化运营。写代码、做原型的速度随之提升，团队能够同时产出多种方案，再根据试用反馈做选择。但同一份需求与设计交给 <code>AI</code> 实现，也可能得到不同结果。与传统古法（手写）编程相比，代码产出速度确实大幅提升，但结果的不确定性也同步放大，现有的分工模式和协作流程因此遇到了三个问题：一个不确定性问题，以及两类效率不匹配问题。</p>
+          <p>随着 <code>AI</code> 迅速普及，软件公司“被迫”走向 <code>AI</code> 化运营。与古法（手写）编程相比，写代码、做原型快了很多。团队可以同时产出几种方案，再根据试用反馈作选择。但准备交付的实现还得人工逐项核验，原有的分工和协作流程因此遇到了三个问题。</p>
 <ol>
-<li><strong>结果的不确定性</strong>：工程师对实现的控制方式变了。手写代码时，工程师能够产出确定的结果；交给 <code>AI</code> 后，同样的需求与设计可能得到不确定的结果。</li>
-<li><strong>工程师效率不匹配</strong>：工程师的理解和判断跟不上代码产出速度。工程师需要先读懂 AI 生成的代码，再评估改动对现有系统的影响，然后核对测试结果，并据此决定是否验收以及能否交付；这些环节仍需要时间和注意力。</li>
-<li><strong>流程效率不匹配</strong>：原有的部门协作节奏跟不上执行速度的提升。传统研发流程是串行模式，围绕有限的工程人力进行排期、分工和评审，一个环节完成后才交给下一环节。当执行提速后，如果决策、审批和交接仍按这种链式节奏推进，省下的开发时间就可能耗在环节间的交接和等待上。</li>
+<li><strong>结果的不确定性</strong>：手写代码时，工程师直接决定具体实现，能得到确定的结果。而把同一份需求和设计交给 <code>AI</code>，多次生成的结果可能不同，工程师依然得核对 <code>AI</code> 的产出。</li>
+<li><strong>工程师效率不匹配</strong>：工程师需要理解和评审 <code>AI</code> 生成的代码，评估其对现有系统的影响，核对测试结果，再判断是否符合验收标准、能否交付。团队完成评审的速度跟不上 <code>AI</code> 的产出速度。</li>
+<li><strong>流程效率不匹配</strong>：不少研发流程依赖部门之间的串行交接。团队按可用的人手排期、分工和评审，一个环节完成后才交给下一环节。执行提速后，如果决策、审批和交接仍按这种节奏推进，省下的开发时间就可能耗在等待上。</li>
 </ol>
 <p>为应对不确定性，工程上要在实现前明确需求边界、技术路线、实现约束和验收标准。交付前用审查和测试核验实现是否符合这些约定；常规检查可以自动化，工程师则把注意力集中在理解实现、评估关键风险和判断能否交付上。交付后还要跟踪实际使用效果，验证用户需求是否真正得到满足。</p>
-<p>前一篇讲过<a href="/post/2026/2026-12-02-getting-along-with-ai/">需求发现、决策、执行与反馈如何相接</a>。当执行提速后，软件团队需要重新审视排期、评审和跨部门交接，弄清哪里在等待、哪些决定可以由团队直接作出。日常取舍可以交给最接近问题的跨职能团队，由团队负责验证用户需求、交付方案并跟进使用效果。执行提速的成效，最终要看价值发现与实现能否加快。</p>
+<p>前一篇讲过<a href="/post/2026/2026-12-02-getting-along-with-ai/">需求发现、决策、执行与反馈如何相接</a>。当执行提速后，软件团队需要重新审视排期、评审和跨部门交接，弄清哪里在等待、哪些决定可以由团队直接作出。日常取舍可以交给最接近问题的跨职能团队，由团队负责验证用户需求、交付方案并跟进使用效果。执行提速的成效，最终要看能否加快价值发现与实现。</p>
 <hr>
-<h2 id="一硅谷领先科技公司正在发生什么">一、六家科技公司怎样调整研发工作？</h2>
+<h2 id="一六大科技公司怎样应对-ai-工作流">一、六大科技公司怎样应对 <code>AI</code> 工作流？</h2>
 <h3 id="1-anthropic扁平化组织模糊岗位边界分散决策权"><code>1</code>. <code>Anthropic</code>：扁平化组织、模糊岗位边界、分散决策权</h3>
 <h4 id="内部生产力与人才结构的变化">内部生产力与人才结构的变化</h4>
 <p><code>Anthropic</code> 于 <code>2026</code> 年 <code>10</code> 月 <code>16</code> 日发布了一份基于公司内部员工、招聘、工作产出和 <code>AI</code> 使用数据的研究报告：《<code>How employment is changing at Anthropic</code>》。</p>
@@ -390,7 +390,7 @@
       <tr>
           <td>初级技术人才招聘占比</td>
           <td><strong><code>27%</code> → <code>9%</code></strong></td>
-          <td>不是初级员工总数下降，而是招聘结构变化</td>
+          <td>反映新招技术人员的职级构成</td>
       </tr>
       <tr>
           <td>工程师与产品经理比例</td>
@@ -499,7 +499,8 @@
 <p>这些代码不仅包括业务代码，还包括测试、<code>CI/CD</code>、文档、监控系统和内部开发工具。该项目后来扩展到七名工程师，并拥有数百名内部用户。</p>
 <h4 id="工程师不写代码那么工程师做什么">工程师不写代码，那么工程师做什么？</h4>
 <p><code>OpenAI</code> 把这种工作称为 <strong><code>Harness Engineering</code></strong>。工程师给 <code>Agent</code> 配好可运行的环境，把技术约束写成可执行的规则，让每次改动都可以通过测试、日志等手段核验。</p>
-<p><img src="/image/posts/2026/ai-software-organization/01_harness_engineering.png" alt="基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式"></p>
+<p><a href="/image/posts/2026/ai-software-organization/01_harness_engineering.png"><img src="/image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp" alt="基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式"></a></p>
+<p><a href="/image/posts/2026/ai-software-organization/01_harness_engineering.png">点击查看原图</a></p>
 <p><em>基于 <code>OpenAI</code> 公开实践归纳的工程组织模式。</em></p>
 <p>在这个实验中，<code>AI</code> 可以自主完成一系列工作：</p>
 <ol>
@@ -564,71 +565,63 @@
 <h3 id="5-microsoft个人效率提升不等于团队效率提升"><code>5</code>. <code>Microsoft</code>：个人效率提升不等于团队效率提升</h3>
 <p><code>2026</code> 年 <code>9</code> 月 <code>3</code> 日，<code>Microsoft Digital</code> 公开总结了其内部 <code>AI</code> 研发转型经验。</p>
 <p>他们最初让工程师自行使用 <code>AI</code> 工具，结果发现：<strong>个人开发效率提高了，却没有转化为团队整体效率的提高。</strong></p>
-<p>原因在于传统软件开发流程存在太多人工交接，每一次交接都可能导致原始需求、业务意图和技术约束的丢失。</p>
+<p>其中一个问题是人工交接太多，原始需求、业务意图和技术约束可能在传递中丢失。</p>
 <p>于是，<code>Microsoft Digital</code> 开始推行：</p>
 <p><strong><code>Spec-Driven Development</code>（规格驱动开发，<code>SDD</code>）。</strong></p>
 <p>其核心是建立一份持续演进、可以被人和 <code>AI</code> 共同理解的规格文档，其中包含业务目标、需求、技术约束、边界条件和测试标准。</p>
-<p>产品经理、架构师、工程师、测试人员和 <code>AI Agent</code> 围绕同一份规格工作，而不再仅仅依赖逐级传递的信息。</p>
-<p>这也验证了一个重要原则：</p>
-<p><strong>在 <code>AI</code> 时代，需求的清晰性、准确性和完整性，比以往任何时候都更加重要。</strong></p>
+<p>产品经理、架构师、工程师、测试人员和 <code>AI Agent</code> 围绕同一份规格说明工作，评审时也可以用同一套验收标准核对改动。</p>
 <h3 id="6-meta组织扁平化并不总是成功的"><code>6</code>. <code>Meta</code>：组织扁平化并不总是成功的</h3>
 <p>据 <code>Reuters</code>、<code>WIRED</code> 等媒体在 <code>2026</code> 年的报道，<code>Meta</code> 开始将大量工程人才转移到 <code>Applied AI</code> 等组织，同时尝试减少管理层级，让部分管理者转向直接创造价值的岗位。</p>
 <p>但是，大规模的组织调整也造成了员工不满、沟通问题和组织不稳定。<code>2026</code> 年 <code>6</code> 月，<code>Meta CTO</code> 在内部承认，部分 <code>AI</code> 重组的推行过程存在严重问题。</p>
-<p>这说明：</p>
-<ul>
-<li>减少管理者不等于消除管理瓶颈。</li>
-<li>减少层级不等于实现决策权下放。</li>
-<li>组织扁平化不等于让老板直接管理更多人。</li>
-<li>强制员工使用 <code>AI</code> 不等于真正完成 <code>AI</code> 转型。</li>
-</ul>
-<p><strong>真正有效的扁平化，必须同时伴随着信息透明、决策权下放、责任明确和反馈闭环的重建。</strong></p>
+<p>压缩层级之后，团队还需要知道哪些决定可以自己作出、谁为结果负责，以及怎样把反馈交给作决定的人。如果多数决定依旧集中审批，少数负责人仍可能成为瓶颈。</p>
 <hr>
 <h2 id="二ai-将从根本上改变软件公司的组织结构">二、执行提速后，团队该怎样分工？</h2>
 <h3 id="1-从金字塔型组织走向网络型组织"><code>1</code>. 从金字塔型组织走向网络型组织</h3>
 <p>传统软件公司的组织结构，本质上是为了组织大量专业人员共同完成复杂任务。</p>
-<p><img src="/image/posts/2026/ai-software-organization/02_organization_structure.png" alt="传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织"></p>
+<p><a href="/image/posts/2026/ai-software-organization/02_organization_structure.png"><img src="/image/posts/2026/ai-software-organization/02_organization_structure-1440.webp" alt="传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织"></a></p>
+<p><a href="/image/posts/2026/ai-software-organization/02_organization_structure.png">点击查看原图</a></p>
 <p>未来更有可能出现的是由若干小型、高自主性的团队组成的网络型组织。</p>
 <p>每个团队都能够相对独立地完成需求发现、决策、执行和反馈，减少日常工作中的跨部门交接。</p>
 <p>公司高层主要负责战略方向、价值标准、资源分配和重大风险决策，而不是审批每一个具体任务。</p>
 <p>这实际上是一种<strong>战略集中、战术分布、执行并行、反馈开放</strong>的组织结构。</p>
 <h3 id="2-从按专业技能分工转向按价值目标分工"><code>2</code>. 围绕同一个产品目标组队</h3>
-<p>传统软件公司往往按照技能和专业领域划分部门：</p>
+<p>传统软件公司往往按技能和专业领域划分部门。围绕同一个产品目标组队后，各专业可以这样配合。</p>
 <table>
   <thead>
       <tr>
           <th>传统职能型组织</th>
-          <th>围绕产品目标的分工</th>
+          <th>同一产品团队中的职责</th>
       </tr>
   </thead>
   <tbody>
       <tr>
           <td><code>UI/UX Team</code></td>
-          <td>用户体验团队</td>
+          <td>观察用户怎样使用产品，设计和验证交互方案</td>
       </tr>
       <tr>
           <td><code>Frontend Team</code></td>
-          <td>产品功能团队</td>
+          <td>实现界面和交互，与后端协作完成产品功能</td>
       </tr>
       <tr>
           <td><code>Backend Team</code></td>
-          <td>业务能力团队</td>
+          <td>实现同一功能需要的业务逻辑、接口和数据处理</td>
       </tr>
       <tr>
           <td><code>QA Team</code></td>
-          <td>产品质量与反馈体系</td>
+          <td>参与制定验收标准，验证改动并跟进上线问题</td>
       </tr>
       <tr>
           <td><code>DevOps Team</code></td>
-          <td>共享工程基础设施</td>
+          <td>用共享工程工具支持构建、发布和监控</td>
       </tr>
       <tr>
           <td><code>Project Management Team</code></td>
-          <td>产品与业务目标负责人</td>
+          <td>协调交付节奏和跨团队依赖，跟进风险</td>
       </tr>
   </tbody>
 </table>
-<p>围绕同一个产品目标组建小团队时，产品、设计、开发和测试可以一起确认需求与验收标准，由团队完成交付，再根据上线反馈决定下一步改什么。</p>
-<p>每个价值团队都拥有一定的跨技术栈能力，并利用 <code>AI</code> 完成大量跨领域的工作。</p>
+<p>产品、设计、开发和测试可以一起确认需求与验收标准，由团队完成交付，再根据上线反馈决定下一步改什么。</p>
+<p>这样的产品团队具备一定的跨技术栈能力，并能利用 <code>AI</code> 完成一部分跨领域的工作。</p>
 <p>底层引擎、核心算法、安全和复杂系统架构仍然需要专业团队，不能简单取消专业分工。但产品交付不应该过度受限于部门边界。</p>
 <h3 id="3-中层管理者的价值将被重新定义"><code>3</code>. 中层管理者的价值将被重新定义</h3>
 <p>传统中层管理者的很多工作，实际上属于信息处理和协调工作。</p>
@@ -690,7 +683,7 @@
 <p>将能而君不御者胜。</p></blockquote>
 <p>管理的最高价值，不是控制每一项具体工作，而是建立一个即使不需要自己事事干预，也能够持续作出高质量决策的组织。</p>
 <h3 id="4-工程师将出现新的能力分化"><code>4</code>. 工程师将出现新的能力分化</h3>
-<p>未来工程师的主要发展方向，可能不再局限于传统的 <code>Junior</code>、<code>Senior</code>、<code>Staff</code>、<code>Principal</code> 等技术成长路线，而是逐渐形成几种不同的能力类型。</p>
+<p><code>Junior</code>、<code>Senior</code>、<code>Staff</code>、<code>Principal</code> 是工程师的职级。同一职级的工程师可能发展出不同的专长，例如产品设计、复杂系统设计或 <code>Agent</code> 编排。</p>
 <table>
   <thead>
       <tr>
@@ -730,17 +723,19 @@
 <p>他们能够发现问题，定义需求，快速构建原型，并独立完成从想法到产品的过程。他们不必精通所有技术，但能够理解技术边界，并有效驾驭 <code>AI</code>。</p>
 <p><strong>第二类：拥有深厚专业能力的专家。</strong></p>
 <p>例如编译器与程序语言设计、性能与可靠性优化、分布式与容错系统、实时嵌入式与功能安全、控制理论与机器人系统等领域的专家。</p>
-<p>他们的价值不再仅仅是编写复杂代码，而在于判断 AI 生成的方案是否正确，识别隐藏的系统性问题，并将领域知识转化为可靠的工程约束、安全边界和验证标准。</p>
+<p>他们的价值不再仅仅是编写复杂代码，而在于判断 <code>AI</code> 生成的方案是否正确，识别隐藏的系统性问题，并将领域知识转化为可靠的工程约束、安全边界和验证标准，并将其沉淀为可供 <code>AI</code> 使用的 <code>SKILL</code>。</p>
 <p><code>AI</code> 并不会让技术深度失去意义。相反，当普通技术实现越来越廉价时，真正能够解决困难问题、作出高质量技术判断的专家，可能具有更大的杠杆效应。</p>
 <hr>
-<h2 id="三ai-时代最大的组织瓶颈决策吞吐量">三、执行提速后，决策为何容易成为瓶颈？</h2>
+<h2 id="三执行提速后人类决策为何容易成为瓶颈">三、执行提速后，人类决策为何容易成为瓶颈？</h2>
 <p>假设一家软件公司的执行能力在引入 <code>AI</code> 后达到原来的五倍，需求发现、决策和反馈处理能力保持不变。</p>
 <p>下面是一个简化的组织吞吐量模型。假设每项任务都经过四个环节，各环节的积压量长期保持稳定。</p>
-<p><img src="/image/posts/2026/ai-software-organization/03_decision_bottleneck.png" alt="AI 时代的组织瓶颈模型，需求发现、决策、执行和反馈处理能力分别为每周 12、10、50 和 15 项。模型交付上限为每周 10 项，达到上限时的执行能力利用率为 20%"></p>
+<p><a href="/image/posts/2026/ai-software-organization/03_decision_bottleneck.png"><img src="/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp" alt="AI 时代的组织瓶颈模型，需求发现、决策、执行和反馈处理能力分别为每周 12、10、50 和 15 项。模型交付上限为每周 10 项，达到上限时的执行能力利用率为 20%"></a></p>
+<p><a href="/image/posts/2026/ai-software-organization/03_decision_bottleneck.png">点击查看原图</a></p>
 <p><em>图中数值用于演示瓶颈效应。假设任务规模相近，各环节的处理能力以每周能完成多少项来衡量。</em></p>
-<p>决策环节的处理能力最低，所以模型交付上限为每周 <code>10</code> 项。达到这一上限时，执行能力利用率为 <code>10 / 50 × 100% = 20%</code>。</p>
-<p>如果每周送审的改动持续多于审完的改动，待审队列就会变长。用<a href="/post/annual-reading/2024-12-28-reading/#no54-%e7%b3%bb%e7%bb%9f%e4%b9%8b%e7%be%8e">《系统之美》</a>里的概念来说，排队的改动是存量，送审和完成审查分别是流入和流出。</p>
-<p>排队也可能出现在别处。工程师做出了几种方案，负责人还来不及选。下一批需求可能还没定下来，写好的改动也可能卡在交付前的测试、审查或合并。团队得先看清是哪一环跟不上，才知道该调整什么。</p>
+<p>按图中的设定，执行能力从每周 <code>10</code> 项增至 <code>50</code> 项，交付上限前后都是每周 <code>10</code> 项。提速前，执行和决策并列为瓶颈。提速后，决策成为唯一的瓶颈。达到交付上限时，执行能力利用率为 <code>10 / 50 × 100% = 20%</code>。</p>
+<p>工程师很快做出了几种方案，负责人却来不及理解和选择。那么负责人的决策能力就是瓶颈。</p>
+<p>每周新提交 <code>PR</code> 的速度持续快于评审 <code>PR</code> 的速度，那么待审 <code>PR</code> 就会排队累积，这不仅增加了开发等待的时间，还增加了代码合并冲突的风险。那么评审就是瓶颈。</p>
+<p>团队得先看清是哪一环跟不上，才知道该调整什么。</p>
 <h3 id="从集中式决策走向分布式决策">从集中式决策走向分布式决策</h3>
 <p>借用计算机系统的概念来看：</p>
 <p>传统公司类似于一个拥有大量并行计算单元，却只有一个串行调度节点的系统。</p>
@@ -798,13 +793,15 @@
 <hr>
 <h2 id="四软件研发流程将如何改变">四、软件研发流程将如何改变？</h2>
 <p>传统的软件研发流程：</p>
-<p><img src="/image/posts/2026/ai-software-organization/04_traditional_workflow.png" alt="传统软件研发流程：以人工交接和串行流程为主"></p>
+<p><a href="/image/posts/2026/ai-software-organization/04_traditional_workflow.png"><img src="/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp" alt="传统软件研发流程：以人工交接和串行流程为主"></a></p>
+<p><a href="/image/posts/2026/ai-software-organization/04_traditional_workflow.png">点击查看原图</a></p>
 <p><code>AI</code> 原生的软件研发流程：</p>
-<p><img src="/image/posts/2026/ai-software-organization/05_ai_native_workflow.png" alt="AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环"></p>
-<p>原来靠人工交接的工作，可以通过共同维护的规格、自动化测试和上线反馈衔接起来。比如先做出能交给用户试用的最小原型，观察他们怎么用，再决定下一轮改什么。<code>AI</code> 可以缩短做出原型的时间，试用和判断仍需要时间。</p>
-<p>传统的 <code>Scrum</code>、<code>Sprint</code>、<code>Stand-up</code>、<code>Story Point</code> 等机制，也需要重新审视。</p>
-<p>这些机制很大程度上是为了管理稀缺的人工执行资源而设计的。当执行成本和执行周期发生根本性变化时，其价值也会发生变化。</p>
-<p>未来更重要的指标，可能是从发现问题到实现用户价值的时间，而不是完成了多少 <code>Story Point</code>。</p>
+<p><a href="/image/posts/2026/ai-software-organization/05_ai_native_workflow.png"><img src="/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp" alt="AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环"></a></p>
+<p><a href="/image/posts/2026/ai-software-organization/05_ai_native_workflow.png">点击查看原图</a></p>
+<p>原来靠人工交接的工作，可以通过共同维护的规格说明、自动化测试和上线反馈衔接起来。比如先做出能交给用户试用的最小原型，观察他们怎么用，再决定下一轮改什么。<code>AI</code> 可以缩短做出原型的时间，试用和判断仍需要时间。</p>
+<p>执行提速后，团队可以重新评估排期和估算方式，例如 <code>Sprint</code> 的周期和 <code>Story Point</code> 的用法。</p>
+<p>在 <code>Scrum</code> 里，<code>Daily Scrum</code> 用来检查进展和安排接下来的工作，<code>Sprint Review</code> 用来检视迭代结果、商量下一步怎么调整。代码写得更快，这些工作仍然需要时间。</p>
+<p>更值得跟踪的是，从发现用户问题到通过实际使用验证方案效果，前后用了多久。</p>
 <hr>
 <h2 id="五企业真正需要建设的-ai-基础设施">五、企业真正需要建设的 <code>AI</code> 基础设施</h2>
 <p>很多传统软件公司所谓的 <code>AI</code> 转型，只是给工程师购买 <code>Cursor</code>、<code>Claude Code</code>、<code>Codex</code> 或 <code>GitHub Copilot</code> 的账号。</p>
@@ -948,7 +945,8 @@
 <p>如果绩效机制依然奖励工作量、管理人数、代码数量和流程复杂度，那么员工就缺乏真正推动自动化和组织精简的动力。</p>
 <hr>
 <h2 id="七每个产品团队都要具备的四种能力">七、每个产品团队都要具备的四种能力</h2>
-<p><img src="/image/posts/2026/ai-software-organization/06_four_layer_framework.png" alt="产品团队的四种能力：需求发现、决策、执行与反馈"></p>
+<p><a href="/image/posts/2026/ai-software-organization/06_four_layer_framework.png"><img src="/image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp" alt="产品团队的四种能力：需求发现、决策、执行与反馈"></a></p>
+<p><a href="/image/posts/2026/ai-software-organization/06_four_layer_framework.png">点击查看原图</a></p>
 <p>一个产品团队应能在自己的职责范围内发现需求、作出取舍、完成交付，并用上线反馈修正下一轮判断。四个环节连起来，就形成了团队的反馈闭环。公司可以提供统一的质量标准和共享工程环境，协助团队处理跨部门的依赖和风险。</p>
 <h2 id="八组织调整后的三个问题">八、组织调整后的三个问题</h2>
 <p>小团队、即时规划和自动化验证能推广到什么程度，要看公司已有的代码、产品和客户承诺。日常决策交给团队以后，还得回答三个问题。</p>
@@ -958,10 +956,10 @@
 <li><strong>高风险改动由谁批准？</strong> 涉及安全、合规或客户承诺的变更，发布前就应明确谁复核、谁批准。发现问题时，也要知道谁有权暂停发布或决定回滚。</li>
 </ul>
 <h2 id="结语">结语</h2>
-<p>日常取舍可以交给了解产品的团队，跨团队改动和高风险决策由相关负责人复核。调整组织分工和流程的成效，最终要看价值发现与实现有没有提速。团队要能更快发现用户需求，判断哪些值得投入，更快把方案交到用户手中，再通过实际使用验证方案是否满足了这些需求，再根据反馈来调整业务流程和组织文化。合理的反馈不只看交付结果，也要看团队是否据此修正了原有假设、抛弃了过时的做法，组织文化和认知才算真正得到提升。</p>
+<p>日常取舍可以交给了解产品的团队，跨团队改动和高风险决策由相关负责人复核。调整组织分工和流程的成效，最终要看价值发现与实现有没有提速。团队要能更快发现用户需求，判断哪些值得投入，更快把方案交到用户手中，再通过用户反馈或者市场反馈验证方案是否满足这些需求。</p>
+<p>用户反馈的结果要带回下一轮判断，看看原有的假设还站不站得住，哪些做法已经过时。技术和用户需求变了，企业也该重新审视自己的使命和战略，想清楚今天要为谁解决什么问题。过去形成的组织文化，哪些值得坚持，哪些需要随时代调整？</p>
 <hr>
 <h2 id="值得深入阅读的原始资料">值得深入阅读的原始资料</h2>
-<p>以下六篇资料尤其适合软件公司的 <code>CTO</code>、技术负责人和组织管理者阅读。</p>
 <table>
   <thead>
       <tr>
