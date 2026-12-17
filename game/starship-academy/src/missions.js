@@ -1,16 +1,16 @@
 // Untouched Python views follow the blocks. Editing creates an independent draft.
 data.pyDrafts??={}
 const pyTips=[
- 'move() 每次飞一格。你可以复制这一行，或者把格数写进括号。',
- '先用 start_engine() 启动引擎，最后用 scan() 扫描。',
- '用 move(格数) 控制距离。船头向右时，turn_left() 会转向上方。',
- '修改 range 里的数字，让循环执行正确的次数。',
- '把每轮都要做的动作缩进四个空格，放在 for 下面。',
- 'rock_ahead() 判断前方有没有碎石。只有护盾需要放在 if 里面。',
- '先前进，再判断 signal_here()。把 reply() 放在条件成立时执行。',
- '用 energy_left() 读取实际能源。充能站在起点右边两格。',
- '观察运行轨迹，找到转错方向的那一行。左转是 turn_left()。',
- '在 def 里面定义巡检动作，然后在函数外调用 patrol() 两次，最后救援。'
+ '第一枚信标在右边三格。用 move() 一格一格追踪晨曦号的航迹。',
+ '港口引擎还没启动。先写 start_engine()，再飞到信标，用 scan() 读取求救脉冲。',
+ '信号在拐点转向上方。move(格数) 决定航程，turn_left() 让船头朝上。',
+ '星云航道长五格。把 move() 放进 for 循环，调整 range 里的次数。',
+ '三枚记录器正等待回收。让 move() 和 scan() 一起缩进到循环里。',
+ '碎石会划伤船体。用 rock_ahead() 侦察，只有发现碎石才执行 shield()。',
+ '紫色信号藏在某些格子。先 move()，再用 signal_here() 判断是否 reply()。',
+ '能源快见底了。energy_left() 会读出仪表值，充能站就在起点右边两格。',
+ '导航程序在拐点走偏了。单步观察船头，找到需要 turn_left() 的那一行。',
+ '晨曦号需要连续巡检。用 def 定义 patrol()，在主程序调用两次，再 rescue()。'
 ]
 const starters=[
  'move()',

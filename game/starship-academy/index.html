@@ -7,6 +7,14 @@
 <link rel="stylesheet" href="styles/editor.css">
 </head>
 <body data-offline-zip="../starship-academy.zip">
+<script>document.body.classList.add("is-loading")</script>
+<div id="boot" role="status" aria-live="polite" aria-label="正在载入星舰学院">
+<div class="bootCard"><div class="bootShip">✦</div><h1>星舰学院</h1><p id="bootStage">正在接通舰桥…</p>
+<progress id="bootProgress" value="0" max="100">0%</progress><span id="bootPercent">0%</span>
+<p id="bootDetail">首次访问需要装载 Python 和编程编辑器。</p>
+<button id="bootRetry" hidden onclick="location.reload()">重新加载</button></div>
+</div>
+
 <main>
 <header>
 <div class="row"><svg width="40" height="44" viewBox="0 0 40 44"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg><strong>星舰学院</strong><small>STARSHIP ACADEMY</small><span class="credit">作者：<a href="https://luozhaohui.github.io/" target="_blank" rel="noopener noreferrer">飘飘白云</a></span></div>
@@ -292,6 +300,35 @@
 </div>
 <div role="status" id="saveStatus"></div>
 </dialog>
+<script>
+(function(){
+ const scripts=[...document.querySelectorAll('script[defer][src]')]
+ const resources=[...document.querySelectorAll('link[rel="stylesheet"]')]
+ const total=scripts.length+resources.length
+ let done=0,failed=false
+ const stage=document.getElementById('bootStage'),detail=document.getElementById('bootDetail')
+ const progress=document.getElementById('bootProgress'),percent=document.getElementById('bootPercent')
+ const settle=(name,error)=>{
+  if(failed)return
+  if(error){failed=true;stage.textContent='星舰暂时无法启航';detail.textContent='载入 '+name+' 失败，请检查网络后重试。';document.getElementById('bootRetry').hidden=false;return}
+  done++
+  const value=Math.min(95,Math.round(done/total*95))
+  progress.value=value;percent.textContent=value+'%'
+  stage.textContent=name.includes('skulpt')?'正在启动 Python 引擎…':name.includes('codemirror')?'正在准备编程编辑器…':name.endsWith('.css')?'正在绘制星图界面…':'正在布置舰桥…'
+ }
+ for(const item of [...resources,...scripts]){
+  const name=item.getAttribute('src')||item.getAttribute('href')
+  item.addEventListener('load',()=>settle(name,false),{once:true})
+  item.addEventListener('error',()=>settle(name,true),{once:true})
+ }
+ window.finishBoot=()=>{
+  if(failed)return
+  progress.value=100;percent.textContent='100%';stage.textContent='舰桥就绪，准备启航！'
+  setTimeout(()=>{if(!failed){document.body.classList.remove('is-loading');document.getElementById('boot').remove()}},220)
+ }
+ setTimeout(()=>{if(!window.finishBoot||failed)return;if(document.body.classList.contains('is-loading')){stage.textContent='仍在准备舰桥…';detail.textContent='网络较慢时请稍候，或下载离线版。'}},12000)
+})()
+</script>
 <script defer src="vendor/skulpt.js"></script>
 <script defer src="src/game.js"></script>
 
@@ -319,5 +356,6 @@
 <script defer src="src/help-runner.js"></script>
 <script defer src="src/cadets.js"></script>
 <script defer src="src/main.js"></script>
+
 </body>
 </html>
