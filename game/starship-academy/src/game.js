@@ -67,13 +67,14 @@ function draw(){
  $('ship').style.filter=shield?'drop-shadow(0 0 12px cyan)':''
  $('fire').style.opacity=engine?1:0
  $('objects').innerHTML=(points[level]||[]).map(a=>{
- const color=visited.has(a)?'#60f4d1':({4:'#ffc558',5:'#ff947d',6:'#d597ff',7:'#ffdb71',9:'#72daff'})[level]
- const icon=({4:'◎',5:'',6:'◉',7:'ϟ',9:'◎'})[level]
+ const color=visited.has(a)?'#60f4d1':({1:'#ffe08a',4:'#ffc558',5:'#ff947d',6:'#d597ff',7:'#ffdb71',9:'#72daff'})[level]
+ const icon=({1:'✦',4:'◎',5:'',6:'◉',7:'ϟ',9:'◎'})[level]
  const label=({1:'站点',3:'信标',4:'记录器',5:'碎石',6:'SOS',7:'充能 +'+fuelAt(a),9:a===m[5][2]?'晨曦号':'中继站'})[level]
  return '<g transform="translate('+pos(a,3)+')" fill="'+color+'">'+
  (level===5?'<path d="M-19 -8 -7 -23 12 -16 22 4 8 21 -15 14Z" stroke="#ffbf92" fill="#a5514b"/><path d="M-19 -8 6 -5 8 21M6 -5 12 -16" fill="none" stroke="#743342"/>':
  level===9&&a===m[5][2]?'<path d="M-32 2 12 -18 26 -12 11 0 28 12 12 18Z" fill="#ddeaff"/><path d="M-20 0H8" stroke="#2f79c9" stroke-width="6"/>':
- '<circle r="22" fill="#101b39" stroke="'+color+'" stroke-width="2"/><text y="10" font-size="30" text-anchor="middle">'+icon+'</text>')+
+ (level===1?'<circle r="31" fill="'+color+'" opacity=".23"/><circle r="22" fill="#423215" stroke="'+color+'" stroke-width="3"/><text y="10" font-size="30" text-anchor="middle">'+icon+'</text>':
+ '<circle r="22" fill="#101b39" stroke="'+color+'" stroke-width="2"/><text y="10" font-size="30" text-anchor="middle">'+icon+'</text>'))+
  '<text y="-32" font-size="15" text-anchor="middle">'+(visited.has(a)?'✓ ':'')+label+'</text></g>'
  }).join('')
  $('status').textContent='船头 '+['→ 右','↓ 下','← 左','↑ 上'][(dir%4+4)%4]+'　·　'+
@@ -190,14 +191,15 @@ function completeMission(program){
  const all=Object.keys(data.logs).length===10
  $('result').textContent=all&&before<10?'十关完成，晋升舰长！':level===9?'救援成功！':'任务完成！'
  $('winStars').textContent=starsFor(level)
- const remaining=tiers.findIndex((_,j)=>!data.stars[level][j])
- $('more').hidden=remaining<0
- $('more').textContent='继续挑战 · '+tiers[remaining]
- $('more').onclick=()=>{$('win').close();load(level,remaining)}
+ const remaining=tiers.findIndex((_,j)=>j>tier&&!data.stars[level][j])
+ const nextChallenge=remaining<0?tiers.findIndex((_,j)=>!data.stars[level][j]):remaining
+ $('more').hidden=nextChallenge<0
+ $('more').textContent='留在本关 · 挑战'+tiers[nextChallenge]+' →'
+ $('more').onclick=()=>{$('win').close();load(level,nextChallenge)}
  if(countStars(level)===3)$('result').textContent=totalStars()===30?'三十星全部集齐！':'本关三星达成！'
  $('result').textContent=congratulate($('result').textContent)
  $('lesson').textContent=tiers[tier]+(earned?'挑战获得一颗星！':'挑战已完成，重复不加星。')+m[4]
- $('next').textContent=all&&level===9?'查看舰长日志':level===9?'继续未完成任务':'下一关 →'
+ $('next').textContent=all&&level===9?'查看舰长日志 →':level===9?'继续未完成任务 →':'前往第 '+(level+2)+' 关 →'
  $('win').showModal()
 }
 function info(code){
@@ -221,7 +223,7 @@ function info(code){
  $('note').textContent=code?'这是当前指令的只读示例。星舰动作由游戏提供，pass 表示暂时不做任何事。':local?'点击任务查看最近一次通关程序。进度保存在本浏览器。':'浏览器未允许本地保存，进度仅本次有效。'
  $('info').showModal()
 }
-$('again').onclick=()=>{$('win').close();home()}
+$('again').onclick=()=>$('win').close()
 $('next').onclick=()=>{
  $('win').close()
  if(level<9)return load(level+1)

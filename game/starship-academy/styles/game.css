@@ -135,7 +135,8 @@ body:not(.space) #studio{min-width:0;gap:6px}
 #levels i,#winStars{display:block;color:#ffca69;font:14px system-ui;letter-spacing:2px}
 #winStars{font-size:36px}
 #progress{letter-spacing:0}
-#more{color:var(--mint);margin-bottom:8px}
+#win #next,#win #more,#questVictory #nextQuest{display:block;width:100%;min-height:44px;margin:9px 0}
+#win #more{color:#ffe3a4;background:#49381e;border-color:#c68b3d}
 .space #difficulty{display:none}
 @media(min-width:741px) and (max-height:980px){body:not(.space) #map{max-height:max(280px,calc(100vh - 455px))}}
 @media(max-width:740px){#levels i{font-size:9px;letter-spacing:0}#challenges button{padding:5px 8px}#difficulty{gap:6px}.season small{font-size:10px}#rank{white-space:nowrap}}
@@ -254,6 +255,11 @@ body:not(.space) #studio{min-width:0;gap:6px}
 #questTabs button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
 #questStars{color:#ffca69;font-size:32px;letter-spacing:5px}
 #nextQuest{margin-bottom:10px}
+@media(max-width:600px){
+ #win,#questVictory{width:calc(100vw - 28px);max-width:420px;max-height:calc(100dvh - 28px);padding:22px 18px}
+ #win button:not([hidden]),#questVictory button:not([hidden]){display:block;width:100%;margin:8px 0;min-height:44px}
+ #win br,#questVictory br{display:none}
+}
 .questActions .earned{color:#ffda88}
 #questCommands .tools{gap:6px}
 #questCommands .tools button{padding:8px 5px;font-size:14px}

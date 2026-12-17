@@ -116,7 +116,7 @@ $('quests').onclick=()=>{
  showLibrary()
 }
 $('closeLibrary').onclick=()=>library.close()
-$('replayQuest').onclick=()=>{$('questVictory').close();home()}
+$('replayQuest').onclick=()=>$('questVictory').close()
 $('returnLibrary').onclick=()=>{$('questVictory').close();showLibrary()}
 $('newQuest').onclick=()=>editQuest('')
 $('cancelQuest').onclick=()=>editor.close()
