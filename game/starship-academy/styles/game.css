@@ -434,3 +434,14 @@ header .row,header nav{white-space:nowrap}
 .edition a{color:var(--mint);text-underline-offset:3px}
 .edition button{padding:2px 0;font-size:inherit}
 @media(max-width:480px){.edition{font-size:12px;column-gap:9px}}
+.edition #cadet{margin-left:auto;max-width:100%;padding:4px 10px;color:var(--mint);border-color:#35586a;border-radius:8px;overflow-wrap:anywhere}
+#cadetDialog{text-align:left}
+#cadetName{display:block;width:100%;padding:10px;margin-top:6px;border:1px solid #466589;border-radius:8px;background:#08162c;color:white;font:inherit}
+#result,#questResult,#heading,#currentStats{overflow-wrap:anywhere}
+.edition #scores,.scoreRow button{padding:5px 9px;color:#ffdc92;border-radius:8px;font-size:13px}
+#scoreDialog{text-align:left}
+#scoreDialog p{font-size:14px}
+.scoreRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:9px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+.scoreRow.current{color:var(--mint);background:#143c42;border-radius:8px}
+.scoreRow b{font-variant-numeric:tabular-nums}
+#winStars{overflow-wrap:anywhere}

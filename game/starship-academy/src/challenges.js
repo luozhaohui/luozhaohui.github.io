@@ -2,8 +2,8 @@ const tiers=['基础','进阶','高手']
 let tier=0,taskKey,variant
 data.selected??={}
 data.stars??=Object.fromEntries(Object.entries(data.logs).map(([i,program])=>[i,{0:program}]))
-const countStars=i=>Object.keys(data.stars[i]||{}).length
-const totalStars=()=>missions.reduce((n,_,i)=>n+countStars(i),0)
+const countStars=(i,player=data)=>Object.keys(player.stars?.[i]||{}).length
+const totalStars=(player=data)=>missions.reduce((n,_,i)=>n+countStars(i,player),0)
 const starsFor=i=>'★'.repeat(countStars(i))+'☆'.repeat(3-countStars(i))
 const originalPoints={...points}
 const challenges=[

@@ -94,7 +94,7 @@ function finishQuest(){
  if(missing.length)return stop('尚未完成：'+missing.map(g=>g.label).join('、')+'。')
  const fresh=!trial.passed
  stop('全部条件已满足！');trial.passed=true;save();tone(880);questHeader()
- $('questResult').textContent=questEarned(entry)===3?'三星达成！':'关卡已通关！'
+ $('questResult').textContent=congratulate(questEarned(entry)===3?'三星达成！':'关卡已通关！')
  $('questStars').textContent=questStars(entry)
  $('questScore').textContent=tiers[entry.active]+(fresh?'挑战获得一星！':'挑战已完成，重复不加星。')+'本次移动 '+flightDistance+' 格。'
  const next=entry.trials.findIndex(t=>!t.passed)

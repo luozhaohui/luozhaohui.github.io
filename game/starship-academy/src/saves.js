@@ -1,6 +1,6 @@
 // Files carry durable player data only. Running workers and editor state are rebuilt at startup.
 ;(()=>{
- const format='starship-academy',version=12,backupKey=key+'-before-import'
+ const format='starship-academy',version=13,backupKey=key+'-before-import'
  const dialog=$('saveDialog'),status=$('saveStatus'),input=$('saveFile')
  let pending=null,revision=0
  const own=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k)
@@ -29,8 +29,9 @@
  }
  function validate(s,legacy){
   check(record(s))
-  const fields=['blockEdits','spacePrograms','quests','activeQuest','maps','mapLinks','programNames','logs','drafts','stars','selected','pyDrafts','scripts','breakpoints','current','sample','chart','exploring','pythonMode','sound']
+  const fields=['cadetName','blockEdits','spacePrograms','quests','activeQuest','maps','mapLinks','programNames','logs','drafts','stars','selected','pyDrafts','scripts','breakpoints','current','sample','chart','exploring','pythonMode','sound']
   check(Object.keys(s).every(k=>fields.includes(k)))
+  if(own(s,'cadetName'))check(validCadetName(s.cadetName),'存档中的学员名字无效。')
   check(integer(s.current,0,9))
   for(const k of ['exploring','pythonMode','sound'])if(own(s,k))check(typeof s[k]==='boolean')
   const unique=new Set()
@@ -115,6 +116,7 @@
    ...Object.values(s.quests).flatMap(q=>q.trials.map(t=>t.blocks))]
   const points=Object.values(s.breakpoints).reduce((sum,v)=>sum+v.length,0)+trees.reduce((n,list)=>n+countPoints(list),0)
   const lines=[
+   '学员　'+(s.cadetName||'未填写'),
    '通关 '+count(s.logs)+' / 10　★ '+stars+' / 30　断点 '+points+' 个',
    '指令草稿 '+count(s.drafts)+' 份 · Python 草稿 '+count(s.pyDrafts)+' 份 · 探索程序 '+(count(s.programNames)+Object.keys(s.scripts).filter(id=>own(programExamples,id)).length)+' 份',
    '自定义星图 '+count(s.maps)+' 张 · 自定义关卡 '+count(s.quests)+' 关',
@@ -171,6 +173,7 @@
  }
  $('applySave').onclick=()=>{
   if(!pending)return
+  if(cadetTaken(pending.cadetName,key)){status.textContent='已有同名学员，请先切换到该学员再导入。';return}
   try{
    // Do not replace the active save if the browser cannot store the backup.
    const previous=localStorage.getItem(backupKey)

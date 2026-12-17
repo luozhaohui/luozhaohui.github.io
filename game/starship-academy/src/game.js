@@ -12,9 +12,24 @@ const missions=[
  ['星际救援','函数','定义「巡检」，让它前进两格并扫描。在主程序中巡检两次，再救援晨曦号。','定义只说明怎么做。点选主程序，添加「巡检」来调用它。','你把一组动作命名为函数，并调用了两次。晨曦号全员平安，欢迎两艘星舰一起回家！',[1,3,5,3],'move scan call rescue',5,'定义区放前进 2 格、扫描。主程序调用两次函数，再救援。']
 ]
 const names={probe:'探测',decode:'解码',upload:'上传',start:'⚡ 启动',move:'前进',left:'↶ 左转',right:'↷ 右转',scan:'◎ 扫描',shield:'护盾',reply:'回复',charge:'充能',call:'巡检',rescue:'救援'}
-const key='nova-academy-v1'
+const defaultKey='nova-academy-v1',activeKey=defaultKey+'-active'
+const profileKey=id=>typeof id==='string'&&/^nova-academy-v1-cadet-[0-9a-f]{24}$/.test(id)
+function currentProfile(){
+ try{
+  const id=localStorage.getItem(activeKey)
+  if(profileKey(id)&&localStorage.getItem(id))return id
+ }catch{}
+ return defaultKey
+}
+const key=currentProfile()
 let data={logs:{},drafts:{}},local=true
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{local=false}
+function validCadetName(name){
+ return typeof name==='string'&&name.length>0&&name===name.trim()&&
+  Array.from(name).length<=16&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(name)
+}
+if(!validCadetName(data.cadetName))delete data.cadetName
+function congratulate(text){return data.cadetName?data.cadetName+'，'+text:text}
 data.sound??=true
 function save(){try{localStorage.setItem(key,JSON.stringify(data));local=true}catch{local=false}
  return local}
@@ -67,6 +82,7 @@ function draw(){
 }
 function medals(){
  const n=Object.keys(data.logs).length
+ showStars()
  $('rank').textContent=['学员','少尉','中尉','少校','舰长'][n===10?4:Math.floor(n/3)]+'　'+n+' / 10　★ '+totalStars()+' / 30'
  $('levels').replaceChildren()
  missions.forEach(([name],i)=>{
@@ -167,12 +183,13 @@ function completeMission(program){
  $('more').textContent='继续挑战 · '+tiers[remaining]
  $('more').onclick=()=>{$('win').close();load(level,remaining)}
  if(countStars(level)===3)$('result').textContent=totalStars()===30?'三十星全部集齐！':'本关三星达成！'
+ $('result').textContent=congratulate($('result').textContent)
  $('lesson').textContent=tiers[tier]+(earned?'挑战获得一颗星！':'挑战已完成，重复不加星。')+m[4]
  $('next').textContent=all&&level===9?'查看舰长日志':level===9?'继续未完成任务':'下一关 →'
  $('win').showModal()
 }
 function info(code){
- $('heading').textContent=code?'Python 对照 · '+m[0]:'舰长日志 · '+$('rank').textContent
+ $('heading').textContent=code?'Python 对照 · '+m[0]:(data.cadetName?data.cadetName+'的舰长日志':'舰长日志')+' · '+$('rank').textContent
  const box=$('records');box.replaceChildren()
  if(code){let pre=document.createElement('pre');pre.textContent=blockProgram();box.append(pre)}
  else missions.forEach(([name,topic],i)=>{

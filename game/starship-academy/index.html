@@ -16,6 +16,8 @@
 <span id="editionName">本地离线版</span>
 <a id="offlineZip" download="starship-academy.zip" hidden>↓ 下载离线版 ZIP</a>
 <button class="plain" id="editionHelp">如何迁移进度？</button>
+<button id="cadet" aria-haspopup="dialog" title="设置学员名字">✎ 填写学员名字</button>
+<button id="scores">星星榜</button>
 </div>
 <div id="exampleBar" class="row" hidden><span id="exampleNote"></span><button id="returnOriginal">返回原程序</button></div>
 <div class="row season"><small>第一季　/　失落的科研船</small><small id="rank"></small></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div></div>
@@ -259,6 +261,23 @@
 </form>
 </dialog>
 <dialog id="questVictory"><h2 id="questResult">任务完成！</h2><div id="questStars"></div><p id="questScore"></p><button id="nextQuest" class="primary"></button><br><button id="questBack" hidden>↶ 回退一步</button><button id="replayQuest" class="plain">再试一次</button><button class="primary" id="returnLibrary">关卡库</button></dialog>
+<dialog id="scoreDialog" aria-labelledby="scoreTitle">
+<div class="row"><h2 id="scoreTitle">本机星星榜</h2><form method="dialog"><button class="plain" aria-label="关闭星星榜">关闭 ×</button></form></div>
+<p>每完成一个不同的教学挑战就获得一颗星，最多 30 星。星数相同并列排名。重复通关、示例练习和自定义关卡不增加榜单星数。</p>
+<div id="scoreRows"></div>
+<p>只显示本浏览器此版本的学员。每人独立保存进度和程序。切换学员会结束当前调试。</p>
+<button id="newCadet" class="primary">＋ 新建学员</button>
+</dialog>
+<dialog id="cadetDialog" aria-labelledby="cadetTitle">
+<form id="cadetForm">
+<h2 id="cadetTitle">学员名字</h2>
+<p id="cadetHint">取一个喜欢的昵称，最多 16 个字符。名字会显示在舰长日志和通关祝贺中，也会随存档导出。</p>
+<label for="cadetName">昵称</label>
+<input id="cadetName" placeholder="例如：小星" autocomplete="off" aria-describedby="cadetHint" autofocus>
+<p>留空保存可清除名字。改名不会改变游戏进度。</p>
+<div class="row saveActions"><button type="button" id="cadetCancel">取消</button><button class="primary" type="submit">保存</button></div>
+</form>
+</dialog>
 <dialog id="saveDialog" aria-labelledby="saveTitle">
 <div class="row"><h2 id="saveTitle">迁移存档</h2><button class="plain" id="saveClose" aria-label="关闭存档">✕</button></div>
 <p>在线版和本地版的进度不会自动同步。换版本或电脑时，先在原版导出 JSON 文件，再到新版导入。游戏 ZIP 不含个人存档。</p>
@@ -268,7 +287,7 @@
 <button id="undoSave" class="plain" hidden>查看导入前的备份</button>
 <div id="savePreview" hidden>
 <div class="saveCard"><b id="incomingTitle"></b><div id="incomingStats"></div></div>
-<p>确认后将替换本机全部进度、程序和断点，并重新打开游戏。两份存档不会合并。本机只保留上一次替换前的备份。</p>
+<p>确认后将替换当前学员的名字、进度、程序和断点，并重新打开游戏。两份存档不会合并。每位学员只保留上一次替换前的备份。</p>
 <div class="row saveActions"><button id="cancelSave">取消</button><button id="applySave" class="primary">确认导入</button></div>
 </div>
 <div role="status" id="saveStatus"></div>
@@ -297,6 +316,7 @@
 <script src="src/help-examples.js"></script>
 <script src="src/help.js"></script>
 <script src="src/help-runner.js"></script>
+<script src="src/cadets.js"></script>
 <script src="src/main.js"></script>
 </body>
 </html>

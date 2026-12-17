@@ -10,3 +10,4 @@ if(location.protocol==='https:'||location.protocol==='http:'){
  }
 }
 $('editionHelp').onclick=()=>$('saves').click()
+showCadet()
