@@ -199,7 +199,7 @@ function launch(example,one=false){
  const demo=typeof example==='string'
  const program=demo?example:usingBlocks()?blockProgram():source.value
  if(!program.trim())return say('先输入一条 Python 指令，例如 move(2)。')
- home();out.textContent='';blockOutput.textContent='';say('正在执行 Python 程序…')
+ home();out.textContent='';blockOutput.textContent='';say('星舰正在按程序启航…')
  try{worker=createPythonWorker()}catch{stop('无法启动 Python，请用新版 Chrome 打开。');return}
  lockExecution(one,demo)
  const current=worker
@@ -257,7 +257,7 @@ async function flightAction(cmd,n,alive){
    chart();await wait(240)
   }else if(cmd==='move'){
    for(let j=0;j<n;j++){
-    if(blocked())return stop(aheadType()==='asteroid'?'前方有小行星！试试用 blocked() 判断后转弯。':'前方是星图边界。可以用 if not blocked(): 判断后再前进。')
+    if(blocked())return stop(aheadType()==='asteroid'?'小行星挡住航线！先用 blocked() 侦察，再转弯绕行。':'前方是星图边界。可以用 if not blocked(): 判断后再前进。')
     if(questId){
      const limit=questTrial().spec.limit
      if(limit&&flightDistance>=limit)return stop('已用完 '+limit+' 格移动额度。请规划更短的航线。')
@@ -272,7 +272,7 @@ async function flightAction(cmd,n,alive){
   }else if(cmd==='scan'){
    value=beacons.has(i)
    if(value)found.add(i)
-   say(value?'已记录信标！':'这里没有信标。');tone(value?770:300);chart()
+   say(value?'信标数据已收入舰桥！':'这一格静悄悄的，信标还在别处。');tone(value?770:300);chart()
    const wave=$('wave');wave.setAttribute('cx',40+x*80);wave.setAttribute('cy',40+y*80)
    wave.animate([{r:'4px',opacity:1},{r:'90px',opacity:0}],380);await wait(390)
   }else if(cmd==='survey'||cmd==='dock'){

@@ -77,7 +77,7 @@ $('tryIt').onclick=()=>{
  $('snippet').textContent=code
  $('observation').textContent='先猜一猜，再运行示例。你的程序会保留，完成正式挑战后才能通关。'
  $('demo').textContent='▶ 运行示例'
- say('先观察示例，再用自己的程序完成挑战。')
+ say('先看看小星给出的航线，再驾驶星舰追上晨曦号。')
 }
 $('demo').onclick=()=>{
  if(worker){stop();reset();$('demo').textContent='▶ 运行示例';$('observation').textContent='示例已停止。';return}
@@ -88,6 +88,6 @@ $('demo').onclick=()=>{
 function finishExample(){
  $('demo').textContent='▶ 再试一次'
  $('observation').textContent=guides[level][4]
- say('练习结束。点「去挑战」从起点运行自己的程序。')
+ say('侦察结束！回到起点，把刚发现的规律用在救援航线上。')
 }
 $('back').onclick=leavePractice
