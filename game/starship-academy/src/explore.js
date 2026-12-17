@@ -356,6 +356,7 @@ function launch(example,one=false){
  // A practice program can keep demonstrating output after reaching its destination.
  const formal=!data.exploring&&!demo&&taskKey!==exampleKey
  function winMission(){
+  if(level===19)draw()
   stop('任务完成！')
   completeMission(program)
  }

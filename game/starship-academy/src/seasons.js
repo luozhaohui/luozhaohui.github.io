@@ -24,6 +24,7 @@ const lessons=[
 
 // Distances are measured from the launch pad. Only the listed rings may be scanned.
 function gateTrial(j,t){
+ if(t===2&&j>0)return masterTrial(j)
  let end=2+t,marks=[],lights=[],report=[],readings={},goal,hint,code
  const move=n=>'move('+n+')'
  const route=steps=>{
@@ -34,10 +35,10 @@ function gateTrial(j,t){
  case 0:
   readings={0:8,[end]:5}
   if(t===1)readings[1]=3
-  goal=['保存起点读数，抵达后输出原读数。','保存起点和第 1 格读数，抵达后依次输出。','记住起点读数，抵达后先输出终点读数，再输出旧读数和新读数。'][t]
-  report=[[8],[8,3],[5,8,5]][t]
-  hint='在移动前把 reading() 放进变量。输出多项时点「＋ 输出项」。'
-  code=['start = reading()\nmove(2)\nprint(start)','start = reading()\nmove()\nsecond = reading()\nmove(2)\nprint(start, second)','start = reading()\nmove(4)\nnow = reading()\nprint(now)\nprint(start, now)'][t]
+  goal=['保存起点读数，抵达后输出原读数。','保存起点和第 1 格读数，抵达后依次输出。','用变量保存起点读数。试试循环前进，每飞一格就检查金灯，亮了就左转。到站后依次向小星报告起点、终点读数。'][t]
+  report=[[8],[8,3],[8,5]][t]
+  hint=t===2?'起飞前先把读数装进盒子。当尚未抵达时，每轮前进一格，如果脚下亮灯就左转。出循环后再读终点仪表。':'在移动前把 reading() 放进变量。输出多项时点「＋ 输出项」。'
+  code=['start = reading()\nmove(2)\nprint(start)','start = reading()\nmove()\nsecond = reading()\nmove(2)\nprint(start, second)','start = reading()\nwhile not at_target():\n    move()\n    if signal_here():\n        turn_left()\nnow = reading()\nprint(start, now)'][t]
   break
  case 1:
   end=[2,4,6][t]
@@ -107,9 +108,16 @@ function gateTrial(j,t){
   code='def ring(distance):\n    move(distance)\n    scan()\n    gem = reading()\n    power = gem * 2\n'+(t===2?'    power += 1\n':'')+'    return power\n'+(t?'total = 0\n':'')+steps.map(n=>'value = ring('+n+')\nprint(value)'+(t?'\ntotal += value':'')).join('\n')+(t?'\nprint(total)':'')
  }
  }
+ if(j===0&&t===2){
+  const path=[[1,3],[3,3],[3,1]]
+  return {goal:goal+' 出口 [3, 1]，共 4 格。',hint,code,report,readings,path,marks:[],lights:[2],
+   end:end+1,tools:'move left right',start:'start = reading()\n# 试试循环前进，每走一格就检查转向灯\n',
+   rule:'仪表只在起点和终点有读数。金灯是左转信号，不是仪表。每次前进后，用「转向灯亮」或 signal_here() 检查当前格。报告按起点、终点的顺序，用空格或换行分隔。',
+   answer:'先保存起点读数。向右飞 2 格，左转，再飞 2 格。把起点读数和当前仪表读数一起输出。'}
+ }
  const readingsAt=Object.entries(readings).map(([d,v])=>(+d?'第'+d+'格':'起点')+'='+v)
- goal+=' 向右飞到第 '+end+' 格停下。'+(readingsAt.length?' 读数表 '+readingsAt.join('，')+'。':'')
- if(report.length)goal+=' 报告只输出数字，可用空格或换行分隔。'
+ goal+=' 向右飞 '+end+' 格到 ['+(end+1)+', 3]。'+(readingsAt.length?' 读数表 '+readingsAt.join('，')+'。':'')
+ if(report.length)goal+=' 报告只输出数字，可用空格、逗号或换行分隔。'
  return {goal,hint,answer:lessons[j][3],end:end+1,marks:marks.map(d=>d+1),lights:lights.map(d=>d+1),readings,report,code}
 }
 
@@ -117,6 +125,7 @@ function annotated(code){
  return code.split('\n').map(line=>{
   const s=line.trim(),indent=line.slice(0,line.length-s.length)
   const note=s.startsWith('def ')?'把缩进的步骤写在任务卡上，先不执行。':
+   s.startsWith('for ')&&s.includes('range(distance)')?'让距离决定次数，一次只飞一格。':
    s.startsWith('return ')?'把答案送回调用处，结束这一次任务。':
    s.startsWith('move(')?'沿船头飞行，空括号代表一格。':
    s==='scan()'?'扫描所在格，星舰停在原地。':
@@ -131,6 +140,13 @@ function annotated(code){
    s==='upload()'?'把刚扫描的数据发回学院。':
    s==='rescue()'?'巡检完成，救出晨曦号上的队员。':
    s==='if energy_left() == 0:'?'出发前看一眼能源表，没电了才补给。':
+   s==='if gem >= 4:'?'检查原读数，达到 4 才能领取一次奖励。':
+   s==='if heat >= 4:'?'达到警戒线才发报告，安全站不出声。':
+   s==='if distance >= 4:'?'长途满四格，给这一段打折。':
+   s==='if distance >= 2:'||s==='if distance > 1:'?'按航段长度判断是否发报告。':
+   s==='if rounds == 1:'?'第一站才左转，第二站保持航向。':
+   s==='if not signal_here() and not at_target():'?'只有没亮灯、又不是出口才有守卫。':
+   s.includes('-=')?'从左边的账本扣掉右边的数，存回原来的盒子。':
    s==='if rock_ahead():'?'前方有碎石才需要防护。':
    s==='if signal_here():'?'检查当前格有没有信号。':
    s==='if not at_target():'?'只有还没到终点才执行下面的指令。':
@@ -152,7 +168,7 @@ function annotated(code){
 const gateTrials=lessons.map((_,j)=>tiers.map((_,t)=>gateTrial(j,t)))
 function gateMission(i,v){
  const [title,topic]=lessons[i-10],a=v.goal?v:gateTrials[i-10][0]
- return [title,topic,a.goal,a.hint,'航线确认。',[1,3,a.end,3],'move scan'+(i===15?' patrol':''),40,a.answer]
+ return [title,topic,a.goal,a.hint,'航线确认。',a.path?[...a.path[0],...a.path.at(-1)]:[1,3,a.end,3],a.tools||'move scan'+(i===15?' patrol':''),40,a.answer]
 }
 lessons.forEach(([title,topic,story,rule,demo,question,choices,correct,why,clue],j)=>{
  const trials=gateTrials[j],i=j+10
@@ -182,6 +198,10 @@ lessons.forEach(([title,topic,story,rule,demo,question,choices,correct,why,clue]
 function gateSensor(cmd,context){
  const {state:s,level:i,tier:t}=context
  const trial=gateTrials[i-10][t]
+ if(trial.path){
+  if(cmd==='reading')return trial.readings[s.distance]??0
+  if(cmd==='signal_here')return trial.lights.includes(s.distance+(trial.cells?1:0))
+ }
  if(cmd==='reading')return trial.readings[s.x-1]??0
  if(cmd==='signal_here')return trial.lights.includes(s.x)
  if(cmd==='at_target')return arrived(s,context.m)
@@ -189,18 +209,23 @@ function gateSensor(cmd,context){
 function checkReport(context){
  const trial=gateTrials[context.level-10][context.tier]
  if(!trial.report.length)return
- const values=(context.output??context.state.reportText??'').trim().split(/\s+/).filter(Boolean)
+ const values=(context.output??context.state.reportText??'').trim().split(/[\s,，]+/).filter(Boolean)
  const mismatch=trial.report.findIndex((n,i)=>Number(values[i])!==n)
+ if(context.level===10&&context.tier===2&&(mismatch>=0||values.length!==trial.report.length)){
+  // Previously saved solutions reported the destination both before and after the start.
+  const [start,end]=trial.report
+  if(values.length===3&&Number(values[0])===end&&Number(values[1])===start&&Number(values[2])===end)return
+  const received=values.length?values.join(' ').slice(0,48):'还没有数字'
+  return '小星收到「'+received+'」。需要 2 个数：起点 → 终点（'+trial.report.join(' ')+'）。'+(mismatch<0?'多报了数字。':'请检查第 '+(mismatch+1)+' 个数。')
+ }
  if(mismatch>=0)return '小星等着第 '+(mismatch+1)+' 个数字。'+(values[mismatch]===undefined?'用「输出」或 print() 发来读数吧！':'收到的是 '+values[mismatch].slice(0,20)+'，再核对一下读数和顺序。')
  if(values.length!==trial.report.length)return '报告多了几项。请只输出任务要求的 '+trial.report.length+' 个数字。'
 }
-const skillBox=document.createElement('details')
-skillBox.id='skillBox'
-$('guide').after(skillBox)
+const skillBox=$('skillBox')
 function showSkill(){
  const experiment=lessons[level-10]
  const [,question,,demo,why]=guides[level]
- const summary=document.createElement('summary')
+ const summary=document.createElement('b')
  summary.textContent='💡 小星实验室 · '+m[1]+'　猜一猜'
  const text=document.createElement('p'),snippet=document.createElement('pre'),feedback=document.createElement('p')
  text.textContent='基础航线 · '+question
@@ -227,7 +252,7 @@ function showSkill(){
  const [options,answer]=experiment?[experiment[6],experiment[7]]:firstSeason[level]
  options.forEach((label,i)=>{
   const button=libraryAction(label,()=>{
-   feedback.textContent=(i===answer?'猜对了！':'再想一想。')+why+' 点「侦察试飞」可以验证。'
+   feedback.textContent=(i===answer?'猜对了！':'再想一想。')+why+' 点「运行验证」试试看。'
   })
   skillBox.append(button)
  })
@@ -239,5 +264,4 @@ function showSkill(){
  })
  verify.hidden=taskKey===exampleKey
  skillBox.append(feedback,verify)
- skillBox.open=!data.logs[level]&&!tier&&[3,8,10,15,16,17,18].includes(level)
 }

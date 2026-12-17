@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>星舰学院 · 新星号</title>
-<link rel="stylesheet" href="styles/game.css?v=s2">
+<link rel="stylesheet" href="styles/game.css?v=s2b">
 <link rel="stylesheet" href="styles/editor.css?v=s2">
 </head>
 <body>
@@ -26,7 +26,17 @@
 <button id="scores">星星榜</button>
 </div>
 <div id="exampleBar" class="row" hidden><span id="exampleNote"></span><button id="returnOriginal">返回原程序</button></div>
-<div class="row season"><select id="season" aria-label="选择赛季"></select><button class="plain" id="rankGuide" aria-haspopup="dialog"><span id="rank"></span><span id="rankNext"></span></button></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><details id="storyIntro"><summary id="storySummary">救援简报</summary><p id="story"></p><p id="skill"></p></details><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small><button class="plain" id="otherWay" hidden>换个方法 ↗</button></div><div id="courseTools" class="row"><button id="squareFlight" hidden>□ 绕正方形</button><button class="plain" id="code">代码对照</button><button class="plain" id="hint">需要提示？</button></div></div>
+<div class="row season"><select id="season" aria-label="选择赛季"></select><button class="plain" id="rankGuide" aria-haspopup="dialog"><span id="rank"></span><span id="rankNext"></span></button></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><div id="missionNotes">
+<div id="noteBar" role="group" aria-label="任务资料">
+<button aria-controls="storyIntro" aria-expanded="false">简报</button>
+<button aria-controls="guide" aria-expanded="false">规则</button>
+<button aria-controls="skillBox" aria-expanded="false">小星实验室</button>
+<button id="tryIt" aria-expanded="false" aria-controls="practice">▷ 试飞</button>
+</div>
+<div id="storyIntro" hidden><b id="storySummary">救援简报</b><p id="story"></p><p id="skill"></p></div>
+<div id="guide" hidden><span id="rule"></span></div>
+<div id="skillBox" hidden></div>
+</div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small><button class="plain" id="otherWay" hidden>换个方法 ↗</button></div><div id="courseTools" class="row"><button id="squareFlight" hidden>□ 绕正方形</button><button class="plain" id="code">代码对照</button><button class="plain" id="hint">需要提示？</button></div></div>
 <div class="layout">
 <section>
 <div id="questProgress" hidden></div>
@@ -373,29 +383,30 @@
 })()
 </script>
 <script defer src="vendor/skulpt.js"></script>
-<script defer src="src/game.js?v=s2"></script>
+<script defer src="src/game.js?v=s2b"></script>
 
 <script defer src="vendor/codemirror.js"></script>
 <script defer src="src/editor.js?v=s2"></script>
 <script defer src="src/debug.js?v=s2"></script>
-<script defer src="src/explore.js?v=s2"></script>
-<script defer src="src/missions.js?v=s2"></script>
-<script defer src="src/guide.js?v=s2"></script>
-<script defer src="src/challenges.js?v=s2"></script>
+<script defer src="src/explore.js?v=s2b"></script>
+<script defer src="src/missions.js?v=s2b"></script>
+<script defer src="src/guide.js?v=s2b"></script>
+<script defer src="src/challenges.js?v=s2b"></script>
 <script defer src="src/programs.js?v=s2"></script>
 <script defer src="src/charts.js?v=s2"></script>
 <script defer src="src/quests.js?v=s2"></script>
 <script defer src="src/quest-play.js?v=s2"></script>
 <script defer src="src/block-output.js?v=s2"></script>
 <script defer src="src/quest-blocks.js?v=s2"></script>
-<script defer src="src/mission-blocks.js?v=s2"></script>
+<script defer src="src/mission-blocks.js?v=s2b"></script>
 <script defer src="src/python-blocks.js?v=s2"></script>
 <script defer src="src/breakpoint-sync.js?v=s2"></script>
 <script defer src="src/debug-view.js?v=s2"></script>
 <script defer src="src/saves.js?v=s2"></script>
 <script defer src="src/debug-history.js?v=s2"></script>
-<script defer src="src/help-examples.js?v=s2"></script>
-<script defer src="src/seasons.js?v=s2"></script>
+<script defer src="src/help-examples.js?v=s2b"></script>
+<script defer src="src/master-trials.js?v=s2b"></script>
+<script defer src="src/seasons.js?v=s2b"></script>
 <script defer src="src/help.js?v=s2"></script>
 <script defer src="src/help-runner.js?v=s2"></script>
 <script defer src="src/cadets.js?v=s2"></script>

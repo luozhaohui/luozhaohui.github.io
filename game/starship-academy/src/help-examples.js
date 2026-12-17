@@ -346,6 +346,7 @@ function secondRoute(i,t){
  const repeatMove=n=>repeat(n)+'\n    move()'
  const choice=(first,second,question,code)=>({titles:[first,second],question,code:annotated(code)})
  const trial=gateTrials[i-10]?.[t]
+ if(trial?.other)return choice(...trial.titles,trial.question,trial.other)
  const legs=trial?.marks.map((x,j)=>x-(trial.marks[j-1]??1))
  switch(i){
  case 0:
@@ -392,9 +393,11 @@ function secondRoute(i,t){
   return choice(t===2?'看终点灯':'按站数巡检',t===2?'按站数巡检':'看终点灯','巡检要做很多次，救援只做一次。哪条指令应该退回最左边？',
    lines(t===2?repeat(3):until,'    move(2)','    scan()',t===2&&'    upload()','rescue()'))
  case 10:
+  if(t===2)return choice('循环看灯','分段转弯','金灯在第几格？如果不用判断，怎样把两段航程写出来？',
+   lines('start = reading()',move(2),'turn_left()',move(2),'print(start, reading())'))
   return choice('分段直飞','逐格护送','把起点读数带过每一格。到达时，哪些数字来自旧记录，哪些来自现在？',
    lines('start = reading()',t===1&&['move()','second = reading()'],until,'    move()',
-    t===2&&'print(reading())','print(start)',t===1&&'print(second)',t===2&&'print(reading())'))
+    'print(start)',t===1&&'print(second)'))
  case 11:
   return choice('按水晶数循环','到站就记账',t===2?'最后一次扣款应该在循环里还是外面？':'不数水晶，只看出口灯。哪一次检查会让循环停下？',
    lines('energy = 5',until,'    move(2)','    gem = reading()','    energy += gem',t===2&&['    print(energy)','energy -= 2'],'print(energy)'))

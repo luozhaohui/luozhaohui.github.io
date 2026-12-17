@@ -507,9 +507,6 @@ header .row,header nav{white-space:nowrap}
 #storyIntro p{margin:0 0 6px;line-height:1.65}
 #storyIntro #skill{margin:0;color:#c9ddff}
 @media(max-width:740px){#storyIntro{padding:9px 11px;font-size:14px}}
-#storyIntro summary{cursor:pointer;color:var(--mint);font-size:14px;font-weight:700}
-#storyIntro:not([open]){padding:6px 12px}
-#storyIntro[open] summary{margin-bottom:8px}
 .intro>.brief{margin:9px 0 7px}
 @media(min-width:901px) and (max-width:1180px){
  .layout,.space .layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
@@ -542,9 +539,9 @@ header .row,header nav{white-space:nowrap}
 #rankList div{padding:2px 8px;font-variant-numeric:tabular-nums}
 #rankList [aria-current]{background:#143c42;border-radius:6px}
 @media(max-width:740px){#rankGuide{width:100%;justify-content:space-between;font-size:13px}}
-.space #skillBox,.space #storyIntro{display:none}
+.space #missionNotes{display:none}
 #skillBox{margin:8px 0;padding:7px 12px;border:1px solid #344f73;border-radius:10px;background:#101f39}
-#skillBox summary{color:#ffdb88;cursor:pointer;font-weight:600;font-size:14px}
+#skillBox b{color:#ffdb88;font-weight:600;font-size:14px}
 #skillBox p{font-size:14px;color:#c9def7;margin:7px 0}
 #skillBox p:empty{display:none}
 #skillBox pre{margin:6px 0;border-left:3px solid var(--mint);background:#09172b;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#9deedf}
@@ -565,3 +562,18 @@ header .row,header nav{white-space:nowrap}
 .skillMap{color:#8fe7da;line-height:1.8;font-size:14px;margin:6px 0;overflow-wrap:anywhere}
 #medal{color:#ffe29a;font-size:14px}
 #skillBox button:last-child{color:var(--mint);border-color:#397a76}
+
+#noteBar{display:flex;gap:6px;margin-top:7px}
+#noteBar button{padding:5px 10px;font-size:14px;white-space:nowrap}
+#noteBar button[aria-controls]:not(#tryIt)::after{content:" ▾";opacity:.75}
+#noteBar button[aria-expanded=true]:not(#tryIt)::after{content:" ▴"}
+#noteBar button[aria-expanded=true]{background:#163b40;border-color:var(--mint);color:var(--mint)}
+#storySummary{display:block;color:var(--mint);margin-bottom:6px}
+#guide{margin-top:8px;padding:7px 12px;background:#101f39;border-radius:10px;line-height:1.55}
+@media(max-width:1024px){
+ #noteBar button{min-height:40px}
+}
+@media(max-width:480px){
+ #noteBar{gap:4px}
+ #noteBar button{flex:1 0 auto;padding:4px 3px;font-size:13px}
+}

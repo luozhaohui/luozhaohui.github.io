@@ -42,7 +42,7 @@ const storyChapters=[
  ['穿过碎石后，通讯器收到断续的紫色求救信号。有些格子有回音，有些没有。','学会根据真假判断，只有听到信号才回复。'],
  ['晨曦号的坐标已经确定，新星号却只剩 2 点能源。救援区就在前方，航线上的闪电站能补给，但每座只能使用一次。','学会读取能源仪表，算清每段航程的消耗与补给。'],
  ['黑匣子的导航记录有误。小星想知道船头在哪个弯转错了。','用「输出」记录转弯前后的朝向，单步对照航线。正式任务只需修好程序并扫描。'],
- ['通讯器里响起了晨曦号舰长的声音：“我们看见你们了！”','循环巡检每一站，离开循环后只发送一次救援指令。']
+ ['通讯器里响起了晨曦号舰长的声音：“我们看见你们了！”','巡检每一站，在晨曦号旁发出救援指令。']
 ]
 function showDebugTools(basic){
  for(const id of ['qValues','values']){
@@ -52,18 +52,30 @@ function showDebugTools(basic){
   panel.querySelector('.watch b').textContent=basic?'执行位置':'变量'
  }
 }
+const noteButtons=$('noteBar').querySelectorAll('button:not(#tryIt)')
+function openNote(id){
+ for(const button of noteButtons){
+  const panel=button.getAttribute('aria-controls')
+  const expanded=panel===id&&!button.hidden
+  button.setAttribute('aria-expanded',expanded)
+  $(panel).hidden=!expanded
+ }
+}
+for(const button of noteButtons)button.onclick=()=>{
+ openNote(button.getAttribute('aria-expanded')==='true'?null:button.getAttribute('aria-controls'))
+}
 function showGuide(){
  showDebugTools(level<10&&!data.exploring)
  const solved=data.stars[level]?.[tier]
  $('otherWay').hidden=taskKey===exampleKey||!solved
  if(!$('otherWay').hidden)suggestRoute(solved)
  $('squareFlight').hidden=taskKey===exampleKey||![3,4].includes(level)
- $('difficulty').hidden=skillBox.hidden=!!variant.square
+ $('difficulty').hidden=noteButtons[2].hidden=!!variant.square
+ openNote(level===0&&!tier&&!solved&&taskKey!==exampleKey?'storyIntro':null)
  if(variant.square){
   $('tryIt').hidden=true
   $('storySummary').textContent='支线任务 · 星云巡航'
   $('story').textContent='星云里亮起四盏导航灯。小星想沿着它们画一个正方形，可它写的程序才飞了两格就拐弯了。'
-  $('storyIntro').open=true
   $('skill').textContent='用一层循环飞完一条边，再用另一层循环把「飞一条边、转一次弯」重复四次。'
   $('rule').textContent='沿虚线逆时针飞行。检查两处重复次数，单步看看星舰在哪里转弯。'
   $('badge').textContent='支线练习'
@@ -73,11 +85,10 @@ function showGuide(){
  challengeBar()
  $('story').textContent=storyChapters[level][0]
  $('storySummary').textContent=(level>=10?'星门简报 · 第 ':'救援简报 · 第 ')+(level%10+1)+' 站'
- $('storyIntro').open=!data.logs[level]
  showSkill()
  $('skill').hidden=level>=10
  $('skill').textContent=storyChapters[level][1]
- $('rule').textContent=(level===7?'起始能源 2 点，每飞一格消耗 1 点。到标有「充能 +N」的站点才能补 N 点；每站只能充一次，本挑战的每座站都要充能。能源为 0 时只能在尚未使用的站点充能。':tier&&level===4?'一轮可以包含不同的动作，找出重复的最小一组。':guides[level][0])+(level===2?' 本次航线长 '+routeLength+' 格；指令模式最多编写 '+m[7]+' 条动作。「前进 3 格」飞三格，只占一条动作。':'')
+ $('rule').textContent=variant.rule||(level===9&&tier===2?'每站扫描后用「上传」把数据发回学院，看到 ✓ 才算完成。三处都打勾后，在晨曦号执行一次「救援」。可以在循环里判断是否到达终点，也可以在循环后救援。':level===7?'起始能源 2 点，每飞一格消耗 1 点。到标有「充能 +N」的站点才能补 N 点；每站只能充一次，本挑战的每座站都要充能。能源为 0 时只能在尚未使用的站点充能。':tier&&level===4?'一轮可以包含不同的动作，找出重复的最小一组。':guides[level][0])+(level===2?' 本次航线长 '+routeLength+' 格；指令模式最多编写 '+m[7]+' 条动作。「前进 3 格」飞三格，只占一条动作。':'')
  if(level<5&&(taskKey===exampleKey||data.stars[level]?.[tier])){
   $('rule').textContent+=level<2?' 也能用「＋」把连续前进合成一条。':level===2?' 直线段也能用「重复」来飞。':' 还可以用「当…重复」，让终点灯决定何时停下。'
  }
@@ -86,7 +97,7 @@ function showGuide(){
 }
 function hidePractice(){
  $('practice').hidden=true
- $('tryIt').textContent='▷ 侦察试飞'
+ $('tryIt').textContent='▷ 试飞'
  $('tryIt').setAttribute('aria-expanded','false')
 }
 function leavePractice(){
@@ -106,7 +117,8 @@ $('tryIt').onclick=()=>{
  showBlockCoach(false)
  $('courseTools').hidden=true
  $('practice').hidden=false
- $('tryIt').textContent='返回正式挑战'
+ openNote(null)
+ $('tryIt').textContent='↩ 返回'
  $('badge').textContent='侦察试飞 · 不计星'
  $('objective').textContent='示例使用基础航线，不计星。返回后继续'+tiers[data.selected[level]]+'挑战。'
  $('tryIt').setAttribute('aria-expanded','true')

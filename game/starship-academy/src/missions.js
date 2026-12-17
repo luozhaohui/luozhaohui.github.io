@@ -37,6 +37,7 @@ function missionAPI(){
  const list=m[6].split(' ').filter(k=>k!=='call').map(k=>commands[k])
  if(level>=5||level>=3&&currentPalette().labels.while)list.push(['at_target()','已抵达终点吗？'])
  if(level>=10)list.push(['reading()','返回当前格的读数，空格为 0'])
+ if(level===10&&tier===2)list.push(['signal_here()','脚下的左转灯亮了吗？'])
  if(level===13||level===14)list.push(['signal_here()','本站的巡逻灯亮了吗？'])
  if(level===5)list.push(['rock_ahead()','前方有碎石吗？'])
  if(level===6)list.push(['signal_here()','本格有求救信号吗？'])

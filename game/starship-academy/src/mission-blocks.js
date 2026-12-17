@@ -37,6 +37,7 @@ function missionPalette(i,t,practiceVariant,bonus=!!data.stars[i]?.[t]){
  if(i===13||i===14)sensors.signal_here='本站亮灯'
  if(i>=5)sensors.at_target='已到终点'
  if(i===5)sensors.rock_ahead='前方有碎石'
+ if(i===10&&t===2)tests['signal_here()']=sensors.signal_here='转向灯亮'
  if(i===6)sensors.signal_here='收到信号'
  if(i===7)sensors.energy_left='剩余能源'
  return {labels,tests,readouts:sensors,variables:i>=10,distance:i===2||i>=7||bonus&&i<2}
