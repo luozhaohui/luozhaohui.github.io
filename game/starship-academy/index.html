@@ -28,7 +28,7 @@
 <button id="scores">星星榜</button>
 </div>
 <div id="exampleBar" class="row" hidden><span id="exampleNote"></span><button id="returnOriginal">返回原程序</button></div>
-<div class="row season"><small>第一季　/　失落的科研船</small><small id="rank"></small></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div></div>
+<div class="row season"><small>第一季　/　失落的科研船</small><small id="rank"></small></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><details id="storyIntro"><summary id="storySummary">救援简报</summary><p id="story"></p><p id="skill"></p></details><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small></div></div>
 <div class="layout">
 <section>
 <div id="questProgress" hidden></div>
@@ -82,7 +82,7 @@
 <div class="row"><h2>试一试</h2><small>练习不计入通关</small></div>
 <p id="question"></p><div id="miniBlocks"></div>
 <pre id="snippet"></pre>
-<div class="actions"><button id="demo" class="primary">▶ 运行示例</button><button id="back">去挑战 →</button></div>
+<div class="actions"><button id="demo" class="primary">▶ 运行示例</button><button id="back">返回正式挑战 →</button></div>
 <p id="observation" aria-live="polite"></p>
 </aside>
 <aside id="questCommands" hidden>
@@ -94,6 +94,7 @@
 <small id="qWhere"></small></fieldset>
 <div class="row qDebugBar"><small id="qPointStatus">点击行号设置断点</small><button class="plain" id="qClearPoints" hidden>清除断点</button></div>
 <ol id="qList"></ol>
+<div class="actions"><button class="primary" id="qRun">▶ 运行</button><button id="qBack" class="stepBack" disabled>↶ 回退</button><button id="qStep">▷ 单步</button><button id="qReset" aria-label="回到起点">↺</button></div>
 <div class="watch"><div class="row"><b>变量</b><span id="qTrace" role="status"></span></div><div id="qValues"></div></div>
 <div class="timeline">
 <div class="row"><label for="qTimeline">调试时间轴</label><small id="qHistory">第 0 / 0 步</small></div>
@@ -105,7 +106,7 @@
 <select id="qSpeed" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
 </div>
 </div>
-<div class="actions"><button class="primary" id="qRun">▶ 运行</button><button id="qBack" class="stepBack" disabled>↶ 回退</button><button id="qStep">▷ 单步</button><button id="qReset" aria-label="回到起点">↺</button></div>
+
 <div class="row outputTitle"><b>控制台</b><button class="plain" id="clearOutput">清空输出</button></div>
 <pre id="qOutput" aria-label="指令运行输出" aria-live="polite"></pre>
 <div id="courseTools" class="row"><button class="plain" id="code">代码对照</button><button class="plain" id="hint">需要提示？</button></div>
@@ -140,7 +141,7 @@
 </aside>
 </div>
 </main>
-<dialog id="win"><div id="winStars"></div><h1 id="result"></h1><p id="lesson"></p><button id="more"></button><br><button id="winBack" hidden>↶ 回退一步</button><button class="plain" id="again">再玩一次</button> <button class="primary" id="next"></button></dialog>
+<dialog id="win"><div id="winStars"></div><h1 id="result"></h1><p id="lesson"></p><button id="more"></button><br><button id="winBack" hidden>↶ 回退一步</button><button class="plain" id="again">从起点再试</button> <button class="primary" id="next"></button></dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <div class="row"><h2 id="helpTitle">舰桥帮助</h2><form method="dialog"><button aria-label="关闭帮助">关闭 ×</button></form></div>
 <div id="helpTopics" role="group" aria-label="帮助主题">
@@ -151,6 +152,10 @@
 </div>
 <div id="helpPages" tabindex="0">
 <div id="howToPlay">
+<h3>失落的科研船</h3>
+<p>你是新星号的学员领航员。科研船「晨曦号」在星云深处失联，只留下一串金色信标和零散的航行记录。舰桥里的小星会陪你从太空港出发。每找到一条线索，就离晨曦号更近一步。</p>
+<p>救援航线上会遇到浓雾、碎石、断续的求救信号和能源危机。你要把指令排成程序，让星舰在正确的位置飞行、转向、扫描、充能和回复。最后还要修好导航，巡检中继站，找到晨曦号并完成救援。</p>
+<p>每一关都会先告诉你故事进展，再介绍本关要学的编程技能。读完「规则」和任务目标后，可以先预测星舰会怎么走，再点「单步」核对。遇到困难就问小星，或者打开编程示例试飞。</p>
 <h3>第一次出航</h3>
 <ol>
 <li>打开第 1 关「欢迎登舰」，选择第一个挑战。数一数，星舰到金色信标要走几格？</li>

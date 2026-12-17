@@ -110,7 +110,7 @@ function enterSpace(id=''){
  $('sample').hidden=false;$('pyHint').hidden=true;$('restore').textContent='恢复示例'
  document.body.classList.add('space')
  $('title').innerHTML='<em>✦</em>　自由探索'
- $('objective').textContent='为当前程序选择或绘制星图。每次从左上角朝右出发，避开小行星，扫描信标、勘测星球、停靠空间站。'
+ $('objective').textContent='自由探索 · 小星的新线索：先试着扫描第一枚信标，再用 print(position()) 把坐标写进控制台。也可以自己绘制星图，勘测星球或停靠空间站。'
  $('explore').textContent='返回任务'
  $('chart').hidden=$('studio').hidden=false
  $('target').style.display='none'
@@ -174,7 +174,7 @@ function home(){
  else if(data.sample==='expedition')say('在「星环前哨」上运行程序。观察星舰在哪一格停下，再把小行星换个位置试试。')
  else if($('sample').value.startsWith('p-'))say('程序与断点会自动保存。点击行号设置断点，或点「运行」从起点出发。')
  else if($('sample').value==='fuel')say('按「单步」看每次飞行后 energy 怎么变。黄色高亮表示下一步将执行的代码。')
- else say('试试修改 move 的数字，或选择「自动搜索」观察星舰如何寻找信标。')
+ else say('小星建议先找第一枚信标：前进、扫描，再用 print(position()) 报告坐标。也可以打开「自动搜索」观察星舰。')
  out.textContent='准备就绪。print() 的结果会显示在这里。'
 }
 function guard(){

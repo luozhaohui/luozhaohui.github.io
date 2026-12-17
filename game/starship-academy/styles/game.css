@@ -455,3 +455,11 @@ header .row,header nav{white-space:nowrap}
 #bootDetail{font-size:13px}
 #bootRetry{margin-top:8px}
 .is-loading main,.is-loading dialog{visibility:hidden}
+#storyIntro{padding:12px 15px;margin:10px 0;background:linear-gradient(110deg,#183b45,#172441);border-left:3px solid var(--mint);border-radius:9px;color:#e7f6f3}
+#storyIntro p{margin:0 0 6px;line-height:1.65}
+#storyIntro #skill{margin:0;color:#c9ddff}
+@media(max-width:740px){#storyIntro{padding:9px 11px;font-size:14px}}
+#storyIntro summary{cursor:pointer;color:var(--mint);font-size:14px;font-weight:700}
+#storyIntro:not([open]){padding:6px 12px}
+#storyIntro[open] summary{margin-bottom:8px}
+.intro>.brief{margin:9px 0 7px}

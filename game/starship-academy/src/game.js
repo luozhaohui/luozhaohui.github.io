@@ -170,6 +170,18 @@ function checkGoal({state,m,level,variant,marks}=missionContext()){
  if(marks&&state.visited.size!==marks.length)return '还有标记没有完成。检查每一轮的动作。'
  if(level===9&&!state.rescued)return '扫描完毕！请在主程序末尾添加救援。'
 }
+const nextClues=[
+ '第一枚信标亮了！下一站是太空港外的联络点，记得先启动引擎。',
+ '求救脉冲指向上方的拐角。船头方向可能决定下一条航线。',
+ '导航校准完成。前方是浓雾星云，试试让星舰重复同一段动作。',
+ '星云航道已经穿过。雷达发现三枚记录器，下一步要边飞边扫描。',
+ '记录器中的坐标指向碎石航道。下次起飞前记得检查前方。',
+ '护盾带我们穿过碎石。通讯器里出现了断续的紫色求救信号。',
+ '晨曦号收到了回复！但新星号能源不足，先去闪电站补给。',
+ '补给完成，最后航线却出现导航故障。用单步找出错误转向。',
+ '导航修复了！前方就是晨曦号，救援前还需巡检联络站。',
+ '晨曦号已获救！你写的程序把两艘星舰带回了安全航线。'
+]
 function completeMission(program){
  const before=Object.keys(data.logs).length
  const earned=!data.stars[level]?.[tier]
@@ -216,7 +228,7 @@ $('next').onclick=()=>{
  let i=missions.findIndex((_,j)=>!data.logs[j])
  if(i<0)info(false);else load(i)
 }
-$('hint').onclick=()=>{say(hints++?m[8]:m[3]+' 再点一次查看具体步骤。')}
+$('hint').onclick=()=>{say(hints++?'小星给出航线步骤：'+m[8]:'小星发现一条线索：'+m[3]+' 再问一次可查看具体步骤。')}
 $('log').onclick=()=>info(false)
 $('code').onclick=()=>info(true)
 $('close').onclick=()=>$('info').close()

@@ -42,15 +42,31 @@ const guides=[
  'def patrol():\n    move(2)\n    scan()\n\npatrol()',
  '一次巡检只到中继站。想想怎样复用这个函数，最后再执行救援。']
 ]
+const storyChapters=[
+ ['新星号收到最后一段失联讯号。科研船「晨曦号」在星云深处等待救援，你要沿着它留下的信标找到它。','学会让星舰执行第一条指令，飞到金色信标读取航迹。'],
+ ['第一枚信标指向太空港外，但新星号的引擎还在待机。','学会按顺序下达命令，先点火、再飞行、最后扫描。'],
+ ['扫描结果显示晨曦号突然改变了航向，下一枚信标藏在拐角上方。','学会用参数决定飞行距离，再按船头方向转弯。'],
+ ['航道进入星云，雷达只能看清眼前一格。小星发现连续五格都能沿同一方向飞。','学会用循环重复前进，让星舰穿过星云。'],
+ ['星云里散落着三枚记录器，每枚都保存了一小段晨曦号的航行日志。','学会让循环重复一组动作，每到记录器就扫描。'],
+ ['记录器指向碎石航道，直接前进会撞上漂浮的小行星。','学会判断前方状况，只在有碎石时开启护盾。'],
+ ['穿过碎石后，通讯器收到断续的紫色求救信号。有些格子有回音，有些没有。','学会根据真假判断，只有听到信号才回复。'],
+ ['晨曦号的坐标已经确定，新星号却只剩两点能源。前方的闪电站是继续救援的关键。','学会读取和更新变量，在能源耗尽前规划充能。'],
+ ['补给完成，自动导航却在最后一个拐点走错了方向。晨曦号还在等待。','学会单步检查程序，找到错误转向并修复航线。'],
+ ['新星号终于找到晨曦号。救援前还要巡检中继站，确认联络和通道都安全。','学会定义并调用巡检函数，完成扫描后执行救援。']
+]
 function showGuide(){
  challengeBar()
+ $('story').textContent=storyChapters[level][0]
+ $('storySummary').textContent='救援简报 · 第 '+(level+1)+' 站'
+ $('storyIntro').open=level===0&&!data.logs[0]
+ $('skill').textContent=storyChapters[level][1]
  $('rule').textContent=tier&&[4,7].includes(level)?(level===7?'每飞一格消耗 1 点能源。闪电站旁的数字表示可补充的能源。':'一轮可以包含不同的动作，找出重复的最小一组。'):guides[level][0]
  $('badge').textContent=data.stars[level]?.[tier]?'✓ 挑战已完成':'正式挑战'
  $('badge').classList.toggle('passed',!!data.stars[level]?.[tier])
 }
 function hidePractice(){
  $('practice').hidden=true
- $('tryIt').textContent='▷ 试一试'
+ $('tryIt').textContent='▷ 侦察试飞'
  $('tryIt').setAttribute('aria-expanded','false')
 }
 function leavePractice(){
@@ -68,14 +84,14 @@ $('tryIt').onclick=()=>{
  const [,question,blocks,code]=guides[level]
  $('questCommands').hidden=$('studio').hidden=true
  $('practice').hidden=false
- $('tryIt').textContent='返回挑战'
- $('badge').textContent='练习星图'
+ $('tryIt').textContent='返回正式挑战'
+ $('badge').textContent='侦察试飞 · 不计星'
  $('objective').textContent='示例使用基础航线，不计星。返回后继续'+tiers[data.selected[level]]+'挑战。'
  $('tryIt').setAttribute('aria-expanded','true')
  $('question').textContent=question
  $('miniBlocks').textContent=blocks
  $('snippet').textContent=code
- $('observation').textContent='先猜一猜，再运行示例。你的程序会保留，完成正式挑战后才能通关。'
+ $('observation').textContent='先猜星舰会停在哪一格，再运行这段侦察程序。你的正式程序会保留，侦察不计星。'
  $('demo').textContent='▶ 运行示例'
  say('先看看小星给出的航线，再驾驶星舰追上晨曦号。')
 }
@@ -87,7 +103,7 @@ $('demo').onclick=()=>{
 }
 function finishExample(){
  $('demo').textContent='▶ 再试一次'
- $('observation').textContent=guides[level][4]
+ $('observation').textContent=guides[level][4]+' 回到正式挑战，用这个发现补全救援航线。'
  say('侦察结束！回到起点，把刚发现的规律用在救援航线上。')
 }
 $('back').onclick=leavePractice
