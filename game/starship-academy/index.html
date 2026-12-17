@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>星舰学院 · 新星号</title>
-<link rel="stylesheet" href="styles/game.css?v=20261217-nozip">
-<link rel="stylesheet" href="styles/editor.css?v=20261217-output">
+<link rel="stylesheet" href="styles/game.css?v=s2">
+<link rel="stylesheet" href="styles/editor.css?v=s2">
 </head>
 <body>
 <script>document.body.classList.add("is-loading")</script>
@@ -18,19 +18,20 @@
 <main>
 <header>
 <div class="row"><svg width="40" height="44" viewBox="0 0 40 44"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg><strong>星舰学院</strong><small>STARSHIP ACADEMY</small><span class="credit">作者：<a href="https://luozhaohui.github.io/" target="_blank" rel="noopener noreferrer">飘飘白云</a></span></div>
-<nav><button id="quests">自定义关卡</button><button id="explore">✦ 自由探索</button><button id="sound" aria-label="切换音效">音效 开</button><button id="log">舰长日志</button><button id="saves">存档</button><button id="help" aria-haspopup="dialog">帮助</button></nav>
+<nav><button id="quests">自定义关卡</button><button id="explore">✦ 自由探索</button><button id="sound" aria-label="切换音效">音效 开</button><button id="log">航行日志</button><button id="saves">存档</button><button id="help" aria-haspopup="dialog">帮助</button></nav>
 </header>
 <div class="profileBar">
+<span id="dailyTime" title="每天最多 60 分钟，切到后台暂停计时"></span>
 <button id="cadet" aria-haspopup="dialog" title="设置学员名字">✎ 填写学员名字</button>
 <button id="scores">星星榜</button>
 </div>
 <div id="exampleBar" class="row" hidden><span id="exampleNote"></span><button id="returnOriginal">返回原程序</button></div>
-<div class="row season"><small>第一季　/　失落的科研船</small><small id="rank"></small></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><details id="storyIntro"><summary id="storySummary">救援简报</summary><p id="story"></p><p id="skill"></p></details><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small></div><div id="courseTools" class="row"><button class="plain" id="code">代码对照</button><button class="plain" id="hint">需要提示？</button></div></div>
+<div class="row season"><select id="season" aria-label="选择赛季"></select><button class="plain" id="rankGuide" aria-haspopup="dialog"><span id="rank"></span><span id="rankNext"></span></button></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><details id="storyIntro"><summary id="storySummary">救援简报</summary><p id="story"></p><p id="skill"></p></details><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small><button class="plain" id="otherWay" hidden>换个方法 ↗</button></div><div id="courseTools" class="row"><button id="squareFlight" hidden>□ 绕正方形</button><button class="plain" id="code">代码对照</button><button class="plain" id="hint">需要提示？</button></div></div>
 <div class="layout">
 <section>
 <div id="questProgress" hidden></div>
 <div id="atlasBar"><label for="atlasSelect">关联星图</label><select id="atlasSelect"></select><button id="paint">编辑星图</button></div>
-<svg id="map" viewBox="0 0 720 480" role="img" aria-label="新星号导航星图">
+<svg id="map" viewBox="0 0 720 480" role="img" aria-label="新星号导航星图，横坐标从左到右为 0 到 8，纵坐标从上到下为 0 到 5">
 <defs>
 <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" stroke="#a8ceff" stroke-opacity=".29" fill="none"/><path d="M0 5V0H5" stroke="#bddaff" stroke-opacity=".6" fill="none"/></pattern>
 <radialGradient id="planet" cx=".31" cy=".25" r=".78"><stop stop-color="#ffe0ae"/><stop offset=".35" stop-color="#f69583"/><stop offset=".7" stop-color="#904876"/><stop offset="1" stop-color="#251d54"/></radialGradient>
@@ -52,7 +53,7 @@
 <path d="M-30 490 Q80 365 260 520" stroke="#53acff" stroke-width="15" filter="url(#glow)" fill="none"/>
 <path d="M-30 490 Q80 365 260 520" stroke="#8eeaff" stroke-width="3" fill="#11244d"/>
 <rect width="720" height="480" fill="url(#grid)"/>
-<g font-size="14" fill="#bdd3f6" letter-spacing="2"><text x="22" y="31">●　新星号　/　导航星图</text></g>
+
 <path id="route" fill="none" stroke="#83ffe9" stroke-width="3" stroke-dasharray="6 9" opacity=".7"/>
 <g id="target" fill="none" stroke="#ffce69">
 <circle r="27" stroke-width="3" id="pulse"/><circle r="24" fill="#ffbd3726" stroke-width="2"/>
@@ -66,6 +67,9 @@
 <path d="M0 -6Q12 -8 20 0Q12 8 0 6Z" fill="#103766" stroke="#4be9ff"/>
 <path d="M-22 -7V7" stroke="#42faf9" stroke-width="4"/></g>
 <circle id="wave" fill="none" stroke="#62ffeb" stroke-width="3" r="0"/>
+<g id="axes" aria-hidden="true" pointer-events="none">
+<g id="columns"></g><g id="rows"></g>
+</g>
 </svg>
 <fieldset id="chart" hidden>
 <div id="brushes" hidden></div>
@@ -73,7 +77,11 @@
 <button id="newChart">＋ 新建</button><button id="saveChart">保存</button><button id="renameChart">重命名</button><button id="deleteChart">删除</button>
 <button id="shuffle">随机星图</button><button id="importChart">导入</button><button id="exportChart">导出</button>
 <input id="chartFile" type="file" accept=".json,application/json" hidden></div>
-<div id="mapNotice" role="status"></div></fieldset><div class="row" id="status"></div><div class="coach"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#223954"/><rect x="5" y="10" width="38" height="29" rx="13" fill="#deedff"/><rect x="9" y="15" width="30" height="19" rx="9" fill="#102342"/><path d="M18 22v5m12 -5v5" stroke="#60ffdf" stroke-width="4" stroke-linecap="round"/></svg><div class="coachBody"><div><em>领航员 · 小星</em> <span id="distance"></span></div><div id="message" aria-live="polite"></div><p id="blockHelp" hidden></p><details id="blockConsolePanel" class="consolePanel" hidden><summary>指令运行输出 · 点击查看</summary><div class="row outputTitle"><button class="plain" id="clearOutput">清空输出</button></div><pre id="qOutput" aria-label="指令运行输出" aria-live="polite"></pre></details></div></div>
+<div id="mapNotice" role="status"></div></fieldset><div class="flightBar"><details id="coordinates">
+<summary><span id="shipLocation">坐标 <b id="shipCoords"></b></span><span id="status"></span></summary>
+<p>小星的读图口诀是「先横后纵，从 0 起步」。左上角是 <b>[0, 0]</b>。从这里向右走 2 格，再向下走 1 格，就到 <b>[2, 1]</b>。上边读列号，左边读行号。左上角的 0 是它们共用的起点。</p>
+</details><label class="pace"><span><span class="paceVerb">运行</span>速度</span> <select id="runSpeed" aria-label="运行速度"></select></label></div><div class="coach"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#223954"/><rect x="5" y="10" width="38" height="29" rx="13" fill="#deedff"/><rect x="9" y="15" width="30" height="19" rx="9" fill="#102342"/><path d="M18 22v5m12 -5v5" stroke="#60ffdf" stroke-width="4" stroke-linecap="round"/></svg><div class="coachBody"><div><em>领航员 · 小星</em> <span id="distance"></span></div><div id="message" aria-live="polite"></div><p id="blockHelp" hidden></p><details id="pythonConsolePanel" class="consolePanel" hidden><summary>控制台 · 点击查看输出</summary><div class="row outputTitle"><button class="plain" id="clearPythonOutput">清空输出</button></div><pre id="console" aria-live="polite" aria-label="运行输出"></pre></details>
+<details id="blockConsolePanel" class="consolePanel" hidden><summary>指令运行输出 · 点击查看</summary><div class="row outputTitle"><button class="plain" id="clearOutput">清空输出</button></div><pre id="qOutput" aria-label="指令运行输出" aria-live="polite"></pre></details></div></div>
 </section>
 <aside id="practice" hidden>
 <div class="row"><h2>试一试</h2><small>练习不计入通关</small></div>
@@ -87,7 +95,7 @@
 <div id="conversionNote" role="status" hidden></div>
 <fieldset id="questBuild"><div class="row"><h2>指令库</h2><small id="actionCount">点击添加 ↓</small></div>
 <div class="tools" id="questTools"></div>
-<div class="row qProgramHeading"><h2>我的程序</h2><button id="qUp">↰ 上一层</button><button id="qRoot" title="新指令会添加在整个程序的最后，位于循环、条件和函数之外">加到程序末尾</button><button class="plain" id="qClear">清空</button></div>
+<div class="row qProgramHeading"><h2>我的程序</h2><button id="qUp">↰ 上一层</button><button id="qRoot" title="新指令会添加在整个程序的最后">加到程序末尾</button><button class="plain" id="qClear">清空</button></div>
 </fieldset>
 <div class="row qDebugBar"><small id="qWhere" aria-live="polite">添加→程序末尾</small><small id="qPointStatus">点行号设断点</small><button class="plain" id="qClearPoints" hidden>清除断点</button></div>
 <ol id="qList"></ol>
@@ -119,7 +127,6 @@
 <div class="editor"><div id="source"></div></div>
 <div id="breakTools"><span id="bpStatus">点击行号设置断点</span><button id="clearPoints" hidden>清除断点</button><button id="suggest" title="Ctrl + 空格">补全代码</button></div>
 <div class="actions"><button id="fly" class="primary">▶ 运行</button><button id="pyBack" class="stepBack" disabled>↶ 回退</button><button id="pyStep">▷ 单步</button><button id="halt">■ 停止</button><button id="home" aria-label="重置航线">↺</button></div>
-<details id="pythonConsolePanel" class="consolePanel"><summary>控制台 · 点击查看输出</summary><pre id="console" aria-live="polite" aria-label="运行输出"></pre></details>
 <details id="pythonDebugPanel" class="debugPanel"><summary>调试 · 变量与时间轴</summary>
 <div class="watch"><div class="row"><b>变量</b><span id="traceLabel" role="status">单步观察每行的变化</span></div><div id="values"></div></div>
 <div class="timeline">
@@ -137,7 +144,7 @@
 </aside>
 </div>
 </main>
-<dialog id="win"><div id="winStars"></div><h1 id="result"></h1><p id="lesson"></p><button class="primary" id="next"></button><button id="more"></button><button id="winBack" hidden>↶ 回退一步</button><button class="plain" id="again">查看航行结果</button></dialog>
+<dialog id="win"><div id="medal"></div><div id="winStars"></div><h1 id="result"></h1><p id="promotion" hidden></p><p id="lesson"></p><button class="primary" id="next"></button><button id="more"></button><button id="tryAnother"></button><button id="winBack" hidden>↶ 回退一步</button><button class="plain" id="again">查看航行结果</button></dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <div class="row"><h2 id="helpTitle">舰桥帮助</h2><form method="dialog"><button aria-label="关闭帮助">关闭 ×</button></form></div>
 <div id="helpTopics" role="group" aria-label="帮助主题">
@@ -152,6 +159,19 @@
 <p>你是新星号的学员领航员。科研船「晨曦号」在星云深处失联，只留下一串金色信标和零散的航行记录。舰桥里的小星会陪你从太空港出发。每找到一条线索，就离晨曦号更近一步。</p>
 <p>救援航线上会遇到浓雾、碎石、断续的求救信号和能源危机。你要把指令排成程序，让星舰在正确的位置飞行、转向、扫描、充能和回复。最后还要修好导航，巡检中继站，找到晨曦号并完成救援。</p>
 <p>每一关都会先告诉你故事进展，再介绍本关要学的编程技能。读完「规则」和任务目标后，可以先预测星舰会怎么走，再点「单步」核对。遇到困难就问小星，或者打开编程示例试飞。</p>
+<h3>第二季 · 沉睡的星门</h3><p>晨曦号带回了一串古老坐标。你将加入星门领航队，记录水晶读数，唤醒巡逻机器人，最后重启星门。用关卡上方的赛季菜单可以随时换季。每季 10 关，每关最多 3 星。</p>
+<details id="rankRules"><summary>职称晋升 · 从学员到舰长</summary>
+<p id="rankSummary"></p>
+<p>小星把每颗星都记进了航行档案。内置挑战首次完成得 1 星，每关最多 3 星。换季后继续累积，重复通关、练习、自由探索和自定义关卡不加星。</p>
+<p>职称按累计星数自动授予，不看通关数或榜单名次。旧存档也按已有星数重新评定，星星和通关记录保留。每季最多增加 30 星，表中列的是最早能达到该职称的赛季。</p>
+<div id="rankList"></div></details>
+<h3>每天一小时的航行时间</h3>
+<p>每天最多玩 60 分钟，可以分几次使用。页面可见时计时，切到后台暂停。还剩 10 分钟、5 分钟和 1 分钟时，小星会提醒你。时间用完会停止程序，按设备当地时间在午夜恢复。</p>
+<p>同一浏览器、同一站点的学员共用时间。刷新、换学员或导入存档都不会重置。不同设备和浏览器之间不共享时间。</p>
+<h3>小星的第二条航线</h3>
+<p>每个挑战都有两种解法。通关后点「换个方法」，或在「编程示例」里切换解法。先猜猜哪条指令省下了步骤，再单步验证。点「试一试」会打开临时副本，原程序和星星都会保留。</p>
+<h3>什么时候通关？</h3>
+<p>正式挑战一旦满足全部目标，星舰就会立即停下并结算，后面的指令不会执行。需要扫描、救援或提交报告时，记得做完这些任务。想看完整程序的输出，可以用帮助里的「试一试」。</p>
 <h3>第一次出航</h3>
 <ol>
 <li>打开第 1 关「欢迎登舰」，选择第一个挑战。数一数，星舰到金色信标要走几格？</li>
@@ -159,24 +179,29 @@
 <li>想看清每一步？点「单步」，观察星舰停在哪一格。走过头了就删掉多余的指令，再试一次。</li>
 </ol>
 <h3>收集星星</h3>
-<p>每关有三个挑战。完成一个就能过关，完成不同的挑战各得一颗星。先读任务目标，有时还要扫描、充能或救援。</p>
-<p>星图旁的「累计前进」计算实际飞过的格数；指令区的「编写动作」只计算受关卡限制的动作。比如「前进 3 格」会飞三格，但只占一条动作。循环重复执行不会增加编写条数；输出、变量、判断等辅助指令不占动作数。</p>
+<p>每关有三个挑战。完成一个就能过关，完成不同的挑战各得一颗星。先读任务目标，有时还要扫描、充能或救援。每季十关各完成一个挑战可获得毕业徽章。点「需要提示？」依次看思考题、线索和可运行的对照示例。</p>
+<p>星图旁的「累计前进」计算实际飞过的格数；指令区的「编写动作」只计算受关卡限制的动作。比如「前进 3 格」会飞三格，但只占一条动作。循环重复执行不会增加编写条数；输出、判断等辅助指令不占动作数。</p>
 <h3>自己设计航线</h3>
 <p>在「自由探索」中选择程序和星图，试着绕开小行星。也可以在「自定义关卡」中设置起点、朝向和目标，给朋友出一道题。</p>
 <p>换一台电脑或浏览器继续航行时，先打开顶部「存档」导出 JSON 文件，再在新的浏览器中导入。</p>
 </div>
 <div id="helpCommands" hidden>
 <h3>当前任务可用的 Python 指令</h3>
-<p>船头指向前进方向。左转或右转只改变朝向，不会移动。坐标从左上角 [0, 0] 开始，向右、向下分别增加。</p>
+<p>船头指向前进方向。左转或右转只改变朝向，不会移动。</p>
+<h3>为什么第一格是 0？</h3>
+<p>编程时常常从 0 开始编号。小星把左上角当作出发点，还没往右或往下走，所以这里是 <code>[0, 0]</code>。星图有 9 列、6 行，最右下角是 <code>[8, 5]</code>。</p>
+<p>读坐标先看上边的列号，再看左边的行号。第 1 关从 <code>[1, 3]</code> 向右飞三格，到达 <code>[4, 3]</code>。试试 <code>print(position())</code>，把输出和星图边角的编号对一对。</p>
 <dl id="helpApi"></dl>
+<div id="advancedHelp"><h3>小星的工具箱</h3><p>变量像贴标签的盒子。<code>energy = 5</code> 放入 5，<code>energy += 2</code> 把它换成 7。用 +、-、* 计算，用 == 比较是否相等。and 要两项都成立，or 只需一项，not 把答案反过来。while 每轮开始前都会再检查一次条件。</p><p>函数像一张可重复使用的任务卡。def 写卡片，调用才执行。括号里的参数是交给它的材料，return 把答案送回调用处。打开第二季第 7 到 9 关的对照模式，看看卡片怎样工作。</p></div>
 <h3>读懂程序</h3>
-<p>「重复」让里面的指令执行多次，「如果」只在条件成立时执行。点「＋」选择循环或条件的内部，再添加指令；点「上一层」回到外层。变量用来记住数值，函数把一组动作起名，调用后才会执行。积木会随关卡逐步解锁。</p>
-<p><code>print()</code> 显示文字、数字或变量：指令模式的结果在领航员旁的「指令运行输出」，Python 模式的结果在「控制台」。循环中，<code>continue</code> 跳过本轮剩余动作，<code>break</code> 退出当前循环。</p>
+<p>「重复」让里面的指令执行多次，「如果」只在条件成立时执行。点「＋」选择循环或条件的内部，再添加指令；点「上一层」回到外层。<code>for _ in range(3):</code> 表示重复三次。下划线表示不用记录轮次。<code>while</code> 每轮开始前都要检查条件，条件不成立就停。积木会随关卡逐步解锁。</p>
+<p><code>print()</code> 显示文字、数字或仪表读数：在星图下方的领航员区域，指令模式查看「指令运行输出」，Python 模式查看「控制台」。循环中，<code>continue</code> 跳过本轮剩余动作，<code>break</code> 退出当前循环。</p>
 <p>切换到 Python 模式可查看图形指令生成的代码；如果已有独立的手写草稿，会保留草稿。切回指令模式时会尝试转换手写代码；无法转换时会提示原因，并保留原来的指令和 Python 代码。</p>
 </div>
 <div id="helpPython" hidden>
 <label for="examplePicker">选择示例</label> <select id="examplePicker"></select>
 <div id="exampleTiers" role="group" aria-label="挑战难度"></div>
+<div id="exampleWays" role="group" aria-label="选择解法"><button></button><button></button></div>
 <article>
 <h3 id="exampleGoal"></h3>
 <p id="exampleQuestion"></p>
@@ -192,6 +217,7 @@
 <button id="pairRun" class="primary">▶ 运行</button>
 <button id="pairStep">▷ 单步</button>
 <button id="pairReset">↺ 重置</button>
+<label class="pace">速度 <select id="pairSpeed" aria-label="对照运行速度"></select></label>
 <span id="pairStatus" role="status"></span>
 </div>
 <div id="pairWatch">
@@ -210,14 +236,15 @@
 </div>
 <div id="helpDebug" hidden>
 <h3>让程序停在想看的地方</h3>
-<p>展开编程区下方的「调试 · 变量与时间轴」，可以查看当前行、变量和回放控件。指令模式与 Python 模式都能单步、设置断点和查看输出。</p>
+<p>星图下方的「运行速度」可以随时调整。想看清每一步就选 0.5×，熟悉航线后可以选 2×。调试时间轴的回放速度单独设置。</p>
+<p>展开编程区下方的「调试」面板，可以查看当前行和回放控件。指令模式与 Python 模式都能单步、设置断点和查看输出。</p>
 <ol>
-<li>试试「编程示例」里的自由探索程序。点最后一行 <code>print(i, position())</code> 的行号，红点表示设置了断点。指令模式也可以点行号。</li>
-<li>点「运行」。程序会在执行这一行之前暂停。先看看变量 <code>i</code> 的值，再点「单步」，对照控制台的输出。</li>
+<li>试试「编程示例」里的第一季第 4 关基础挑战，点「试一试」。点 <code>print(position())</code> 的行号，红点表示设置了断点。指令模式也可以点行号。</li>
+<li>点「运行」。程序会在执行这一行之前暂停。先看看星舰停在哪一格，再点「单步」，对照控制台的输出。</li>
 <li>点「继续」运行到下一次断点。再点一次行号可取消断点。暂停时也能切换编程模式。</li>
 </ol>
 <h3>回看星舰走过的路</h3>
-<p>点「回退」或拖动时间轴，高亮行、变量、星舰和输出会一起恢复。第 0 步是程序开始前，「最新」回到最后记录的位置。</p>
+<p>点「回退」或拖动时间轴，高亮行、星舰和输出会一起恢复。第 0 步是程序开始前，「最新」回到最后记录的位置。</p>
 <p>点「倒放」或「正放」自动回看，速度可从 0.25× 调到 4×。时间轴里的「暂停」「继续」控制回放。要继续执行程序，请用上方的「单步」或「继续」。</p>
 <p>停止、重置或重新运行会清除旧的时间轴。</p>
 </div>
@@ -275,7 +302,7 @@
 <dialog id="questVictory"><h2 id="questResult">任务完成！</h2><div id="questStars"></div><p id="questScore"></p><button id="nextQuest" class="primary"></button><br><button id="questBack" hidden>↶ 回退一步</button><button id="replayQuest" class="plain">查看航行结果</button><button class="primary" id="returnLibrary">关卡库</button></dialog>
 <dialog id="scoreDialog" aria-labelledby="scoreTitle">
 <div class="row"><h2 id="scoreTitle">本机星星榜</h2><form method="dialog"><button class="plain" aria-label="关闭星星榜">关闭 ×</button></form></div>
-<p>每完成一个不同的教学挑战就获得一颗星，最多 30 星。星数相同并列排名。重复通关、示例练习和自定义关卡不增加榜单星数。</p>
+<p>每完成一个不同的教学挑战就获得一颗星，两季最多 60 星。星数相同并列排名。重复通关、示例练习和自定义关卡不增加榜单星数。</p>
 <div id="scoreRows"></div>
 <p>只显示本浏览器此版本的学员。每人独立保存进度和程序。切换学员会结束当前调试。</p>
 <button id="newCadet" class="primary">＋ 新建学员</button>
@@ -283,12 +310,19 @@
 <dialog id="cadetDialog" aria-labelledby="cadetTitle">
 <form id="cadetForm">
 <h2 id="cadetTitle">学员名字</h2>
-<p id="cadetHint">取一个喜欢的昵称，最多 16 个字符。名字会显示在舰长日志和通关祝贺中，也会随存档导出。</p>
+<p id="cadetHint">取一个喜欢的昵称，最多 16 个字符。名字会显示在航行日志和通关祝贺中，也会随存档导出。</p>
 <label for="cadetName">昵称</label>
 <input id="cadetName" placeholder="例如：小星" autocomplete="off" aria-describedby="cadetHint" autofocus>
 <p>留空保存可清除名字。改名不会改变游戏进度。</p>
 <div class="row saveActions"><button type="button" id="cadetCancel">取消</button><button class="primary" type="submit">保存</button></div>
 </form>
+</dialog>
+<div id="timeReminder" role="alert" hidden></div>
+<dialog id="restDialog" aria-labelledby="restTitle" closedby="none">
+<h2 id="restTitle">新星号已返航</h2>
+<p>今天的 60 分钟航行时间用完啦！让眼睛休息一下，起身活动活动吧。</p>
+<p id="restSave"></p>
+<strong>明天 0 点，舰桥重新开放。</strong>
 </dialog>
 <dialog id="saveDialog" aria-labelledby="saveTitle">
 <div class="row"><h2 id="saveTitle">迁移存档</h2><button class="plain" id="saveClose" aria-label="关闭存档">✕</button></div>
@@ -339,32 +373,34 @@
 })()
 </script>
 <script defer src="vendor/skulpt.js"></script>
-<script defer src="src/game.js?v=20261217-output"></script>
+<script defer src="src/game.js?v=s2"></script>
 
 <script defer src="vendor/codemirror.js"></script>
-<script defer src="src/editor.js?v=20261217-output"></script>
-<script defer src="src/debug.js?v=20261217-output"></script>
-<script defer src="src/explore.js?v=20261217-output"></script>
-<script defer src="src/missions.js?v=20261217-output"></script>
-<script defer src="src/guide.js?v=20261217-output"></script>
-<script defer src="src/challenges.js?v=20261217-output"></script>
-<script defer src="src/programs.js?v=20261217-output"></script>
-<script defer src="src/charts.js?v=20261217-output"></script>
-<script defer src="src/quests.js?v=20261217-output"></script>
-<script defer src="src/quest-play.js?v=20261217-output"></script>
-<script defer src="src/block-output.js?v=20261217-output"></script>
-<script defer src="src/quest-blocks.js?v=20261217-output"></script>
-<script defer src="src/mission-blocks.js?v=20261217-output"></script>
-<script defer src="src/python-blocks.js?v=20261217-output"></script>
-<script defer src="src/breakpoint-sync.js?v=20261217-output"></script>
-<script defer src="src/debug-view.js?v=20261217-output"></script>
-<script defer src="src/saves.js?v=20261217-output"></script>
-<script defer src="src/debug-history.js?v=20261217-output"></script>
-<script defer src="src/help-examples.js?v=20261217-output"></script>
-<script defer src="src/help.js?v=20261217-output"></script>
-<script defer src="src/help-runner.js?v=20261217-output"></script>
-<script defer src="src/cadets.js?v=20261217-output"></script>
-<script defer src="src/main.js?v=20261217-nozip"></script>
+<script defer src="src/editor.js?v=s2"></script>
+<script defer src="src/debug.js?v=s2"></script>
+<script defer src="src/explore.js?v=s2"></script>
+<script defer src="src/missions.js?v=s2"></script>
+<script defer src="src/guide.js?v=s2"></script>
+<script defer src="src/challenges.js?v=s2"></script>
+<script defer src="src/programs.js?v=s2"></script>
+<script defer src="src/charts.js?v=s2"></script>
+<script defer src="src/quests.js?v=s2"></script>
+<script defer src="src/quest-play.js?v=s2"></script>
+<script defer src="src/block-output.js?v=s2"></script>
+<script defer src="src/quest-blocks.js?v=s2"></script>
+<script defer src="src/mission-blocks.js?v=s2"></script>
+<script defer src="src/python-blocks.js?v=s2"></script>
+<script defer src="src/breakpoint-sync.js?v=s2"></script>
+<script defer src="src/debug-view.js?v=s2"></script>
+<script defer src="src/saves.js?v=s2"></script>
+<script defer src="src/debug-history.js?v=s2"></script>
+<script defer src="src/help-examples.js?v=s2"></script>
+<script defer src="src/seasons.js?v=s2"></script>
+<script defer src="src/help.js?v=s2"></script>
+<script defer src="src/help-runner.js?v=s2"></script>
+<script defer src="src/cadets.js?v=s2"></script>
+<script defer src="src/daily-time.js?v=s2"></script>
+<script defer src="src/main.js?v=s2"></script>
 
 </body>
 </html>

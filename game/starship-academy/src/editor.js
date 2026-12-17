@@ -46,10 +46,11 @@ function createPythonEditor(){
   {tag:[t.className,t.typeName,t.standard(t.variableName)],color:'#ffdd8e'}
  ])
  const templates=[
-  ['for','for i in range(${1:3}):\n\t${pass}','重复执行'],
+  ['for','for _ in range(${1:3}):\n\t${pass}','重复执行'],
   ['if','if ${条件}:\n\t${pass}','条件判断'],
   ['while','while ${条件}:\n\t${pass}','条件循环'],
   ['def','def ${patrol}():\n\t${pass}','定义函数'],
+  ['return','return ${value}','返回结果'],
   ['print','print(${})','显示内容'],['range','range(${1:5})','生成数字序列']
  ].map(([label,template,detail])=>CM.snippetCompletion(template,{label,detail,type:'keyword',boost:10}))
  function complete(ctx){
@@ -74,8 +75,9 @@ function createPythonEditor(){
   }
   const locals=CM.localCompletionSource(ctx)
   for(const item of locals?.options||[])add({...item,boost:45,detail:'我的程序'})
-  templates.forEach(add)
-  for(const label of 'else elif in not and or return break continue pass True False None len int str list sum min max abs enumerate'.split(' '))add({label,type:'keyword'})
+  const basic=!data.exploring&&level<10
+  templates.filter(item=>!basic||!['def','return'].includes(item.label)).forEach(add)
+  for(const label of (basic?'else elif in not break continue pass True False':'else elif in not and or return break continue pass True False None len int str list sum min max abs enumerate').split(' '))add({label,type:'keyword'})
   return {from,options,validFor:/^[\w\u4e00-\u9fff]*$/}
  }
  function locked(value){return [EditorState.readOnly.of(value),EditorView.editable.of(!value)]}

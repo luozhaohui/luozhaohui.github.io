@@ -11,16 +11,26 @@ const blockIndex=v=>blockName(v)||typeof v==='string'&&/^_(step[0-9]{1,2})?$/.te
 const blockValue=v=>blockName(v)||Number.isSafeInteger(v)||typeof v==='string'&&/^-?(0|[1-9]\d{0,8})$/.test(v)
 const customPalette={readouts:spaceReadouts,labels:blockLabels,tests:blockTests,variables:true,distance:true}
 const spacePalette={...customPalette,labels:Object.fromEntries(Object.entries(blockLabels).filter(([cmd])=>!['check_systems','transmit'].includes(cmd)))}
+function validExpression(c,palette){
+ if(c.op==='call')return !!palette.labels.return&&blockName(c.left)&&blockValue(c.right)
+ return blockValue(c.left)&&(['+','-','*'].includes(c.op)&&blockValue(c.right)||c.op==='value')
+}
+function expressionCode(c){
+ if(c.op==='call')return c.left+'('+c.right+')'
+ return c.op==='value'?String(c.left):[c.left,c.op,c.right].join(' ')
+}
 function validBlockTree(root,palette=customPalette){
  const {labels,tests,variables,distance}=palette
  let count=0
- function valid(list,depth,inLoop=false){
+ function valid(list,depth,inLoop=false,inFunction=false){
   return depth<=20&&Array.isArray(list)&&list.every(c=>{
    if(++count>500||!c||typeof c.cmd!=='string'||!Object.hasOwn(labels,c.cmd))return false
    if(c.pyLine!=null&&(!Number.isSafeInteger(c.pyLine)||c.pyLine<1))return false
    if(c.breakpoint!==undefined&&typeof c.breakpoint!=='boolean')return false
-   const body=()=>valid(c.body,depth+1,c.cmd==='def'?false:inLoop||c.cmd==='repeat'||c.cmd==='while')
+   const body=()=>valid(c.body,depth+1,c.cmd==='def'?false:inLoop||c.cmd==='repeat'||c.cmd==='while',inFunction||c.cmd==='def')
    switch(c.cmd){
+    case 'calc':return blockName(c.name)&&validExpression(c,palette)
+    case 'return':return inFunction&&validExpression(c,palette)
     case 'break':case 'continue':return inLoop
     case 'print':return Array.isArray(c.args)&&c.args.length<=16&&c.args.every(a=>validOutput(a,palette))
     case 'move':return variables&&blockName(c.n)||Number.isInteger(c.n)&&c.n>=1&&c.n<=(distance?8:1)
@@ -28,9 +38,9 @@ function validBlockTree(root,palette=customPalette){
     case 'if':case 'while':
      return typeof c.test==='string'&&Object.hasOwn(tests,c.test)&&
       blockValue(c.left)&&blockComparisons.includes(c.op)&&blockValue(c.right)&&
-      body()&&(c.cmd!=='if'||valid(c.otherwise,depth+1,inLoop))
+      body()&&(c.cmd!=='if'||valid(c.otherwise,depth+1,inLoop,inFunction))
     case 'set':case 'change':
-     return blockName(c.name)&&(blockValue(c.n)||c.cmd==='set'&&c.n==='energy_left()'&&Object.hasOwn(palette.readouts,'energy_left'))
+     return blockName(c.name)&&(blockValue(c.n)||c.cmd==='set'&&['energy_left()','position()','reading()'].includes(c.n)&&Object.hasOwn(palette.readouts,c.n.slice(0,-2)))
     case 'def':return blockName(c.name)&&(c.arg===''||blockName(c.arg))&&body()
     case 'call':return blockName(c.name)&&(c.arg===''||blockValue(c.arg))
     default:return true
@@ -41,6 +51,7 @@ function validBlockTree(root,palette=customPalette){
 }
 function newQuestBlock(cmd){
  switch(cmd){
+  case 'calc':case 'return':return {cmd,name:'bill',left:'distance',op:cmd==='calc'?'*':'value',right:2}
   case 'print':return {cmd,args:[{kind:'text',value:'你好，星舰！'}]}
   case 'repeat':return {cmd,n:3,body:[]}
   case 'while':case 'if':return {cmd,test:cmd==='if'?'signal_here()':'not blocked()',left:'steps',op:'>',right:0,body:[],...(cmd==='if'?{otherwise:[]}:{})}
@@ -57,6 +68,7 @@ function blockProgram(lines=new Map(),root=blockRoot()){
    lines.set(c,code.length+1)
    let line
    switch(c.cmd){
+    case 'calc':case 'return':line=(c.cmd==='return'?'return ':c.name+' = ')+expressionCode(c);break
     case 'print':line='print('+c.args.map(outputSource).join(', ')+')';break
     case 'break':case 'continue':line=c.cmd;break
     case 'repeat':line='for '+(c.index||'_step'+(depth+1))+' in range('+c.n+'):';break
@@ -123,15 +135,15 @@ $('qRun').onclick=()=>launch()
 $('qStep').onclick=stepOrPause
 $('qReset').onclick=home
 function currentPalette(){
- if(!data.exploring)return missionPalette(level,tier)
+ if(!data.exploring)return missionPalette(level,tier,variant,taskKey===exampleKey||!!data.stars[level]?.[tier])
  if(!questId)return spacePalette
  const labels={...blockLabels},protocol=questTrial().spec.protocol
  if(!protocol)delete labels.check_systems
  if(protocol<2)delete labels.transmit
  return {...customPalette,labels}
 }
-function renderBlocks(root=blockRoot()){
- if(!waiting)blockOutput.textContent=''
+function renderBlocks(root=blockRoot(),keepOutput=false){
+ if(!waiting&&!keepOutput)blockOutput.textContent=''
  $('conversionNote').hidden=true
  const list=$('qList'),tools=$('questTools')
  const course=!data.exploring
@@ -163,11 +175,11 @@ function renderBlocks(root=blockRoot()){
  const palette=currentPalette()
  const {labels,tests}=palette
  $('courseTools').hidden=!course
- $('blockHelp').textContent=!course?'点「＋」选择添加位置，再点指令。切换到 Python 查看对应代码。':blockHelp[level]
+ $('blockHelp').textContent=!course?'点「＋」选择添加位置，再点指令。切换到 Python 查看对应代码。':variant.square?variant.hint:blockHelp[level]
  showBlockCoach(!$('questCommands').hidden)
  $('qUp').hidden=$('qRoot').hidden=!labels.repeat
  $('qClear').textContent=course&&level===8?'恢复':'清空'
- let target=root,targetLoop=false,targetIndices=[]
+ let target=root,targetFunction=false,targetLoop=false,targetIndices=[]
  function persist(){
   cancelConversion?.()
   $('conversionNote').hidden=true
@@ -180,9 +192,10 @@ function renderBlocks(root=blockRoot()){
  function changed(){persist();draw()}
  function selectTarget(branch){target=branch;draw()}
  function add(cmd){
-  if(loopControl(cmd)&&!targetLoop)return say('请先选择循环内部，或循环中的条件分支。函数内部需要自己的循环。')
+  if(loopControl(cmd)&&!targetLoop)return say('请先选择循环内部，或循环中的条件分支。')
   const c=newQuestBlock(cmd)
-  if(cmd==='repeat')c.index=['i','j','k'].find(v=>!targetIndices.includes(v))||'i'+targetIndices.length
+  if(cmd==='return'&&!targetFunction)return say('先点「＋ 函数内」，再添加返回结果。')
+  if(cmd==='repeat')c.index=!palette.variables?'_':['i','j','k'].find(v=>!targetIndices.includes(v))||'i'+targetIndices.length
   if(course&&cmd==='if')c.test=Object.keys(tests)[0]
   if(course&&cmd==='while')c.test='not at_target()'
   target.push(c)
@@ -217,14 +230,14 @@ function renderBlocks(root=blockRoot()){
   $('qUp').disabled=target===root
   $('qRoot').setAttribute('aria-pressed',target===root)
   $('qWhere').textContent='添加→程序末尾'
-  $('qWhere').title='接下来选择的指令会添加到整个程序的末尾，位于循环、条件和函数之外。'
+  $('qWhere').title='接下来选择的指令会添加到整个程序的末尾。'
   if(!root.length){
    const empty=document.createElement('div');empty.className='empty'
    empty.textContent=!course?'试试「重复」→「前进」':'点击上方指令，编写飞行程序'
    list.append(empty)
   }
-  function visit(branch,depth,inLoop=false,indices=[]){
-   if(branch===target){targetLoop=inLoop;targetIndices=indices}
+  function visit(branch,depth,inLoop=false,indices=[],inFunction=false){
+   if(branch===target){targetFunction=inFunction;targetLoop=inLoop;targetIndices=indices}
    branch.forEach((c,i)=>{
     const row=document.createElement('li'),num=lines.get(c)
     row.dataset.line=num
@@ -256,7 +269,7 @@ function renderBlocks(root=blockRoot()){
        return say(!palette.variables?'请填整数，前进格数为 1 到 8。':'名称用英文字母开头，可加数字和下划线。前进可填 1 到 8 或变量。数值请填整数或变量。')
       }
       input.value=c[key]
-      if(c.cmd==='move')changed();else persist()
+      if(c.cmd==='move'||['calc','return'].includes(c.cmd))changed();else persist()
      }
      row.append(input)
      return input
@@ -266,7 +279,12 @@ function renderBlocks(root=blockRoot()){
      sel.setAttribute('aria-label',title)
      for(const [value,text] of Object.entries(options))sel.add(new Option(text,value,false,value===c[key]))
      sel.onchange=()=>{
+      const old=c[key]
       c[key]=sel.value
+      if(!validBlockTree(root,palette)){
+       c[key]=sel.value=old
+       return say('调用函数时，第一个框要填函数名。')
+      }
       changed()
      }
      row.append(sel)
@@ -290,25 +308,37 @@ function renderBlocks(root=blockRoot()){
       row.append(stepper,'格')
      }else{field('n','重复次数');row.append('次')}
     }
-    if(c.cmd==='repeat'){
+    if(c.cmd==='repeat'&&palette.variables){
      row.append('计数')
      if(c.index)field('index','循环计数器')
      else row.append('_step'+(depth+1))
     }
     if(c.cmd==='print')outputFields(row,c,palette,indices,changed,persist)
     if(loopControl(c.cmd))row.append(c.cmd)
+    if(c.cmd==='calc'||c.cmd==='return'){
+     if(c.cmd==='calc'){field('name','结果变量');row.append('=')}
+     const ops={value:'直接取值','+':'+','-':'−','*':'×'}
+     if(labels.return)ops.call='调用函数'
+     choice('op',ops,'计算方式')
+     field('left',c.op==='call'?'函数名':'第一个值')
+     if(c.op!=='value'){
+      row.append(c.op==='call'?'(':ops[c.op])
+      field('right',c.op==='call'?'传入值':'第二个值')
+      if(c.op==='call')row.append(')')
+     }
+    }
     if(c.cmd==='set'||c.cmd==='change'){
      field('name','变量名');row.append(c.cmd==='set'?'=':'+=')
-     if(c.cmd==='set'&&palette.readouts.energy_left){
+     if(c.cmd==='set'){
       const read=document.createElement('select')
       read.setAttribute('aria-label','赋值来源')
       read.add(new Option('整数或变量','value'))
-      read.add(new Option('剩余能源','energy_left()'))
-      read.value=c.n==='energy_left()'?c.n:'value'
+      for(const k of ['energy_left','reading','position'])if(palette.readouts[k])read.add(new Option(palette.readouts[k],k+'()'))
+      read.value=String(c.n).endsWith('()')?c.n:'value'
       read.onchange=()=>{c.n=read.value==='value'?0:read.value;changed()}
       row.append(read)
      }
-     if(c.n!=='energy_left()')field('n','整数或变量')
+     if(!String(c.n).endsWith('()'))field('n','整数或变量')
     }
     if(c.cmd==='def'||c.cmd==='call'){
      field('name','函数名');row.append('(');field('arg',c.cmd==='def'?'参数名':'传入值','可空');row.append(')')
@@ -339,7 +369,7 @@ function renderBlocks(root=blockRoot()){
      list.append(b)
      const nested=c.cmd==='def'?false:inLoop||c.cmd==='repeat'||c.cmd==='while'
      const counters=c.cmd==='def'?[]:c.cmd==='repeat'?[...indices,c.index||'_step'+(depth+1)]:indices
-     visit(children,depth+1,nested,counters)
+     visit(children,depth+1,nested,counters,inFunction||c.cmd==='def')
     }
     if(['repeat','while','if','def'].includes(c.cmd))slot(c.body,c.cmd==='if'?'成立时':c.cmd==='def'?'函数内':'循环内')
     if(c.cmd==='if')slot(c.otherwise,'否则')

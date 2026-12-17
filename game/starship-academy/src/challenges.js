@@ -17,7 +17,7 @@ const challenges=[
   {goal:'沿虚线飞过两个拐点，在终点扫描。',path:[[1,4],[3,4],[3,2],[6,2]],limit:6,hint:'先向上转，再把船头转回右边。',answer:'前进 2，左转，前进 2，右转，前进 3，扫描。'},
   {goal:'沿虚线穿过三个拐点，向下抵达信标后扫描。',path:[[1,4],[3,4],[3,1],[6,1],[6,3]],limit:8,hint:'第二次和第三次转向都要根据此刻的船头判断。',answer:'前进 2，左转，前进 3，右转，前进 3，右转，前进 2，扫描。'}
  ],[
-  {goal:'每轮飞两格，穿越六格航道。',end:7,limit:2,hint:'想一想六格里有几个两格。',answer:'重复 3 次，每轮放两个前进。',start:'for i in range(2):\n    move()\n    move()'},
+  {goal:'每轮飞两格，穿越六格航道。',end:7,limit:2,hint:'想一想六格里有几个两格。',answer:'重复 3 次，每轮放两个前进。',start:'for _ in range(2):\n    move()\n    move()'},
   {goal:'每轮飞两格并扫描，收集三枚信标。',marks:[3,5,7],tools:'move scan',limit:3,hint:'扫描也要放在循环里。',answer:'重复 3 次，每轮前进两次再扫描。'}
  ],[
   {goal:'记录器之间相隔三格。飞一格扫描，再飞两格，重复到终点。',marks:[2,5],end:7,limit:4,hint:'一轮共飞三格，扫描在第一格。',answer:'重复 2 次，每轮前进、扫描、前进、前进。'},
@@ -35,21 +35,30 @@ const challenges=[
   {goal:'程序中有两处错误。修正距离和方向，沿虚线抵达并扫描。',path:[[1,4],[4,4],[4,2],[6,2]],bad:[4,'left',2,'left',2,'scan'],limit:6,hint:'看第一段飞了几格，再检查第二个弯。',answer:'第一段改为 3 格，第二个弯改成右转。'},
   {goal:'修好三个错误，穿过三处拐点，最后扫描。',path:[[1,4],[3,4],[3,1],[7,1],[7,3]],bad:[2,'right',2,'right',4,'left',2,'scan'],limit:8,hint:'检查第一个转向、第二段距离和最后的转向。',answer:'第 2 条改左转，第 3 条改 3 格，第 6 条改右转。'}
  ],[
-  {goal:'每次巡检前进两格并扫描。依次巡检两座中继站和晨曦号，再救援。',marks:[3,5,7],limit:6,hint:'定义只写一次，主程序中的调用次数要和站点数相同。',answer:'定义前进 2 格并扫描，调用巡检 3 次，再救援。'},
-  {goal:'每次巡检先飞两格，扫描后立即上传数据。完成三站巡检，再救援。',marks:[3,5,7],limit:7,tools:'move scan upload call rescue',hint:'把上传写进巡检函数，这样每站都能上传。',answer:'定义前进 2 格、扫描、上传，调用巡检 3 次后救援。'}
+  {goal:'每次巡检前进两格并扫描。依次巡检两座中继站和晨曦号，再救援。',marks:[3,5,7],limit:6,hint:'一轮停一站，数数共有几站。',answer:'重复 3 次前进 2 格并扫描，最后救援。'},
+  {goal:'每次巡检先飞两格，扫描后立即上传数据。完成三站巡检，再救援。',marks:[3,5,7],limit:7,tools:'move scan upload rescue',hint:'把上传放进循环，确保每站都上传。',answer:'重复 3 次前进 2 格、扫描、上传，最后救援。'}
  ]
 ]
-function configure(i,t){
+const squareFlight={
+ square:true,tools:'move left right',limit:4,marks:[],
+ path:[[2,4],[5,4],[5,1],[2,1],[2,4]],
+ goal:'从起点向右出发，沿虚线绕正方形一圈。每边 3 格，每到角上左转一次，回到起点时船头朝右。',
+ hint:'小星把两个重复次数都设成了 2。里面管一条边飞几格，外面管一共飞几条边。试着改一改！',
+ answer:'外层重复 4 次。每轮先让内层重复 3 次「前进」，再在内层外面左转一次。'
+}
+function configure(i,t,practiceVariant){
  level=i;tier=t;taskKey=t?i+'-'+t:i
- variant=challenges[i][t-1]||{}
+ variant=practiceVariant||challenges[i][t-1]||{}
  const v=variant
  points[i]=v.marks||originalPoints[i]
  m=missionFor(i,v)
 }
 function missionFor(i,v){
  const m=missions[i].slice()
+ if(i>=10)return gateMission(i,v)
  if(!v.goal)return m
- const [x,y]=m[5],end=v.path?.at(-1)||[v.end??v.marks.at(-1),y]
+ const [x,y]=v.path?.[0]||m[5],end=v.path?.at(-1)||[v.end??v.marks.at(-1),y]
+ if(v.square)m[0]='星云巡航 · 绕正方形'
  m[5]=[x,y,...end];m[2]=v.goal;m[3]=v.hint;m[8]=v.answer
  m[6]=v.tools||m[6];m[7]=v.limit||m[7]
  m[4]=['每条指令都让星舰离目标更近一步。','你在正确的位置执行了扫描。','你根据船头方向规划了多次转弯。','把重复的动作放进循环，可以缩短程序。','你找到了记录器排列的规律。','你让星舰按前方的情况采取行动。','每次移动后都要重新检查信号。','每段的剩余能源都会影响下一段航程。','你通过对照航线修复了导航程序。','三站数据齐全，晨曦号获救！'][i]

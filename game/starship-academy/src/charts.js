@@ -16,7 +16,7 @@ function migrateCharts(s){
  s.maps??={};s.mapLinks??={}
  if(s.chart){
   s.maps['map-legacy']={name:'旧版星图',cells:beaconCells(s.chart)}
-  for(const id of [...Object.keys(s.programNames),...Object.keys(programExamples)])if(id!=='expedition')s.mapLinks[id]='map-legacy'
+  for(const id of [...Object.keys(s.programNames),'fuel','broadcast','loop','search','square'])s.mapLinks[id]='map-legacy'
   delete s.chart
  }
 }
@@ -47,7 +47,7 @@ function menu(){
  $('renameChart').disabled=$('deleteChart').disabled=!data.maps[mapId]
 }
 function openLinkedChart(){
- mapId=data.mapLinks[data.sample]||(data.sample==='expedition'?'outpost':'initial')
+ mapId=data.mapLinks[data.sample]||lessonsById[data.sample]?.map||'initial'
  currentMap=data.maps[mapId]||builtInMaps[mapId]
  undoCells=[]
  menu();updateBeacons()
@@ -95,7 +95,7 @@ function editing(value){
  $('paint').textContent=value?'完成编辑':'编辑星图'
  $('paint').setAttribute('aria-pressed',value)
  $('map').style.cursor=value?'crosshair':''
- if(data.exploring&&currentMap)$('mapNotice').textContent=value?'选择下方工具，再点格子放置或替换。左上角是起点。':'当前程序会记住这张星图。编辑内置图或共享图时自动创建副本。'
+ if(data.exploring&&currentMap)$('mapNotice').textContent=value?'先看上边的列号，再看左边的行号。左上角 [0, 0] 留给星舰。':'当前程序会记住这张星图。编辑内置图或共享图时自动创建副本。'
  $('undoCell').disabled=!undoCells.length
 }
 function selectBrush(type){
@@ -139,7 +139,7 @@ $('map').addEventListener('click',e=>{
  if(brush==='erase')delete currentMap.cells[i]
  else currentMap.cells[i]=brush
  changedMap()
- say('可以继续放置、擦除或撤销。编辑完成后点「运行」测试航线。')
+ say(coords(i)+(brush==='erase'?' 已清空。':' 已放置'+bodyTypes[brush]+'。')+'可以继续编辑，或点「运行」测试航线。')
 })
 $('saveChart').onclick=()=>persistMap('已保存「'+currentMap.name+'」及与当前程序的关联。')
 $('shuffle').onclick=()=>{

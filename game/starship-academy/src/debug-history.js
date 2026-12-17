@@ -111,18 +111,18 @@ function discardFrames(){
  traceFrames.length=0;cursor=-1;reviewing=false
  updateBack()
 }
-function recordFrame(line,vars){
+function recordFrame(line,vars,calls=[]){
  // Only ship API calls advance steps. Share unchanged snapshots between
  // statements, including repeated loop tests and prints.
  const prior=traceFrames.at(-1)
  let ship=prior?.ship
- if(!prior||prior.steps!==steps){
+ if(!prior||prior.steps!==steps||(!data.exploring&&ship.reportText!==state.reportText)){
   ship=data.exploring?
    {x,y,direction,path,found:[...found],bodies:[...visitedBodies],flightDistance,checked,reported}:
    {...state,visited:new Set(state.visited)}
  }
  const output=blockOutput.textContent
- traceFrames.push({line,vars,ship,steps,output:prior?.output===output?prior.output:output})
+ traceFrames.push({line,vars,calls,ship,steps,output:prior?.output===output?prior.output:output})
  cursor=traceFrames.length-1
  updateTimeline()
 }
@@ -147,7 +147,7 @@ function restoreFrame(index){
   box.textContent=f.output;box.scrollTop=box.scrollHeight
  }
  previousValues=new Map((traceFrames[index-1]?.vars||[]).map(v=>[v.local+':'+v.name,v.text]))
- displayValues(f.vars)
+ displayValues(f.vars,f.calls)
 }
 function seekFrame(index){
  pendingSeek=null
@@ -215,5 +215,5 @@ function advanceTrace(one){
  if(one||hit)return pauseTrace(hit)
  positionLine()
  traceStatus('执行第 '+line+' 行')
- autoTimer=setTimeout(()=>advanceTrace(false),traceFrames.length-next>12?0:90)
+ autoTimer=setTimeout(()=>advanceTrace(false),traceFrames.length-next>12?0:runDelay(130))
 }

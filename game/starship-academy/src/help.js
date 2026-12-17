@@ -9,7 +9,16 @@ function showHelpTopic(selected){
  $('helpPages').scrollTop=0
 }
 for(const button of $('helpTopics').children)button.onclick=()=>showHelpTopic(button)
-$('help').onclick=()=>{
+$('help').onclick=()=>openHelp()
+$('rankGuide').onclick=()=>{
+ openHelp()
+ $('rankRules').open=true
+ $('rankRules').scrollIntoView({block:'start'})
+}
+function openHelp(way){
+ showRankGuide()
+ $('rankRules').open=false
+ $('advancedHelp').hidden=!data.exploring&&level<10
  const list=$('helpApi')
  list.replaceChildren()
  for(const [code,description] of Object.entries(data.exploring?flightAPI():missionAPI())){
@@ -21,8 +30,8 @@ $('help').onclick=()=>{
  $('examplePicker').value=data.exploring?'space':String(level)
  compareExamples=false
  exampleIsBlocks=usingBlocks()
- showExample(tier)
- showHelpTopic($('helpTopics').firstElementChild)
+ showExample(tier,way)
+ showHelpTopic($('helpTopics').children[way===undefined?0:2])
  $('helpDialog').showModal()
 }
 
@@ -35,6 +44,17 @@ function closeExampleBar(){
  $('tryIt').hidden=false
  for(const drafts of [data.pyDrafts,data.drafts,data.breakpoints,data.blockEdits])delete drafts[exampleKey]
  originalProgram=null
+}
+$('squareFlight').onclick=()=>{
+ const origin={level,tier,python:data.pythonMode,exploring:false,sample:data.sample}
+ const blocks=[{cmd:'repeat',index:'_',n:2,body:[
+  {cmd:'repeat',index:'_',n:2,body:[{cmd:'move',n:1}]},
+  {cmd:'turn_left'}
+ ]}]
+ load(level,tier,blockProgram(new Map(),blocks),blocks,squareFlight)
+ originalProgram=origin
+ $('exampleNote').textContent='正方形练习 · 不计星，离开后不保存修改。'
+ $('exampleBar').hidden=false
 }
 function tryHelpExample(asBlocks){
  const code=$('exampleCode').textContent
@@ -53,15 +73,34 @@ function tryHelpExample(asBlocks){
   load(Number(target),exampleTier,code,asBlocks?previewBlocks:null)
   $('badge').textContent='示例练习'
   $('tryIt').hidden=true
-  $('exampleNote').textContent='第 '+(level+1)+' 关 · '+tiers[tier]+' · 临时练习，不计星。离开后不保存修改。'
+  $('exampleNote').textContent=courseTitle(level)+' · '+tiers[tier]+' · 临时练习，不计星。离开后不保存修改。'
  }
  originalProgram=origin
  $('exampleBar').hidden=false
  $(asBlocks?'questCommands':'studio').scrollIntoView({block:'nearest'})
 }
+// Suggest the less familiar approach, without using style to grade a solution.
+function suggestRoute(program){
+ const alt=secondRoute(level,tier)
+ const statements=code=>code.split('\n').map(s=>s.split('#')[0].trim()
+  .replace(/move\(1\)/g,'move()').replace(/for \w+ in /,'for _ in ')).filter(Boolean)
+ const flown=new Set(statements(program))
+ const overlap=code=>{
+  const lines=statements(code)
+  return lines.filter(s=>flown.has(s)).length/lines.length
+ }
+ const way=overlap(alt.code)>overlap(courseExamples[level][tier].code)?0:1
+ const button=$('tryAnother')
+ button.textContent='换个方法 · '+alt.titles[way]+' →'
+ $('otherWay').onclick=()=>openHelp(way)
+ button.onclick=()=>{
+  $('win').close()
+  openHelp(way)
+ }
+}
 const examplePicker=$('examplePicker')
 let exampleTier=0
-missions.forEach(([title],i)=>examplePicker.add(new Option('第 '+(i+1)+' 关 · '+title,i)))
+missions.forEach(([title],i)=>examplePicker.add(new Option(courseTitle(i)+' · '+title,i)))
 examplePicker.add(new Option('自由探索 · 遇到障碍就转弯','space'))
 tiers.forEach((name,i)=>{
  const button=document.createElement('button')
@@ -69,14 +108,23 @@ tiers.forEach((name,i)=>{
  button.onclick=()=>showExample(i)
  $('exampleTiers').append(button)
 })
-function showExample(difficulty){
+const wayButtons=Array.from($('exampleWays').children)
+wayButtons.forEach((button,i)=>button.onclick=()=>showExample(exampleTier,i))
+function showExample(difficulty,way=0){
  const id=examplePicker.value,space=id==='space'
+ $('pairVars').parentElement.hidden=!space&&Number(id)<10
  exampleTier=space?0:difficulty
  $('exampleTiers').hidden=space
  Array.from($('exampleTiers').children).forEach((button,i)=>{
   button.setAttribute('aria-pressed',i===exampleTier)
  })
- const example=space?explorationExample:courseExamples[id][exampleTier]
+ $('exampleWays').hidden=space
+ const second=space?null:secondRoute(Number(id),exampleTier)
+ if(second)wayButtons.forEach((button,i)=>{
+  button.textContent=(i?'B · ':'A · ')+second.titles[i]
+  button.setAttribute('aria-pressed',i===way)
+ })
+ const example=space?explorationExample:way?second:courseExamples[id][exampleTier]
  $('exampleGoal').textContent=space?'遇到障碍就转弯':exampleTier?challenges[id][exampleTier-1].goal:missions[id][2]
  $('exampleQuestion').textContent=example.question
  $('exampleCode').textContent=example.code
@@ -104,7 +152,7 @@ function choosePreview(blocks,compare=false){
 $('exampleBlocks').onclick=()=>choosePreview(true)
 $('examplePython').onclick=()=>choosePreview(false)
 $('exampleCompare').onclick=()=>choosePreview(false,true)
-$('helpDialog').addEventListener('close',()=>{cancelPreview?.();pairRunner.stop()})
+$('helpDialog').addEventListener('close',()=>{if(!$('helpDialog').open){cancelPreview?.();pairRunner.stop()}})
 
 function displayExample(){
  pairRunner.stop()
@@ -123,7 +171,7 @@ function displayExample(){
  if(!run.disabled)return
  const id=examplePicker.value,space=id==='space'
  if(compareExamples)pairRunner.reset()
- const palette=space?spacePalette:missionPalette(Number(id),exampleTier)
+ const palette=space?spacePalette:missionPalette(Number(id),exampleTier,null,true)
  const limit=space?Infinity:challenges[id][exampleTier-1]?.limit||missions[id][7]
  const container=compareExamples?$('pairRows'):diagram
  container.textContent='正在生成指令…'
@@ -141,11 +189,13 @@ function drawExampleBlocks(container,blocks,palette,lines){
  function describe(c){
   const label=palette.labels[c.cmd]
   switch(c.cmd){
+   case 'calc':case 'return':return blockProgram(new Map(),[c])
+   case 'change':return c.name+' += '+c.n
    case 'move':return label+' '+c.n+' 格'
-   case 'repeat':return label+' '+c.n+' 次 · 计数 '+c.index
-   case 'if':return label+' '+palette.tests[c.test]
-   case 'set':return c.name+' = '+(c.n==='energy_left()'?'剩余能源':c.n)
-   case 'call':case 'def':return label+' '+c.name+'()'
+   case 'repeat':return label+' '+c.n+' 次'+(palette.variables&&c.index?' · 计数 '+c.index:'')
+   case 'if':return label+' '+(c.test==='compare'?[c.left,c.op,c.right].join(' '):palette.tests[c.test])
+   case 'set':return c.name+' = '+(String(c.n).endsWith('()')?palette.readouts[c.n.slice(0,-2)]:c.n)
+   case 'call':case 'def':return label+' '+c.name+'('+c.arg+')'
    case 'print':return '输出 '+c.args.map(a=>a.kind==='read'?palette.readouts[a.value]:outputSource(a)).join('、')
    default:return label
   }

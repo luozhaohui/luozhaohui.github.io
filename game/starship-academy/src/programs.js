@@ -37,7 +37,6 @@ $('fromSpaceBlocks').onclick=()=>{
  data.scripts[data.sample]=code
  showSpaceMode()
 }
-const programExamples={expedition:'星环考察',fuel:'能源单步',broadcast:'循环广播',loop:'巡航',search:'自动搜索',square:'画正方形'}
 const programDialog=$('programDialog')
 const normalizeName=text=>text.trim().replace(/\.py$/i,'').trim().normalize('NFC')
 const nameKey=text=>text.normalize('NFC').toLowerCase()
@@ -59,11 +58,14 @@ function openProgram(id){
  closeExampleBar()
  const select=$('sample')
  select.replaceChildren()
- for(const [label,items] of [['我的程序',data.programNames],['示例',programExamples]]){
+ for(const [label,items] of [['我的程序',data.programNames],...Object.entries(flightLessons)]){
   if(!Object.keys(items).length)continue
   const group=document.createElement('optgroup')
-  group.label=label
-  for(const [value,name] of Object.entries(items))group.append(new Option(name,value))
+  const custom=items===data.programNames
+  group.label=custom?label:'示例 · '+label
+  for(const [value,item] of Object.entries(items)){
+   group.append(new Option(custom?item:item.title+' · '+item.syntax,value))
+  }
   select.append(group)
  }
  select.value=id

@@ -1,12 +1,12 @@
 // Files carry durable player data only. Running workers and editor state are rebuilt at startup.
 ;(()=>{
- const format='starship-academy',version=13,backupKey=key+'-before-import'
+ const format='starship-academy',version=14,backupKey=key+'-before-import'
  const dialog=$('saveDialog'),status=$('saveStatus'),input=$('saveFile')
  let pending=null,revision=0
  const own=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k)
  const record=obj=>obj!==null&&typeof obj==='object'&&!Array.isArray(obj)
  const integer=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b
- const task=id=>/^[0-9](-[12])?$/.test(id)
+ const task=id=>/^1?[0-9](-[12])?$/.test(id)
  const code=s=>typeof s==='string'
  function check(ok,message='存档内容不完整或格式有误。'){
   if(!ok)throw new Error(message)
@@ -15,24 +15,19 @@
   check(record(obj))
   for(const [id,v] of Object.entries(obj))check(test(id,v))
  }
- function draft(id,d){
+ function draft(id,d,stars){
   if(task(id)&&Array.isArray(d)){
    const [i,t=0]=id.split('-').map(Number)
-   return validBlockTree(d,missionPalette(i,t))&&missionActionCount(d)<=(challenges[i][t-1]?.limit||missions[i][7])
+   return validBlockTree(d,missionPalette(i,t,null,!!stars[i]?.[t]))&&missionActionCount(d)<=(challenges[i][t-1]?.limit||missions[i][7])
   }
-  if(!task(id)||!record(d)||!integer(d.times,1,7)||!Array.isArray(d.rows)||d.rows.length!==2)return false
-  const [i,t=0]=id.split('-').map(Number),v=challenges[i][t-1]||{}
-  const allowed=(v.tools||missions[i][6]).split(' ')
-  return d.rows.every(row=>Array.isArray(row)&&row.every(c=>record(c)&&allowed.includes(c.k)&&
-   (integer(c.n,1,5)||(c.k!=='move'&&c.n===undefined))))&&
-   d.rows[0].length+d.rows[1].length<=(v.limit||missions[i][7])
+  return false
  }
  function validate(s,legacy){
   check(record(s))
-  const fields=['cadetName','blockEdits','spacePrograms','quests','activeQuest','maps','mapLinks','programNames','logs','drafts','stars','selected','pyDrafts','scripts','breakpoints','current','sample','chart','exploring','pythonMode','sound']
+  const fields=['basicCourse','cadetName','blockEdits','spacePrograms','quests','activeQuest','maps','mapLinks','programNames','logs','drafts','stars','selected','pyDrafts','scripts','breakpoints','current','sample','chart','exploring','pythonMode','sound']
   check(Object.keys(s).every(k=>fields.includes(k)))
   if(own(s,'cadetName'))check(validCadetName(s.cadetName),'存档中的学员名字无效。')
-  check(integer(s.current,0,9))
+  check(integer(s.current,0,missions.length-1))
   for(const k of ['exploring','pythonMode','sound'])if(own(s,k))check(typeof s[k]==='boolean')
   const unique=new Set()
   entries(s.programNames,(id,title)=>{
@@ -62,14 +57,14 @@
    questNames.add(title);return true
   })
   if(own(s,'activeQuest'))check(s.activeQuest===''||(s.exploring&&typeof s.activeQuest==='string'&&own(s.quests,s.activeQuest)))
-  entries(s.selected,(id,t)=>/^\d$/.test(id)&&integer(t,0,2))
-  entries(s.logs,(id,text)=>/^\d$/.test(id)&&code(text)&&text.length>0)
+  entries(s.selected,(id,t)=>/^1?\d$/.test(id)&&integer(t,0,2))
+  entries(s.logs,(id,text)=>/^1?\d$/.test(id)&&code(text)&&text.length>0)
   entries(s.stars,(id,stars)=>{
    entries(stars,(t,text)=>/^[012]$/.test(t)&&code(text)&&text.length>0)
    return own(s.logs,id)&&Object.values(stars).includes(s.logs[id])
   })
   check(Object.keys(s.logs).length===Object.keys(s.stars).length)
-  entries(s.drafts,draft)
+  entries(s.drafts,(id,d)=>draft(id,d,s.stars))
   entries(s.pyDrafts,(id,text)=>task(id)&&code(text))
   entries(s.spacePrograms,(id,v)=>sample(id)&&record(v)&&typeof v.python==='boolean'&&
    typeof v.linked==='boolean'&&validBlockTree(v.blocks,spacePalette))
@@ -100,6 +95,8 @@
   }
   if(file.version<9&&record(file.data))file.data.blockEdits={}
   if(file.version<8&&record(file.data))file.data.spacePrograms={}
+  check(record(file.data))
+  updateFirstSeason(file.data)
   validate(file.data,file.version<3)
   return file
  }
@@ -117,10 +114,10 @@
   const points=Object.values(s.breakpoints).reduce((sum,v)=>sum+v.length,0)+trees.reduce((n,list)=>n+countPoints(list),0)
   const lines=[
    '学员　'+(s.cadetName||'未填写'),
-   '通关 '+count(s.logs)+' / 10　★ '+stars+' / 30　断点 '+points+' 个',
+   '通关 '+count(s.logs)+' / 20　★ '+stars+' / 60　断点 '+points+' 个',
    '指令草稿 '+count(s.drafts)+' 份 · Python 草稿 '+count(s.pyDrafts)+' 份 · 探索程序 '+(count(s.programNames)+Object.keys(s.scripts).filter(id=>own(programExamples,id)).length)+' 份',
    '自定义星图 '+count(s.maps)+' 张 · 自定义关卡 '+count(s.quests)+' 关',
-   '上次位置　'+(s.activeQuest?s.quests[s.activeQuest].trials[0].spec.name:s.exploring?'自由探索':'第 '+(s.current+1)+' 关 · '+tiers[s.selected[s.current]||0]+' · '+(s.pythonMode?'Python':'指令'))
+   '上次位置　'+(s.activeQuest?s.quests[s.activeQuest].trials[0].spec.name:s.exploring?'自由探索':courseTitle(s.current)+' · '+tiers[s.selected[s.current]||0]+' · '+(s.pythonMode?'Python':'指令'))
   ]
   target.replaceChildren(...lines.map(text=>{const row=document.createElement('div');row.textContent=text;return row}))
  }

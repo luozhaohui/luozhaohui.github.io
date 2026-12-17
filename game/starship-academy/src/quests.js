@@ -138,6 +138,7 @@ function showGrid(){
   const button=document.createElement('button'),type=gridMap.cells[i]
   button.type='button';button.dataset.cell=i;button.title=coords(i)+' '+(bodyTypes[type]||'空格')
   button.setAttribute('aria-label',button.title)
+  if(i<9||i%9===0)button.dataset.tick=i<9?i:i/9
   if(type)button.innerHTML='<svg viewBox="-36 -36 72 72">'+artwork[type]+'</svg>'
   if(i===gridStart){button.classList.add('origin');button.dataset.dir=headings[$('questDir').value][0]}
   if(i===gridEnd)button.classList.add('finish')

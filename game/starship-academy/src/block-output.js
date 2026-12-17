@@ -2,14 +2,14 @@
 const readouts={position:'坐标',heading:'朝向'}
 const spaceReadouts={...readouts,here:'当前位置类型',ahead:'前方类型',blocked:'前方受阻',signal_here:'这里有信标',scan:'扫描并输出结果',survey:'勘测并输出结果',dock:'停靠并输出结果'}
 const loopControl=cmd=>cmd==='break'||cmd==='continue'
-const freeStatement=cmd=>loopControl(cmd)||['set','change','print'].includes(cmd)
+const freeStatement=cmd=>loopControl(cmd)||['set','change','print','calc','return'].includes(cmd)
 function validOutput(arg,palette){
  if(!arg||typeof arg!=='object')return false
  const v=arg.value
  switch(arg.kind){
   case 'text':return typeof v==='string'&&v.length<=1000
   case 'number':return Number.isSafeInteger(v)
-  case 'variable':return (palette.variables||!!palette.labels.repeat)&&blockIndex(v)
+  case 'variable':return palette.variables&&blockIndex(v)
   case 'read':return typeof v==='string'&&Object.hasOwn(palette.readouts,v)
   default:return false
  }
@@ -23,7 +23,7 @@ function outputFields(row,c,palette,indices,changed,persist){
  const box=document.createElement('div')
  box.className='outputFields'
  const kinds={text:'文字',number:'整数'}
- if(palette.variables||palette.labels.repeat)kinds.variable='变量 / 计数'
+ if(palette.variables)kinds.variable='变量 / 计数'
  for(const [id,title] of Object.entries(palette.readouts))kinds[id]=title
  c.args.forEach((arg,i)=>{
   const line=document.createElement('div'),select=document.createElement('select')

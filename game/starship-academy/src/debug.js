@@ -1,5 +1,18 @@
 // Serialized into the Python worker. Skulpt puts fast function locals in $tmps.
-function pythonTracer(){
+function pythonTracer(program){
+ const lines=program.split('\n')
+ // The worker reports Python line numbers, even when viewing blocks.
+ function functionName(line){
+  let indent=lines[line-1]?.search(/\S/)||0
+  for(let i=line-2;i>=0&&indent>0;i--){
+   if(!lines[i].trim()||lines[i].trimStart().startsWith('#'))continue
+   const depth=lines[i].search(/\S/)
+   if(depth>=indent)continue
+   const match=lines[i].match(/^\s*def\s+(\w+)/)
+   if(match)return match[1]
+   indent=depth
+  }
+ }
  const readable=name=>!name.startsWith('$')&&!name.startsWith('__')
  function variables(globals,locals){
   const entries=[]
@@ -26,7 +39,12 @@ function pythonTracer(){
  let previous
  function trace(root){
   let frame
-  for(let s=root;s;s=s.child)if(s.$filename==='<stdin>.py'&&s.$lineno)frame=s
+  const calls=[]
+  for(let s=root;s;s=s.child)if(s.$filename==='<stdin>.py'&&s.$lineno){
+   frame=s
+   const name=functionName(s.$lineno)
+   if(name&&calls.at(-1)!==name)calls.push(name)
+  }
   if(!frame)return null
   const line=frame.$lineno
   // A loop emits a statement breakpoint followed immediately by its first iteration.
@@ -38,7 +56,7 @@ function pythonTracer(){
   const local=frame.$loc===frame.$gbl?null:{...frame.$loc,...frame.$cell,...frame.$tmps}
   return new Promise(resolve=>{
    self.onmessage=()=>{self.onmessage=receive;resolve()}
-   postMessage({trace:true,line,vars:variables(frame.$gbl,local)})
+   postMessage({trace:true,line,calls,vars:variables(frame.$gbl,local)})
   }).then(()=>root.resume())
  }
  const receive=self.onmessage
@@ -54,7 +72,7 @@ function positionLine(paused=false){
  if(usingBlocks())return markBlockLine(viewLine(traceLine),paused)
  source.highlight(viewLine(traceLine),paused)
 }
-function displayValues(entries){
+function displayValues(entries,calls=[]){
  const box=usingBlocks()?$('qValues'):$('values'),next=new Map()
  box.replaceChildren()
  for(const {name,local,text} of entries){
@@ -74,6 +92,12 @@ function displayValues(entries){
   next.set(id,text);box.append(chip)
  }
  if(!entries.length)box.textContent='暂无变量'
+ if(calls.length){
+  const path=document.createElement('strong')
+  path.className='callPath'
+  path.textContent='主程序 → '+calls.join(' → ')
+  box.prepend(path)
+ }
  previousValues=next
 }
 function clearTrace(){
@@ -113,7 +137,7 @@ function pauseTrace(hit=false){
   $('qRun').textContent='▶ 继续';$('qStep').textContent='▷ 单步'
  }
  positionLine(true)
- if(hit||debugView)say('在第 '+viewLine(traceLine)+' 行执行前暂停。可以查看变量，再点「单步」或「继续」。')
+ if(hit||debugView)say('在第 '+viewLine(traceLine)+' 行执行前暂停。可以核对航迹和输出，再点「单步」或「继续」。')
  traceStatus((hit?'断点 · 第 ':'下一步 · 第 ')+viewLine(traceLine)+' 行')
  $('fly').disabled=false;$('fly').textContent='▶ 继续'
  $('pyStep').textContent='▷ 单步';$('pyStep').disabled=false
@@ -130,8 +154,8 @@ function handleTrace(msg,current){
   current.postMessage({resume:true})
   return
  }
- recordFrame(msg.line,msg.vars)
- traceLine=msg.line;displayValues(msg.vars)
+ recordFrame(msg.line,msg.vars,msg.calls)
+ traceLine=msg.line;displayValues(msg.vars,msg.calls)
  const hit=atBreakpoint(line)
  const pause=singleStep?!firstTrace:hit
  firstTrace=false
@@ -144,7 +168,7 @@ function handleTrace(msg,current){
   autoTimer=null
   if(current!==worker||waiting)return
   current.postMessage({resume:true})
- },singleStep?0:++autoCount<=10?115:0)
+ },singleStep?0:++autoCount<=9?runDelay(160):0)
 }
 function stepOrPause(){
  if(!debugging())return launch(undefined,true)

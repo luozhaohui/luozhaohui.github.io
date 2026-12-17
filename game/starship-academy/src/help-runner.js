@@ -84,13 +84,16 @@ const pairRunner=(()=>{
   if(paused){
    if(first)resume()
    else pause()
-  }else tick=setTimeout(resume,600)
+  }else tick=setTimeout(resume,runDelay(750))
   first=false
  }
  function command({cmd,n}){
   const {state:s,marks}=flight
   let value=null
-  if(cmd==='position')value=[s.x,s.y]
+  if(flight.level>=10&&['reading','signal_here','at_target'].includes(cmd))value=gateSensor(cmd,flight)
+  else if(cmd==='at_target')value=arrived(s,flight.m)
+  else if(cmd==='position')value=[s.x,s.y]
+  else if(cmd==='heading')value='ESWN'[(s.dir%4+4)%4]
   else if(cmd==='energy_left')value=s.energy
   else if(cmd==='rock_ahead')value=marks.includes(s.x+1)
   else if(cmd==='signal_here')value=marks.includes(s.x)
@@ -126,14 +129,14 @@ const pairRunner=(()=>{
    }
    if(msg.trace)return trace(msg)
    if(msg.text!==undefined){
-    output.textContent+=msg.text
+    output.textContent+=msg.text;flight.output=output.textContent
     output.scrollTop=output.scrollHeight
     return
    }
    command(msg)
   }
   const actions=Object.values(commands).map(([call])=>call.split('(')[0])
-  vm.postMessage({source:$('exampleCode').textContent,commands:[...actions,'energy_left','position','rock_ahead','signal_here','blocked'],debug:true})
+  vm.postMessage({source:$('exampleCode').textContent,commands:[...actions,'energy_left','position','heading','rock_ahead','signal_here','blocked','reading','at_target'],debug:true})
  }
  run.onclick=()=>{
   if(!vm)return start(false)

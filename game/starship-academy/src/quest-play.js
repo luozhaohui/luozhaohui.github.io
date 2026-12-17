@@ -38,7 +38,7 @@ function resetQuestFlight(){
  checked=reported=false
 }
 function questHint(){
- return ['让程序正常结束，完成全部目标。','先执行自检 check_systems()，再开始行动。','先执行自检 check_systems()，满足其他条件后执行回传 transmit()。'][questTrial().spec.protocol]
+ return ['完成全部目标就会立即通关。','先执行自检 check_systems()，再开始行动。','先执行自检 check_systems()，满足其他条件后执行回传 transmit()。'][questTrial().spec.protocol]
 }
 function flightActionError(cmd){
  if(['here','ahead','position','heading','blocked','signal_here'].includes(cmd))return ''
@@ -88,6 +88,9 @@ function startQuest(){
  else renderBlocks()
  home();save()
  if(entry.python&&t.code!==null&&t.blocks.length&&t.code!==blockProgram())say('正在显示手写草稿。点「导入指令」可换成积木生成的代码。')
+}
+function questGoalsMet(){
+ return goalList(questTrial().spec,true).every(g=>g.met)
 }
 function finishQuest(){
  const entry=questEntry(),trial=questTrial()

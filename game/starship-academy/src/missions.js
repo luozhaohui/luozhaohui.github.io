@@ -1,30 +1,31 @@
 // Untouched Python views follow the blocks. Editing creates an independent draft.
 data.pyDrafts??={}
 const pyTips=[
- '第一枚信标在右边三格。用 move() 一格一格追踪晨曦号的航迹。',
+ '第一枚信标在右边三格。用 move() 追踪航迹。试试 print("出发！")，向学院报信。',
  '港口引擎还没启动。先写 start_engine()，再飞到信标，用 scan() 读取求救脉冲。',
  '信号在拐点转向上方。move(格数) 决定航程，turn_left() 让船头朝上。',
- '星云航道长五格。把 move() 放进 for 循环，调整 range 里的次数。',
+ '星云航道长五格。把 move() 放进 for 循环，调整 range 里的次数。再把 print(position()) 放到每轮末尾，看看飞到了哪里。',
  '三枚记录器正等待回收。让 move() 和 scan() 一起缩进到循环里。',
  '碎石会划伤船体。用 rock_ahead() 侦察，只有发现碎石才执行 shield()。',
  '紫色信号藏在某些格子。先 move()，再用 signal_here() 判断是否 reply()。',
  '起始能源只有 2 点。energy_left() 可以读取当前能源；先飞到两格外的闪电站，充能后再规划余下三格。',
  '导航程序在拐点走偏了。单步观察船头，找到需要 turn_left() 的那一行。',
- '晨曦号需要连续巡检。用 def 定义 patrol()，在主程序调用两次，再 rescue()。'
+ '晨曦号需要连续巡检。循环中前进并扫描，离开循环再 rescue()。'
 ]
 const starters=[
  'move()',
  'start_engine()\n# 接下来飞向信标',
  'move(3)\n# 转向，再前进和扫描',
- 'for i in range(2):\n    move()',
- 'for i in range(3):\n    move()\n    # 在这里扫描',
- 'for i in range(5):\n    if rock_ahead():\n        pass  # 替换成护盾指令\n    move()',
- 'for i in range(5):\n    move()\n    if signal_here():\n        pass  # 回复信号',
- 'energy = energy_left()\nprint(energy)\nmove(2)\n# 充能后继续飞行',
+ 'for _ in range(2):\n    move()',
+ 'for _ in range(3):\n    move()\n    # 在这里扫描',
+ 'for _ in range(5):\n    if rock_ahead():\n        pass  # 替换成护盾指令\n    move()',
+ 'for _ in range(5):\n    move()\n    if signal_here():\n        pass  # 回复信号',
+ 'print(energy_left())\nmove(2)\n# 充能后继续飞行',
  'move(4)\nturn_right()\nmove(2)\nscan()',
- 'def patrol():\n    move(2)\n    # 加入扫描动作\n\npatrol()\n# 继续巡检并救援'
+ 'for _ in range(2):\n    move(2)\n    # 每站扫描\n# 循环结束后救援'
 ]
 const commands={
+ patrol:['patrol()','前进两格并扫描'],
  probe:['probe()','探测前方碎石'],decode:['decode()','解码当前信号'],upload:['upload()','上传扫描数据'],
  move:['move(1)','前进指定格数，默认一格'],
  left:['turn_left()','左转 90°'],right:['turn_right()','右转 90°'],
@@ -34,7 +35,9 @@ const commands={
 }
 function missionAPI(){
  const list=m[6].split(' ').filter(k=>k!=='call').map(k=>commands[k])
- if(level>=5)list.push(['at_target()','已抵达终点吗？'])
+ if(level>=5||level>=3&&currentPalette().labels.while)list.push(['at_target()','已抵达终点吗？'])
+ if(level>=10)list.push(['reading()','返回当前格的读数，空格为 0'])
+ if(level===13||level===14)list.push(['signal_here()','本站的巡逻灯亮了吗？'])
  if(level===5)list.push(['rock_ahead()','前方有碎石吗？'])
  if(level===6)list.push(['signal_here()','本格有求救信号吗？'])
  if(level===7)list.push(['energy_left()','读取剩余能源'])
@@ -69,11 +72,12 @@ function switchMode(py){
  stop();data.pythonMode=py;save();reset();showMode()
 }
 
-$('pyHint').onclick=()=>say(tier?variant.hint:pyTips[level])
-async function runMissionCommand(current,{cmd,n}){
+$('pyHint').onclick=()=>say(variant.hint||pyTips[level])
+async function runMissionCommand(current,{cmd,n},finishIfReady){
  if(++steps>500)return stop('已达到 500 次指令上限，请检查循环。')
  let value=null
- if(cmd==='at_target')value=arrived()
+ if(level>=10&&['reading','signal_here','at_target'].includes(cmd))value=gateSensor(cmd,missionContext())
+ else if(cmd==='at_target')value=arrived()
  else if(cmd==='position')value=[state.x,state.y]
  else if(cmd==='heading')value='ESWN'[(state.dir%4+4)%4]
  else if(cmd==='energy_left')value=state.energy
@@ -87,13 +91,9 @@ async function runMissionCommand(current,{cmd,n}){
    const err=act(k)
    if(err)return stop(err)
    say(k==='move'?'向'+'右下左上'[(state.dir%4+4)%4]+'前进':names[k]);tone(520);draw()
-   await wait(k==='scan'?550:430)
-   if(worker!==current)return
+   await wait(runDelay(k==='scan'?650:550))
+   if(worker!==current||finishIfReady())return
   }
- }
- if(level===7&&checkGoal()===undefined){
-  say('终点和所有补给站都已完成，正在核对程序结尾…')
-  if(singleStep)singleStep=false
  }
  guard();current.postMessage({value})
 }

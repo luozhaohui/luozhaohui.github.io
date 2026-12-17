@@ -50,7 +50,7 @@ function convertStatements(body,palette,limit=Infinity){
   const neg=node.type==='UnaryOp'&&node.op==='USub'
   const num=neg?node.operand:node
   if(num.type==='Num'&&Number.isSafeInteger(num.n))return neg?-num.n:num.n
-  fail(node,variables?'这里只能使用整数或变量。':'这里只能使用整数，变量在第 8 关解锁。')
+  fail(node,variables?'这里只能使用整数或变量。':'这里只能使用整数。')
  }
  function simpleCall(node){
   return node.type==='Call'&&node.func.type==='Name'&&!node.keywords?.length
@@ -58,8 +58,26 @@ function convertStatements(body,palette,limit=Infinity){
  function sensor(node){
   if(simpleCall(node)&&!node.args?.length)return node.func.id+'()'
  }
+ function expression(node,c){
+  if(node.type==='BinOp'){
+   const op={Add:'+',Sub:'-',Mult:'*'}[node.op]
+   if(!op)fail(node,'请使用加、减或乘法。')
+   return {...c,op,left:value(node.left),right:value(node.right)}
+  }
+  if(simpleCall(node)&&node.args?.length===1){
+   const id=name(node,node.func.id)
+   calls.push({id,s:node})
+   return {...c,op:'call',left:id,right:value(node.args[0])}
+  }
+  return {...c,op:'value',left:value(node)}
+ }
+ function light(node){
+  if(node.type==='UnaryOp'&&node.op==='Not'&&sensor(node.operand))return 'not '+sensor(node.operand)
+  return sensor(node)
+ }
  function condition(node,c){
   let test=sensor(node)
+  if(node.type==='BoolOp'&&node.values.length===2)test=node.values.map(light).join(node.op==='And'?' and ':' or ')
   if(node.type==='UnaryOp'&&node.op==='Not')test='not '+sensor(node.operand)
   if(node.type==='Compare'&&node.ops.length===1){
    const op={Eq:'==',NotEq:'!=',Lt:'<',LtE:'<=',Gt:'>',GtE:'>='}[node.ops[0]]
@@ -80,7 +98,7 @@ function convertStatements(body,palette,limit=Infinity){
   else if(node.type==='Name')arg={kind:'variable',value:node.id}
   else if(sensor(node))arg={kind:'read',value:node.func.id}
   else arg={kind:'number',value:value(node)}
-  if(!validOutput(arg,palette))fail(node,'输出支持文字、整数、变量和当前指令库中的传感器。')
+  if(!validOutput(arg,palette))fail(node,'请从「输出」的选项中选择可用的内容。')
   return arg
  }
  function statement(s,depth,inLoop){
@@ -113,16 +131,18 @@ function convertStatements(body,palette,limit=Infinity){
     calls.push({id,s})
     return {...make(s,'call'),name:id,arg:args.length?value(args[0]):''}
    }
+   case 'Return':if(!s.value)fail(s,'请填写返回值。');return expression(s.value,make(s,'return'))
    case 'Assign':case 'AugAssign':{
     const assign=s.type==='Assign',target=assign?s.targets[0]:s.target
     if(target.type!=='Name'||assign&&s.targets.length!==1)fail(s,'一次只能给一个变量赋值。')
     const id=name(s,target.id)
     let add=!assign,op=s.op,rhs=s.value
+    if(assign&&labels.calc&&(rhs.type==='BinOp'||simpleCall(rhs)&&rhs.args?.length))return expression(rhs,{...make(s,'calc'),name:id})
     if(assign&&rhs.type==='BinOp'&&rhs.left.type==='Name'&&rhs.left.id===id){
      add=true;op=rhs.op;rhs=rhs.right
     }
     const c=make(s,add?'change':'set')
-    c.name=id;c.n=!add&&palette.readouts.energy_left&&sensor(rhs)==='energy_left()'?'energy_left()':value(rhs)
+    c.name=id;c.n=!add&&['position()','reading()','energy_left()'].includes(sensor(rhs))?sensor(rhs):value(rhs)
     if(add&&op==='Sub'&&typeof c.n==='number')c.n=-c.n
     else if(add&&op!=='Add')fail(s,'增加指令只支持加法或减去整数。')
     return c
@@ -130,7 +150,7 @@ function convertStatements(body,palette,limit=Infinity){
    case 'For':{
     const c=make(s,'repeat'),iter=s.iter
     if(s.orelse.length||s.target.type!=='Name'||!simpleCall(iter)||iter.func.id!=='range'||iter.args?.length!==1)
-     fail(s,'重复指令需要 for i in range(次数)，不支持循环的 else 分支。')
+     fail(s,'重复指令需要 for _ in range(次数)，不支持循环的 else 分支。')
     if(!blockIndex(s.target.id))fail(s,'循环计数器名称无法表示。')
     c.index=s.target.id;c.n=value(iter.args[0]);c.body=list(s.body,depth+1,true)
     return c

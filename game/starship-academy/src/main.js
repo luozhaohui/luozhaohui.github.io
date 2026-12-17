@@ -1,3 +1,4 @@
+updateFirstSeason(data)
 load(data.current||0)
 if(data.exploring)enterSpace(data.activeQuest||'')
 
@@ -15,4 +16,5 @@ for(const [panelId,outputId] of [['blockConsolePanel','qOutput'],['pythonConsole
 }
 
 window.bootProgress?.(95,"正在绘制航线…")
+startDailyTime()
 window.finishBoot?.()
