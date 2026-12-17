@@ -10,6 +10,7 @@ function showSpaceMode(){
  const py=!usingBlocks()
  $(py?'pythonPrograms':'blockPrograms').append($('programPanel'))
  $('studio').hidden=!py;$('questCommands').hidden=py
+ showBlockCoach(!py)
  $('blocks').setAttribute('aria-pressed',!py);$('py').setAttribute('aria-pressed',py)
  $('blockSave').textContent=''
  const hasBlocks=!!spaceProgram()?.blocks.length

@@ -10,6 +10,7 @@ function debugPanels(blocks){
  $('py').setAttribute('aria-pressed',!blocks)
  $('questCommands').hidden=!blocks
  $('studio').hidden=blocks
+ showBlockCoach(blocks)
  if(data.exploring&&!questId){
   $(blocks?'blockPrograms':'pythonPrograms').append($('programPanel'))
   $('fromSpaceBlocks').hidden=!spaceProgram()?.blocks.length
@@ -132,6 +133,7 @@ function renderRawTrace(){
  list.replaceChildren();list.classList.add('rawTrace')
  $('conversionNote').hidden=true
  $('courseTools').hidden=true
+ showBlockCoach(false)
  const rows=source.value.split('\n')
  const buttons=new Map()
  function refresh(){
@@ -141,7 +143,7 @@ function renderRawTrace(){
    if(on)blockPoints.add(line)
    b.setAttribute('aria-pressed',on)
   }
-  $('qPointStatus').textContent='Python 逐行调试 · '+blockPoints.size+' 个断点'
+  $('qPointStatus').textContent='Python 调试 · '+blockPoints.size+' 断点'
   $('qClearPoints').hidden=!blockPoints.size
  }
  rows.forEach((text,i)=>{

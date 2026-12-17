@@ -22,8 +22,10 @@ h1{font-size:29px;margin:0 0 4px}
 section,aside,dialog{background:#0f192f;border:1px solid var(--edge);border-radius:20px;overflow:hidden}
 section{align-self:start}
 #map{display:block;width:100%;background:radial-gradient(ellipse at 84% 15%,#59418a,transparent 42%),radial-gradient(ellipse at 0 100%,#164c69,transparent 42%),#090f29}
-.coach{padding:18px;min-height:100px;border-top:1px solid var(--edge);font-size:15px}
+.coach{padding:18px;min-height:100px;border-top:1px solid var(--edge);font-size:15px;align-items:flex-start}
 .coach svg{flex:none}
+.coachBody{flex:1;min-width:0}
+#blockHelp{margin:9px 0 0;padding:9px 12px;background:#17334a;border-left:3px solid #79d2ff;border-radius:6px;color:#d2e8fa;font-size:14px;line-height:1.55}
 #distance{display:inline-block;color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums;margin-left:5px}
 aside{padding:20px;display:flex;flex-direction:column}
 h2{font-size:17px;margin:0}
@@ -96,13 +98,13 @@ li{min-height:30px;margin:2px 0;padding:2px 6px}
 #chart button,#manual,#restore{font-size:14px;padding:6px 9px}
 #studio{gap:10px}
 .editor,#console{background:#060f22;border:1px solid var(--edge);border-radius:10px;overflow:hidden;margin:0}
-.editor{display:flex;flex:1 0 240px}
+.editor{display:flex;flex:1 0 340px}
 #console{height:105px;padding:9px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#c3defa;font-size:14px}
 #saved{letter-spacing:0;flex:1}#restore,#manual{white-space:nowrap}.editor{min-height:0}#console{flex-shrink:0}
 #sample{max-width:55%;font-size:14px}
 #records button{font:14px monospace;color:var(--mint);padding:4px 8px;margin:4px}
 @media(max-width:900px){.space .layout{grid-template-columns:1fr 1fr}}
-@media(max-width:740px){.space .layout{display:block}header strong{font-size:15px;letter-spacing:0}header nav button{font-size:12px}header .row svg{width:26px}#studio .actions{position:static}.editor{flex-basis:210px}#chart{gap:4px}#chart button{font-size:12px}}
+@media(max-width:740px){.space .layout{display:block}header strong{font-size:15px;letter-spacing:0}header nav button{font-size:12px}header .row svg{width:26px}#studio .actions{position:static}.editor{flex-basis:300px}#chart{gap:4px}#chart button{font-size:12px}}
 #modes{display:flex;padding:3px;background:#091329;border:1px solid var(--edge);border-radius:12px}
 #modes button{border:0;background:none;font-size:14px;padding:6px 13px;color:var(--dim)}
 #modes [aria-pressed=true]{background:#15433f;color:var(--mint)}
@@ -135,6 +137,8 @@ body:not(.space) #studio{min-width:0;gap:6px}
 #levels i,#winStars{display:block;color:#ffca69;font:14px system-ui;letter-spacing:2px}
 #winStars{font-size:36px}
 #progress{letter-spacing:0}
+#courseTools{justify-content:flex-end;gap:6px;margin:-3px 0 9px}
+#courseTools button{font-size:13px;padding:5px 10px;color:#c8e9ff;border:1px solid #416485;border-radius:8px;background:#142a43}
 #win #next,#win #more,#questVictory #nextQuest{display:block;width:100%;min-height:44px;margin:9px 0}
 #win #more{color:#ffe3a4;background:#49381e;border-color:#c68b3d}
 .space #difficulty{display:none}
@@ -153,7 +157,7 @@ body:not(.space) #studio{min-width:0;gap:6px}
 #values code.changed{color:var(--mint);background:#123e41}
 #values span{color:#a6bdcf;font-size:12px;margin-left:7px}#values em{font-size:12px;color:#c3b1fc;margin-right:6px}
 #studio #console{height:78px}
-@media(max-height:900px){#studio .editor{flex-basis:194px}#studio #console{height:66px}}
+@media(max-height:900px){#studio .editor{flex-basis:280px}#studio #console{height:66px}}
 
 #saves{color:var(--mint);border:1px solid #346465;padding:5px 10px}
 #saveDialog{text-align:left;width:480px;padding:22px}
@@ -266,13 +270,18 @@ body:not(.space) #studio{min-width:0;gap:6px}
 #questTools .variable{background:#103d40;color:var(--mint);border-color:#24665f}
 #qWhere{color:var(--mint)}
 #qUp,#qRoot,#qList .qSlot{font-size:13px;padding:3px 8px}
+@media(max-width:600px){.qProgramHeading{flex-wrap:wrap}.qProgramHeading h2{margin-right:auto}.qProgramHeading button{min-height:40px}}
 #qList .qSlot{display:block;border-left:3px solid #a493ef;margin-block:3px}
 #qRoot[aria-pressed=true],#qList .qSlot[aria-pressed=true]{background:var(--mint);color:#091226}
-#qList{max-height:clamp(270px,39vh,500px)}
+#qList{min-height:260px;flex-basis:clamp(330px,52vh,620px);max-height:clamp(380px,58vh,720px)}
 #qList li{flex-wrap:wrap;font-size:13px;gap:4px;border-left:2px solid #41799f}
 #qList strong{font-size:13px}
 #qList input,#qList select{font:14px monospace;color:#d2efff;background:#08162c;border:1px solid #416287;border-radius:5px;padding:4px;max-width:100%}
 #qList input{width:58px}
+.moveStepper{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+#qList .moveStepper input{width:44px;text-align:center;min-height:44px}
+#qList .moveStepper button{min-width:44px;min-height:44px;padding:2px!important;color:#e8f6ff;background:#244b65;border:1px solid #5c93ae;border-radius:7px;font-size:19px;line-height:1}
+#qList .moveStepper button:disabled{opacity:.4}
 #qList .qEnd{display:block;color:#91a9c9;font-size:12px;padding:2px 4px}
 .qActions{margin-left:auto;display:flex;gap:3px}
 #qValues{font-size:13px;color:#aac7df;display:flex;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
@@ -286,10 +295,18 @@ body:not(.space) #studio{min-width:0;gap:6px}
 #fromSpaceBlocks{font-size:14px;white-space:nowrap;padding:6px}
 .space #studio .row:has(#saved){flex-wrap:wrap}
 .space #studio #saved{min-width:110px}
-.space:not(.questMode) #qList{max-height:clamp(210px,33vh,420px)}
+.space:not(.questMode) #qList{max-height:clamp(330px,50vh,620px)}
 #conversionNote{font-size:14px;line-height:1.55;padding:8px 11px;border-radius:8px;color:var(--mint);background:#123638;overflow-wrap:anywhere}
 #conversionNote.warning{color:#ffda88;background:#403120}
 .outputTitle{font-size:13px;color:#a8cce7}
+.consolePanel,.debugPanel{border:1px solid #334b6d;border-radius:9px;background:#0a1730;padding:0 10px 9px}
+.consolePanel:not([open]),.debugPanel:not([open]){padding-bottom:0}
+.consolePanel summary,.debugPanel summary{padding:7px 2px;color:#bcd9ed;font-size:13px;font-weight:600}
+.debugPanel .watch{margin:2px 0 6px}
+.debugPanel .timeline{margin-bottom:0}
+.consolePanel .outputTitle{margin:2px 0 5px}
+#blockConsolePanel{margin-top:10px}
+#blockConsolePanel .outputTitle{justify-content:flex-end}
 #clearOutput{font-size:13px;padding:3px}
 #qOutput{background:#060f22;color:var(--mint);border:1px solid var(--edge);border-radius:9px;padding:8px 10px;font:14px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:130px;min-height:52px;overflow:auto}
 #qOutput:empty::before{content:'用「输出」显示文字、变量或坐标';color:#8ba5bd;font-size:13px}
@@ -297,9 +314,11 @@ body:not(.space) #studio{min-width:0;gap:6px}
 .outputFields>div{display:flex;gap:4px;align-items:center;margin-bottom:4px}
 #qList .outputFields select{max-width:47%}
 #qList .outputFields textarea,#qList .outputFields input{flex:1;min-width:40px;background:#08162c;color:#e6f6ff;border:1px solid #416287;border-radius:5px;font:14px/1.5 monospace;resize:vertical;padding:4px}
-.qDebugBar{min-height:26px;margin-top:4px}
-#qPointStatus{color:#aec2da;letter-spacing:0}
-#qClearPoints{font-size:13px;padding:3px 5px;color:#ffb8bb}
+.qDebugBar{min-height:32px;margin-top:4px;gap:6px;white-space:nowrap}
+#qWhere{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+#qPointStatus{flex:none;color:#aec2da;letter-spacing:0}
+#qClearPoints{flex:none;font-size:13px;padding:3px 5px;color:#ffb8bb}
+@media(max-width:600px){.qDebugBar{gap:4px}.qDebugBar small{font-size:11px}#qClearPoints{font-size:11px;padding:4px 2px}}
 #qList .qLine{font:600 13px monospace;min-width:37px;min-height:27px;color:#b6cee9;background:#0b1a30;border:1px solid transparent;border-radius:6px}
 #qList .qLine::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;border:1px solid #6d879f}
 #qList .qLine:hover,#qList .qLine:focus-visible{border-color:#ff939e}
@@ -313,9 +332,8 @@ body:not(.space) #studio{min-width:0;gap:6px}
 #qValues .changed{background:#123e41}
 #qValues .changed span{color:#b1c6de}
 /* Let the program and variable watch take the space of the locked palette. */
-#questBuild:disabled .row:first-child,#questBuild:disabled #questTools,#questBuild:disabled #qWhere{display:none}
-#questBuild:disabled~#qList{flex-basis:clamp(220px,36vh,390px);max-height:420px}
-#questBuild:disabled~#blockHelp{display:none}
+#questBuild:disabled .row:first-child,#questBuild:disabled #questTools{display:none}
+#questBuild:disabled~#qList{flex-basis:clamp(330px,52vh,620px);max-height:clamp(380px,58vh,720px)}
 #debugNotice{font-size:14px;padding:7px;color:#ffda88;overflow-wrap:anywhere}
 #qList.rawTrace code{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 .stepBack{color:#dbcbff;background:#302653;border-color:#574880;white-space:nowrap}
@@ -469,3 +487,23 @@ header .row,header nav{white-space:nowrap}
 #storyIntro:not([open]){padding:6px 12px}
 #storyIntro[open] summary{margin-bottom:8px}
 .intro>.brief{margin:9px 0 7px}
+@media(min-width:901px) and (max-width:1180px){
+ .layout,.space .layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+}
+@media(max-width:900px){
+ .layout,.space .layout{display:block}
+ .layout>aside{margin-top:12px}
+ body:not(.space) #map,.space #map{max-height:none}
+ #studio .editor{flex-basis:clamp(300px,44vh,470px)}
+}
+@media(max-width:600px){
+ main{padding-inline:3%}
+ #guide{flex-wrap:wrap}
+ #tryIt{margin-left:auto}
+ #modes button,#challenges button,#courseTools button{min-height:42px}
+ #studio .actions button,#questCommands .actions button{min-height:44px}
+ .consolePanel summary,.debugPanel summary{min-height:44px;padding-block:11px}
+ .coach{gap:10px}
+ .coach svg{width:40px;height:40px}
+ #blockHelp{padding:10px;font-size:14px}
+}

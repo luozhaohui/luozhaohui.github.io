@@ -103,10 +103,12 @@ function enterSpace(id=''){
  stop();closeExampleBar();questId=id;data.activeQuest=id
  $('fromSpaceBlocks').hidden=true
  $('questCommands').hidden=true
+ showBlockCoach(false)
  document.body.classList.toggle('questMode',!!id)
  $('questProgress').hidden=!id
  hidePractice()
  data.exploring=true;save()
+ $('courseTools').hidden=true
  $('sample').hidden=false;$('pyHint').hidden=true;$('restore').textContent='恢复示例'
  document.body.classList.add('space')
  $('title').innerHTML='<em>✦</em>　自由探索'

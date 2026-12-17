@@ -28,7 +28,7 @@ const guides=[
  '经过一个有信号的格子和一个空格，星舰会回复几次？',
  '重复 2 次〔前进 → 如果收到信号就回复〕','for i in range(2):\n    move()\n    if signal_here():\n        reply()',
  '只回复了一次。条件为假时会跳过回复，下一轮仍然继续。'],
- ['能源是会变化的数值。每飞一格减 1，只能在闪电站充能一次。',
+ ['能源是会变化的数值。起始能源为 2，每飞一格减 1；在闪电站所在格可以充能，每座站只能充一次。',
  '初始能源为 2。飞到闪电站，再充能，看看能源如何变化。',
  '前进 2 格 → 充能','move(2)\ncharge()\nenergy = energy_left()\nprint(energy)',
  '能源从 2 变成 0，再变成 4。剩下的能源够飞到终点吗？'],
@@ -50,7 +50,7 @@ const storyChapters=[
  ['星云里散落着三枚记录器，每枚都保存了一小段晨曦号的航行日志。','学会让循环重复一组动作，每到记录器就扫描。'],
  ['记录器指向碎石航道，直接前进会撞上漂浮的小行星。','学会判断前方状况，只在有碎石时开启护盾。'],
  ['穿过碎石后，通讯器收到断续的紫色求救信号。有些格子有回音，有些没有。','学会根据真假判断，只有听到信号才回复。'],
- ['晨曦号的坐标已经确定，新星号却只剩两点能源。前方的闪电站是继续救援的关键。','学会读取和更新变量，在能源耗尽前规划充能。'],
+ ['晨曦号的坐标已经确定，新星号却只剩 2 点能源。救援区就在前方，航线上的闪电站能补给，但每座只能使用一次。','学会读取能源仪表，算清每段航程的消耗与补给；试着用变量记下读数。'],
  ['补给完成，自动导航却在最后一个拐点走错了方向。晨曦号还在等待。','学会单步检查程序，找到错误转向并修复航线。'],
  ['新星号终于找到晨曦号。救援前还要巡检中继站，确认联络和通道都安全。','学会定义并调用巡检函数，完成扫描后执行救援。']
 ]
@@ -58,9 +58,9 @@ function showGuide(){
  challengeBar()
  $('story').textContent=storyChapters[level][0]
  $('storySummary').textContent='救援简报 · 第 '+(level+1)+' 站'
- $('storyIntro').open=level===0&&!data.logs[0]
+ $('storyIntro').open=[0,7].includes(level)&&!data.logs[level]
  $('skill').textContent=storyChapters[level][1]
- $('rule').textContent=tier&&[4,7].includes(level)?(level===7?'每飞一格消耗 1 点能源。闪电站旁的数字表示可补充的能源。':'一轮可以包含不同的动作，找出重复的最小一组。'):guides[level][0]
+ $('rule').textContent=(level===7?'起始能源 2 点，每飞一格消耗 1 点。到标有「充能 +N」的站点才能补 N 点；每站只能充一次，本挑战的每座站都要充能。能源为 0 时只能在尚未使用的站点充能。':tier&&level===4?'一轮可以包含不同的动作，找出重复的最小一组。':guides[level][0])+(level===2?' 本次航线长 '+routeLength+' 格；指令模式最多编写 '+m[7]+' 条动作。「前进 3 格」飞三格，只占一条动作。':'')
  $('badge').textContent=data.stars[level]?.[tier]?'✓ 挑战已完成':'正式挑战'
  $('badge').classList.toggle('passed',!!data.stars[level]?.[tier])
 }
@@ -83,6 +83,8 @@ $('tryIt').onclick=()=>{
  reset()
  const [,question,blocks,code]=guides[level]
  $('questCommands').hidden=$('studio').hidden=true
+ showBlockCoach(false)
+ $('courseTools').hidden=true
  $('practice').hidden=false
  $('tryIt').textContent='返回正式挑战'
  $('badge').textContent='侦察试飞 · 不计星'

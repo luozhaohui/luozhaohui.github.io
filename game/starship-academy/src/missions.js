@@ -8,7 +8,7 @@ const pyTips=[
  '三枚记录器正等待回收。让 move() 和 scan() 一起缩进到循环里。',
  '碎石会划伤船体。用 rock_ahead() 侦察，只有发现碎石才执行 shield()。',
  '紫色信号藏在某些格子。先 move()，再用 signal_here() 判断是否 reply()。',
- '能源快见底了。energy_left() 会读出仪表值，充能站就在起点右边两格。',
+ '起始能源只有 2 点。energy_left() 可以读取当前能源；先飞到两格外的闪电站，充能后再规划余下三格。',
  '导航程序在拐点走偏了。单步观察船头，找到需要 turn_left() 的那一行。',
  '晨曦号需要连续巡检。用 def 定义 patrol()，在主程序调用两次，再 rescue()。'
 ]
@@ -45,6 +45,7 @@ function showMode(){
  const py=!!data.pythonMode
  $('blocks').setAttribute('aria-pressed',!py);$('py').setAttribute('aria-pressed',py)
  $('questCommands').hidden=py;$('studio').hidden=!py
+ showBlockCoach(!py)
  if(data.exploring)return
  if(!py){renderBlocks();clearTrace();return}
  $('sample').hidden=true;$('pyHint').hidden=false;$('restore').hidden=false;$('restore').textContent='导入指令'
@@ -89,6 +90,10 @@ async function runMissionCommand(current,{cmd,n}){
    await wait(k==='scan'?550:430)
    if(worker!==current)return
   }
+ }
+ if(level===7&&checkGoal()===undefined){
+  say('终点和所有补给站都已完成，正在核对程序结尾…')
+  if(singleStep)singleStep=false
  }
  guard();current.postMessage({value})
 }

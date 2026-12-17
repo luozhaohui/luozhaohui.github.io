@@ -143,7 +143,8 @@ function renderBlocks(root=blockRoot()){
    button.title=(block.breakpoint?'取消':'设置')+'第 '+line+' 行断点'+(block.pyLine&&block.pyLine!==line?'（Python 第 '+block.pyLine+' 行）':'')
   }
   $('qClearPoints').hidden=!blockPoints.size
-  $('qPointStatus').textContent=blockPoints.size?'● '+blockPoints.size+' 个断点 · 再点行号取消':'点击行号设置断点'
+  $('qPointStatus').textContent=blockPoints.size?'● '+blockPoints.size+' 个断点':'点行号设断点'
+  $('qPointStatus').title=blockPoints.size?'再点行号可取消断点。':'点击行号可设置断点。'
  }
  function savePoints(){
   if(root!==blockRoot())storeBlockPoints(root,draftKey(),false)
@@ -163,6 +164,7 @@ function renderBlocks(root=blockRoot()){
  const {labels,tests}=palette
  $('courseTools').hidden=!course
  $('blockHelp').textContent=!course?'点「＋」选择添加位置，再点指令。切换到 Python 查看对应代码。':blockHelp[level]
+ showBlockCoach(!$('questCommands').hidden)
  $('qUp').hidden=$('qRoot').hidden=!labels.repeat
  $('qClear').textContent=course&&level===8?'恢复':'清空'
  let target=root,targetLoop=false,targetIndices=[]
@@ -211,10 +213,11 @@ function renderBlocks(root=blockRoot()){
   blockProgram(lines,root)
   const scroll=list.scrollTop
   markers.clear();list.replaceChildren()
-  $('actionCount').textContent=!course?'点击添加 ↓':'动作 '+missionActionCount(root)+' / '+m[7]
+  $('actionCount').textContent=!course?'点击添加 ↓':'编写动作 '+missionActionCount(root)+' / '+m[7]+' 条'
   $('qUp').disabled=target===root
   $('qRoot').setAttribute('aria-pressed',target===root)
-  $('qWhere').textContent='添加到主程序末尾'
+  $('qWhere').textContent='添加→程序末尾'
+  $('qWhere').title='接下来选择的指令会添加到整个程序的末尾，位于循环、条件和函数之外。'
   if(!root.length){
    const empty=document.createElement('div');empty.className='empty'
    empty.textContent=!course?'试试「重复」→「前进」':'点击上方指令，编写飞行程序'
@@ -252,9 +255,11 @@ function renderBlocks(root=blockRoot()){
        c[key]=old;input.value=old
        return say(!palette.variables?'请填整数，前进格数为 1 到 8。':'名称用英文字母开头，可加数字和下划线。前进可填 1 到 8 或变量。数值请填整数或变量。')
       }
-      input.value=c[key];persist()
+      input.value=c[key]
+      if(c.cmd==='move')changed();else persist()
      }
      row.append(input)
+     return input
     }
     function choice(key,options,title){
      const sel=document.createElement('select')
@@ -269,7 +274,21 @@ function renderBlocks(root=blockRoot()){
     if(course&&c.cmd.startsWith('turn_'))choice('cmd',{turn_left:'左转',turn_right:'右转'},'方向')
     if(c.cmd==='move'&&!palette.distance)row.append('1 格')
     else if(c.cmd==='move'||c.cmd==='repeat'){
-     field('n',c.cmd==='move'?'前进格数':'重复次数');row.append(c.cmd==='move'?'格':'次')
+     if(c.cmd==='move'){
+      const input=field('n','前进格数')
+      input.inputMode=palette.variables?'text':'numeric'
+      const stepper=document.createElement('span')
+      stepper.className='moveStepper'
+      const adjust=(delta,label)=>{
+       const button=libraryAction(label,()=>{c.n+=delta;changed()})
+       button.type='button'
+       button.setAttribute('aria-label','前进格数'+(delta<0?'减一':'加一'))
+       button.disabled=!Number.isInteger(c.n)||c.n+delta<1||c.n+delta>8
+       return button
+      }
+      stepper.append(adjust(-1,'−'),input,adjust(1,'＋'))
+      row.append(stepper,'格')
+     }else{field('n','重复次数');row.append('次')}
     }
     if(c.cmd==='repeat'){
      row.append('计数')
@@ -313,7 +332,8 @@ function renderBlocks(root=blockRoot()){
      b.setAttribute('aria-pressed',target===children)
      if(target===children){
       $('qUp').onclick=()=>selectTarget(branch)
-      $('qWhere').textContent='添加到第 '+num+' 行 · '+text+'末尾'
+      $('qWhere').textContent='添加→第 '+num+' 行'+text
+      $('qWhere').title='接下来选择的指令会添加到第 '+num+' 行的'+text+'，排在已有指令之后。'
       if(!children.length)b.dataset.new=''
      }
      list.append(b)

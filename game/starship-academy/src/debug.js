@@ -107,6 +107,7 @@ function pauseTrace(hit=false){
  pausedAtPoint=hit
  clearTimeout(timer);clearTimeout(autoTimer);autoTimer=null
  waiting=singleStep=true;updateBack()
+ $(usingBlocks()?'blockDebugPanel':'pythonDebugPanel').open=true
  if(usingBlocks()){
   $('qRun').disabled=$('qStep').disabled=false
   $('qRun').textContent='▶ 继续';$('qStep').textContent='▷ 单步'

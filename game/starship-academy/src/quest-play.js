@@ -82,6 +82,7 @@ function startQuest(){
  $('py').setAttribute('aria-pressed',entry.python)
  $('questCommands').hidden=entry.python
  $('studio').hidden=!entry.python
+ showBlockCoach(!entry.python)
  $('restore').hidden=false;$('restore').textContent='导入指令'
  if(entry.python)source.value=t.code??blockProgram()
  else renderBlocks()

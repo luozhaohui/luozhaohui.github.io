@@ -241,20 +241,17 @@ move(3)
 energy = energy_left()
 # 把剩余能源显示在控制台。算算看，是 1 吗？
 print(energy)`},
-  {question:'试着在每次充能前暂停，仪表上还剩多少能源？',code:`# 读取起始能源 2，把它记在 energy 里。
-energy = energy_left()
-# 每格花一点，刚好飞两格到第一站。
-move(energy)
-# 余额为零，在第一站补两点。
-charge()
-# 用这两点飞到第二站，能源又用完了。
-move(2)
-# 第二站也能补两点，每站只能用一次。
-charge()
-# 最后两格刚好用完补给，停在终点。
-move(2)
-# 重新读取仪表，检查控制台是否输出 0。
-print(energy_left())`},
+  {question:'三段航程都长两格。为什么第三轮不需要充能？试着单步观察变量 energy。',code:`# 每一轮飞两格，共飞三轮。
+for i in range(3):
+    # 第一轮到第一站，第二轮到第二站，第三轮到终点。
+    move(2)
+    # 终点不是充能站；只在还没到终点时补给。
+    if not at_target():
+        charge()
+    # 每轮结束后重新读取能源，记在变量里。
+    energy = energy_left()
+    # 控制台依次输出 2、2、0，方便核对补给与消耗。
+    print(energy)`},
   {question:'第一站还有余电。跳过这次补给，够飞到第二站吗？',code:`# 从两点能源中用掉一点，抵达第一站。
 move(1)
 # 还剩一点，再补一点，合起来有两点。

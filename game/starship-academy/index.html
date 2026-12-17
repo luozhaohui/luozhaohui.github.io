@@ -28,7 +28,7 @@
 <button id="scores">星星榜</button>
 </div>
 <div id="exampleBar" class="row" hidden><span id="exampleNote"></span><button id="returnOriginal">返回原程序</button></div>
-<div class="row season"><small>第一季　/　失落的科研船</small><small id="rank"></small></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><details id="storyIntro"><summary id="storySummary">救援简报</summary><p id="story"></p><p id="skill"></p></details><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small></div></div>
+<div class="row season"><small>第一季　/　失落的科研船</small><small id="rank"></small></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><details id="storyIntro"><summary id="storySummary">救援简报</summary><p id="story"></p><p id="skill"></p></details><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small></div><div id="courseTools" class="row"><button class="plain" id="code">代码对照</button><button class="plain" id="hint">需要提示？</button></div></div>
 <div class="layout">
 <section>
 <div id="questProgress" hidden></div>
@@ -76,7 +76,7 @@
 <button id="newChart">＋ 新建</button><button id="saveChart">保存</button><button id="renameChart">重命名</button><button id="deleteChart">删除</button>
 <button id="shuffle">随机星图</button><button id="importChart">导入</button><button id="exportChart">导出</button>
 <input id="chartFile" type="file" accept=".json,application/json" hidden></div>
-<div id="mapNotice" role="status"></div></fieldset><div class="row" id="status"></div><div class="coach"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#223954"/><rect x="5" y="10" width="38" height="29" rx="13" fill="#deedff"/><rect x="9" y="15" width="30" height="19" rx="9" fill="#102342"/><path d="M18 22v5m12 -5v5" stroke="#60ffdf" stroke-width="4" stroke-linecap="round"/></svg><div><em>领航员 · 小星</em> <span id="distance"></span><div id="message" aria-live="polite"></div></div></div>
+<div id="mapNotice" role="status"></div></fieldset><div class="row" id="status"></div><div class="coach"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#223954"/><rect x="5" y="10" width="38" height="29" rx="13" fill="#deedff"/><rect x="9" y="15" width="30" height="19" rx="9" fill="#102342"/><path d="M18 22v5m12 -5v5" stroke="#60ffdf" stroke-width="4" stroke-linecap="round"/></svg><div class="coachBody"><div><em>领航员 · 小星</em> <span id="distance"></span></div><div id="message" aria-live="polite"></div><p id="blockHelp" hidden></p><details id="blockConsolePanel" class="consolePanel" hidden><summary>指令运行输出 · 点击查看</summary><div class="row outputTitle"><button class="plain" id="clearOutput">清空输出</button></div><pre id="qOutput" aria-label="指令运行输出" aria-live="polite"></pre></details></div></div>
 </section>
 <aside id="practice" hidden>
 <div class="row"><h2>试一试</h2><small>练习不计入通关</small></div>
@@ -90,11 +90,12 @@
 <div id="conversionNote" role="status" hidden></div>
 <fieldset id="questBuild"><div class="row"><h2>指令库</h2><small id="actionCount">点击添加 ↓</small></div>
 <div class="tools" id="questTools"></div>
-<div class="row"><h2>我的程序</h2><button id="qUp">↰ 上一层</button><button id="qRoot">＋ 主程序</button><button class="plain" id="qClear">清空</button></div>
-<small id="qWhere"></small></fieldset>
-<div class="row qDebugBar"><small id="qPointStatus">点击行号设置断点</small><button class="plain" id="qClearPoints" hidden>清除断点</button></div>
+<div class="row qProgramHeading"><h2>我的程序</h2><button id="qUp">↰ 上一层</button><button id="qRoot" title="新指令会添加在整个程序的最后，位于循环、条件和函数之外">加到程序末尾</button><button class="plain" id="qClear">清空</button></div>
+</fieldset>
+<div class="row qDebugBar"><small id="qWhere" aria-live="polite">添加→程序末尾</small><small id="qPointStatus">点行号设断点</small><button class="plain" id="qClearPoints" hidden>清除断点</button></div>
 <ol id="qList"></ol>
 <div class="actions"><button class="primary" id="qRun">▶ 运行</button><button id="qBack" class="stepBack" disabled>↶ 回退</button><button id="qStep">▷ 单步</button><button id="qReset" aria-label="回到起点">↺</button></div>
+<details id="blockDebugPanel" class="debugPanel"><summary>调试 · 变量与时间轴</summary>
 <div class="watch"><div class="row"><b>变量</b><span id="qTrace" role="status"></span></div><div id="qValues"></div></div>
 <div class="timeline">
 <div class="row"><label for="qTimeline">调试时间轴</label><small id="qHistory">第 0 / 0 步</small></div>
@@ -106,11 +107,7 @@
 <select id="qSpeed" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
 </div>
 </div>
-
-<div class="row outputTitle"><b>控制台</b><button class="plain" id="clearOutput">清空输出</button></div>
-<pre id="qOutput" aria-label="指令运行输出" aria-live="polite"></pre>
-<div id="courseTools" class="row"><button class="plain" id="code">代码对照</button><button class="plain" id="hint">需要提示？</button></div>
-<p id="blockHelp">点「＋」选择添加位置，再点指令。切换到 Python 查看对应代码。手写代码和指令会分别保存。</p>
+</details>
 </aside>
 <aside id="studio" hidden>
 <div class="row"><h2>Python 舰桥</h2><button class="plain" id="pyHint">本关提示</button></div>
@@ -125,6 +122,8 @@
 <div class="editor"><div id="source"></div></div>
 <div id="breakTools"><span id="bpStatus">点击行号设置断点</span><button id="clearPoints" hidden>清除断点</button><button id="suggest" title="Ctrl + 空格">补全代码</button></div>
 <div class="actions"><button id="fly" class="primary">▶ 运行</button><button id="pyBack" class="stepBack" disabled>↶ 回退</button><button id="pyStep">▷ 单步</button><button id="halt">■ 停止</button><button id="home" aria-label="重置航线">↺</button></div>
+<details id="pythonConsolePanel" class="consolePanel"><summary>控制台 · 点击查看输出</summary><pre id="console" aria-live="polite" aria-label="运行输出"></pre></details>
+<details id="pythonDebugPanel" class="debugPanel"><summary>调试 · 变量与时间轴</summary>
 <div class="watch"><div class="row"><b>变量</b><span id="traceLabel" role="status">单步观察每行的变化</span></div><div id="values"></div></div>
 <div class="timeline">
 <div class="row"><label for="pyTimeline">调试时间轴</label><small id="pyHistory">第 0 / 0 步</small></div>
@@ -136,8 +135,8 @@
 <select id="pySpeed" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
 </div>
 </div>
+</details>
 <div class="row"><small id="saved"></small><button class="plain" id="fromSpaceBlocks" hidden>导入指令</button><button class="plain" id="restore">恢复示例</button><button class="plain" id="manual">指令手册 ↗</button></div>
-<pre id="console" aria-live="polite" aria-label="运行输出"></pre>
 </aside>
 </div>
 </main>
@@ -164,6 +163,7 @@
 </ol>
 <h3>收集星星</h3>
 <p>每关有三个挑战。完成一个就能过关，完成不同的挑战各得一颗星。先读任务目标，有时还要扫描、充能或救援。</p>
+<p>星图旁的「累计前进」计算实际飞过的格数；指令区的「编写动作」计算写下的动作条数。比如「前进 3 格」会飞三格，但只占一条动作。循环重复执行也不会增加编写条数。</p>
 <h3>自己设计航线</h3>
 <p>在「自由探索」中选择程序和星图，试着绕开小行星。也可以在「自定义关卡」中设置起点、朝向和目标，给朋友出一道题。</p>
 <p>在线版和本地版分别保存进度。下载 ZIP 后先全部解压，再双击 index.html。要带上自己的程序和进度，先在原版打开「存档」导出 JSON，再到另一版导入。</p>
