@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>星舰学院 · 新星号</title>
-<link rel="stylesheet" href="styles/game.css?v=20261217-output">
+<link rel="stylesheet" href="styles/game.css?v=20261217-nozip">
 <link rel="stylesheet" href="styles/editor.css?v=20261217-output">
 </head>
-<body data-offline-zip="../starship-academy.zip">
+<body>
 <script>document.body.classList.add("is-loading")</script>
 <div id="boot" role="status" aria-live="polite" aria-label="正在载入星舰学院">
 <div class="bootCard"><div class="bootShip">✦</div><h1>星舰学院</h1><p id="bootStage">正在接通舰桥…</p>
@@ -20,10 +20,7 @@
 <div class="row"><svg width="40" height="44" viewBox="0 0 40 44"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg><strong>星舰学院</strong><small>STARSHIP ACADEMY</small><span class="credit">作者：<a href="https://luozhaohui.github.io/" target="_blank" rel="noopener noreferrer">飘飘白云</a></span></div>
 <nav><button id="quests">自定义关卡</button><button id="explore">✦ 自由探索</button><button id="sound" aria-label="切换音效">音效 开</button><button id="log">舰长日志</button><button id="saves">存档</button><button id="help" aria-haspopup="dialog">帮助</button></nav>
 </header>
-<div class="edition">
-<span id="editionName">本地离线版</span>
-<a id="offlineZip" download="starship-academy.zip" hidden>↓ 下载离线版 ZIP</a>
-<button class="plain" id="editionHelp">如何迁移进度？</button>
+<div class="profileBar">
 <button id="cadet" aria-haspopup="dialog" title="设置学员名字">✎ 填写学员名字</button>
 <button id="scores">星星榜</button>
 </div>
@@ -158,23 +155,24 @@
 <h3>第一次出航</h3>
 <ol>
 <li>打开第 1 关「欢迎登舰」，选择第一个挑战。数一数，星舰到金色信标要走几格？</li>
-<li>在「指令」模式点三次「前进」，再点「运行」。领航员旁的数字会从 0 / 3 变到 3 / 3。</li>
+<li>在「指令模式」点三次「前进」，再点「运行」。领航员旁的数字会从 0 / 3 变到 3 / 3。</li>
 <li>想看清每一步？点「单步」，观察星舰停在哪一格。走过头了就删掉多余的指令，再试一次。</li>
 </ol>
 <h3>收集星星</h3>
 <p>每关有三个挑战。完成一个就能过关，完成不同的挑战各得一颗星。先读任务目标，有时还要扫描、充能或救援。</p>
-<p>星图旁的「累计前进」计算实际飞过的格数；指令区的「编写动作」计算写下的动作条数。比如「前进 3 格」会飞三格，但只占一条动作。循环重复执行也不会增加编写条数。</p>
+<p>星图旁的「累计前进」计算实际飞过的格数；指令区的「编写动作」只计算受关卡限制的动作。比如「前进 3 格」会飞三格，但只占一条动作。循环重复执行不会增加编写条数；输出、变量、判断等辅助指令不占动作数。</p>
 <h3>自己设计航线</h3>
 <p>在「自由探索」中选择程序和星图，试着绕开小行星。也可以在「自定义关卡」中设置起点、朝向和目标，给朋友出一道题。</p>
-<p>在线版和本地版分别保存进度。下载 ZIP 后先全部解压，再双击 index.html。要带上自己的程序和进度，先在原版打开「存档」导出 JSON，再到另一版导入。</p>
+<p>换一台电脑或浏览器继续航行时，先打开顶部「存档」导出 JSON 文件，再在新的浏览器中导入。</p>
 </div>
 <div id="helpCommands" hidden>
 <h3>当前任务可用的 Python 指令</h3>
 <p>船头指向前进方向。左转或右转只改变朝向，不会移动。坐标从左上角 [0, 0] 开始，向右、向下分别增加。</p>
 <dl id="helpApi"></dl>
 <h3>读懂程序</h3>
-<p>「重复」让里面的指令执行多次，「如果」只在条件成立时执行。变量用来记住数值，函数把一组动作起名，方便再次调用。积木会随关卡逐步解锁。</p>
-<p><code>print()</code> 把结果写到控制台。循环中，<code>continue</code> 跳过本轮剩余动作，<code>break</code> 退出当前循环。</p>
+<p>「重复」让里面的指令执行多次，「如果」只在条件成立时执行。点「＋」选择循环或条件的内部，再添加指令；点「上一层」回到外层。变量用来记住数值，函数把一组动作起名，调用后才会执行。积木会随关卡逐步解锁。</p>
+<p><code>print()</code> 显示文字、数字或变量：指令模式的结果在领航员旁的「指令运行输出」，Python 模式的结果在「控制台」。循环中，<code>continue</code> 跳过本轮剩余动作，<code>break</code> 退出当前循环。</p>
+<p>切换到 Python 模式可查看图形指令生成的代码；如果已有独立的手写草稿，会保留草稿。切回指令模式时会尝试转换手写代码；无法转换时会提示原因，并保留原来的指令和 Python 代码。</p>
 </div>
 <div id="helpPython" hidden>
 <label for="examplePicker">选择示例</label> <select id="examplePicker"></select>
@@ -212,8 +210,9 @@
 </div>
 <div id="helpDebug" hidden>
 <h3>让程序停在想看的地方</h3>
+<p>展开编程区下方的「调试 · 变量与时间轴」，可以查看当前行、变量和回放控件。指令模式与 Python 模式都能单步、设置断点和查看输出。</p>
 <ol>
-<li>试试「编程示例」里的自由探索程序。点最后一行的行号，红点表示设置了断点。指令模式也可以点行号。</li>
+<li>试试「编程示例」里的自由探索程序。点最后一行 <code>print(i, position())</code> 的行号，红点表示设置了断点。指令模式也可以点行号。</li>
 <li>点「运行」。程序会在执行这一行之前暂停。先看看变量 <code>i</code> 的值，再点「单步」，对照控制台的输出。</li>
 <li>点「继续」运行到下一次断点。再点一次行号可取消断点。暂停时也能切换编程模式。</li>
 </ol>
@@ -293,7 +292,7 @@
 </dialog>
 <dialog id="saveDialog" aria-labelledby="saveTitle">
 <div class="row"><h2 id="saveTitle">迁移存档</h2><button class="plain" id="saveClose" aria-label="关闭存档">✕</button></div>
-<p>在线版和本地版的进度不会自动同步。换版本或电脑时，先在原版导出 JSON 文件，再到新版导入。游戏 ZIP 不含个人存档。</p>
+<p>不同浏览器和电脑的进度不会自动同步。换设备时，先在原来的浏览器导出 JSON 文件，再到新的浏览器导入。</p>
 <div class="saveCard"><b>当前存档</b><div id="currentStats"></div></div>
 <div class="row saveActions"><button id="exportSave" class="primary">↓ 导出存档</button><button id="importSave">↑ 导入存档</button></div>
 <input type="file" id="saveFile" accept=".json,application/json" hidden>
@@ -330,7 +329,7 @@
  },true)
  window.addEventListener('error',event=>{
   if(complete||!event.target?.src)return
-  failed=true;detail.textContent='资源载入失败。可以重新加载，或下载离线版。';retry.hidden=false
+  failed=true;detail.textContent='资源载入失败，请检查网络后重新加载。';retry.hidden=false
  },true)
  window.bootProgress=update
  window.finishBoot=close
@@ -365,7 +364,7 @@
 <script defer src="src/help.js?v=20261217-output"></script>
 <script defer src="src/help-runner.js?v=20261217-output"></script>
 <script defer src="src/cadets.js?v=20261217-output"></script>
-<script defer src="src/main.js?v=20261217-output"></script>
+<script defer src="src/main.js?v=20261217-nozip"></script>
 
 </body>
 </html>

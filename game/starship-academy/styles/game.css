@@ -454,15 +454,14 @@ header .row,header nav{white-space:nowrap}
 }
 #pairOutput{white-space:pre-wrap;color:#f4e3b3;font-family:monospace}
 
-.edition{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim);padding:6px 0}
-.edition a{color:var(--mint);text-underline-offset:3px}
-.edition button{padding:2px 0;font-size:inherit}
-@media(max-width:480px){.edition{font-size:12px;column-gap:9px}}
-.edition #cadet{margin-left:auto;max-width:100%;padding:4px 10px;color:var(--mint);border-color:#35586a;border-radius:8px;overflow-wrap:anywhere}
+.profileBar{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--dim);padding:6px 0}
+.profileBar button{padding:2px 0;font-size:inherit}
+@media(max-width:480px){.profileBar{font-size:12px;column-gap:9px}}
+.profileBar #cadet{margin-left:auto;max-width:100%;padding:4px 10px;color:var(--mint);border-color:#35586a;border-radius:8px;overflow-wrap:anywhere}
 #cadetDialog{text-align:left}
 #cadetName{display:block;width:100%;padding:10px;margin-top:6px;border:1px solid #466589;border-radius:8px;background:#08162c;color:white;font:inherit}
 #result,#questResult,#heading,#currentStats{overflow-wrap:anywhere}
-.edition #scores,.scoreRow button{padding:5px 9px;color:#ffdc92;border-radius:8px;font-size:13px}
+.profileBar #scores,.scoreRow button{padding:5px 9px;color:#ffdc92;border-radius:8px;font-size:13px}
 #scoreDialog{text-align:left}
 #scoreDialog p{font-size:14px}
 .scoreRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:9px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
