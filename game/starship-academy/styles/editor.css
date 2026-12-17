@@ -1,0 +1,26 @@
+#source{position:absolute;inset:0}
+#source .cm-editor{height:100%;background:#060f22;color:#e0ecff;font-size:15px}
+#source .cm-scroller{font:15px/24px ui-monospace,Menlo,Consolas,monospace}
+#source .cm-content{padding:9px 0;caret-color:#8affea}
+#source .cm-line{padding:0 8px}
+#source .cm-gutters{background:#101d34;color:#97aecc;border-right:1px solid #25344f}
+#source .cm-lineNumbers .cm-gutterElement{min-width:46px;padding:0 7px 0 19px;position:relative;cursor:pointer}
+#source .cm-lineNumbers .cm-gutterElement:hover{background:#233656;color:white}
+#source .cm-lineNumbers .cm-gutterElement:before{content:'';position:absolute;top:8px;left:6px;border-radius:50%;width:9px;height:9px}
+#source .cm-gutterElement:hover:before{background:#995269}
+#source .cm-gutterElement.hasBreak:before{background:#ff647b;box-shadow:0 0 7px #ff516855}
+#source .cm-gutterElement.hasBreak{color:#ff9daf}
+#source .runningLine{background:#154042;box-shadow:inset 3px 0 var(--mint)}
+#source .nextLine{background:#403223;box-shadow:inset 3px 0 #ffca69}
+#source .cm-focused{outline:1px solid #508798;outline-offset:-1px}
+#source .cm-matchingBracket{background:#255963;color:white}
+#source .cm-content ::selection{background:#315886}
+.cm-tooltip.cm-tooltip-autocomplete{background:#142544;color:#f2f7ff;border:1px solid #436381;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px #02081788;max-width:min(360px,92vw);z-index:20}
+.cm-tooltip.cm-tooltip-autocomplete>ul{font:14px/28px monospace;max-height:170px}
+.cm-tooltip.cm-tooltip-autocomplete>ul>li[aria-selected]{background:#205065;color:white}
+.cm-tooltip .cm-completionDetail{color:#bcd3ee;font:12px system-ui;margin-left:14px}
+.cm-tooltip .cm-completionMatchedText{color:#6dffe1;text-decoration:none}
+#breakTools{display:flex;align-items:center;gap:7px;font-size:12px;color:#adc4df}
+#bpStatus{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bpStatus:before{content:'●';color:#ff647b;margin-right:6px}
+#breakTools button{padding:3px 6px;font-size:12px;color:#a7e6f5;background:#132641;border-radius:6px}

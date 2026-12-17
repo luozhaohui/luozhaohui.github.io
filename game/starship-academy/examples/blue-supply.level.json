@@ -1,0 +1,81 @@
+{
+  "format": "starship-academy-level",
+  "version": 2,
+  "specs": [
+    {
+      "name": "蓝星补给线",
+      "brief": "向下飞一格，扫描信标后停在原地。",
+      "map": {
+        "name": "蓝星航道",
+        "cells": {
+          "11": "asteroid",
+          "12": "beacon",
+          "15": "planet",
+          "21": "planet",
+          "28": "asteroid",
+          "30": "station",
+          "43": "asteroid"
+        }
+      },
+      "start": 3,
+      "end": 12,
+      "dir": 1,
+      "face": null,
+      "limit": 0,
+      "beacon": 1,
+      "planet": 0,
+      "station": 0,
+      "protocol": 0
+    },
+    {
+      "name": "蓝星补给线",
+      "brief": "先自检，沿途扫描信标、勘测蓝星，停在蓝星所在格。",
+      "map": {
+        "name": "蓝星航道",
+        "cells": {
+          "11": "asteroid",
+          "12": "beacon",
+          "15": "planet",
+          "21": "planet",
+          "28": "asteroid",
+          "30": "station",
+          "43": "asteroid"
+        }
+      },
+      "start": 3,
+      "end": 21,
+      "dir": 1,
+      "face": null,
+      "limit": 0,
+      "beacon": 1,
+      "planet": 1,
+      "station": 0,
+      "protocol": 1
+    },
+    {
+      "name": "蓝星补给线",
+      "brief": "自检后沿信标飞往蓝星，勘测后停靠空间站，船头朝左并回传报告。",
+      "map": {
+        "name": "蓝星航道",
+        "cells": {
+          "11": "asteroid",
+          "12": "beacon",
+          "15": "planet",
+          "21": "planet",
+          "28": "asteroid",
+          "30": "station",
+          "43": "asteroid"
+        }
+      },
+      "start": 3,
+      "end": 30,
+      "dir": 1,
+      "face": 2,
+      "limit": 3,
+      "beacon": 1,
+      "planet": 1,
+      "station": 1,
+      "protocol": 2
+    }
+  ]
+}

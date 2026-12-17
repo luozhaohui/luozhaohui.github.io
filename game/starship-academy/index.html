@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星舰学院 · 新星号</title>
+<link rel="stylesheet" href="styles/game.css">
+<link rel="stylesheet" href="styles/editor.css">
+</head>
+<body data-offline-zip="../starship-academy.zip">
+<main>
+<header>
+<div class="row"><svg width="40" height="44" viewBox="0 0 40 44"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg><strong>星舰学院</strong><small>STARSHIP ACADEMY</small><span class="credit">作者：<a href="https://luozhaohui.github.io/" target="_blank" rel="noopener noreferrer">飘飘白云</a></span></div>
+<nav><button id="quests">自定义关卡</button><button id="explore">✦ 自由探索</button><button id="sound" aria-label="切换音效">音效 开</button><button id="log">舰长日志</button><button id="saves">存档</button><button id="help" aria-haspopup="dialog">帮助</button></nav>
+</header>
+<div class="edition">
+<span id="editionName">本地离线版</span>
+<a id="offlineZip" download="starship-academy.zip" hidden>↓ 下载离线版 ZIP</a>
+<button class="plain" id="editionHelp">如何迁移进度？</button>
+</div>
+<div id="exampleBar" class="row" hidden><span id="exampleNote"></span><button id="returnOriginal">返回原程序</button></div>
+<div class="row season"><small>第一季　/　失落的科研船</small><small id="rank"></small></div><nav id="levels"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><div id="guide"><div><em>规则</em><span id="rule"></span></div><button id="tryIt" aria-expanded="false">▷ 试一试</button></div><div id="difficulty"><div id="challenges"></div><small id="progress"></small></div><div class="brief"><b id="badge">正式挑战</b><span id="objective"></span></div></div>
+<div class="layout">
+<section>
+<div id="questProgress" hidden></div>
+<div id="atlasBar"><label for="atlasSelect">关联星图</label><select id="atlasSelect"></select><button id="paint">编辑星图</button></div>
+<svg id="map" viewBox="0 0 720 480" role="img" aria-label="新星号导航星图">
+<defs>
+<pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" stroke="#a8ceff" stroke-opacity=".29" fill="none"/><path d="M0 5V0H5" stroke="#bddaff" stroke-opacity=".6" fill="none"/></pattern>
+<radialGradient id="planet" cx=".31" cy=".25" r=".78"><stop stop-color="#ffe0ae"/><stop offset=".35" stop-color="#f69583"/><stop offset=".7" stop-color="#904876"/><stop offset="1" stop-color="#251d54"/></radialGradient>
+<linearGradient id="wing" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#bbd9fb"/><stop offset="1" stop-color="#5773aa"/></linearGradient>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+<clipPath id="disk"><circle r="62"/></clipPath>
+</defs>
+<g id="stars"></g>
+<g id="scenery" transform="translate(589 96) rotate(-21)">
+<circle r="66" fill="#ff9eae" opacity=".34" filter="url(#glow)"/>
+<ellipse rx="110" ry="21" fill="none" stroke="#fac3c5" stroke-width="9" opacity=".6"/>
+<circle r="62" fill="url(#planet)"/>
+<g clip-path="url(#disk)" fill="none" stroke="#fff4cc" opacity=".22">
+<path d="M-65 -44Q0 -24 64 -46M-65 -28Q0 -5 65 -30M-65 18Q0 44 65 18" stroke-width="7"/>
+<path d="M-65 -21Q0 2 65 -23M-65 28Q0 55 65 28" stroke-width="3"/></g>
+<path d="M-110 0a110 21 0 0 0 220 0" stroke="#ffd6bb" stroke-width="8" fill="none"/>
+<ellipse rx="121" ry="29" fill="none" stroke="#ffc9df" stroke-dasharray="260 500" opacity=".7"/>
+</g>
+<path d="M-30 490 Q80 365 260 520" stroke="#53acff" stroke-width="15" filter="url(#glow)" fill="none"/>
+<path d="M-30 490 Q80 365 260 520" stroke="#8eeaff" stroke-width="3" fill="#11244d"/>
+<rect width="720" height="480" fill="url(#grid)"/>
+<g font-size="14" fill="#bdd3f6" letter-spacing="2"><text x="22" y="31">●　新星号　/　导航星图</text></g>
+<path id="route" fill="none" stroke="#83ffe9" stroke-width="3" stroke-dasharray="6 9" opacity=".7"/>
+<g id="target" fill="none" stroke="#ffce69">
+<circle r="27" stroke-width="3" id="pulse"/><circle r="24" fill="#ffbd3726" stroke-width="2"/>
+<path d="M0 -17 12 0 0 17 -12 0Z" fill="#ffc34c"/><circle r="5" fill="white"/>
+<text y="51" text-anchor="middle" stroke="none" fill="#ffdb8b" font-size="16">信标</text></g>
+<g id="objects"></g><g id="ship">
+<g id="fire" fill="#5cfaff"><ellipse cx="-30" rx="19" ry="9" filter="url(#glow)"/><path d="M-18 -5 -45 0 -18 5Z"/></g>
+<path d="M10 0 -28 -29 -21 -5 -21 5 -28 29Z" fill="url(#wing)" stroke="#84ceff"/>
+<path d="M-22 -21 -8 -9 -20 -12ZM-22 21 -8 9 -20 12Z" fill="#3374b8"/>
+<path d="M-23 -8Q4 -19 34 0Q4 19 -23 8Z" fill="url(#wing)"/>
+<path d="M0 -6Q12 -8 20 0Q12 8 0 6Z" fill="#103766" stroke="#4be9ff"/>
+<path d="M-22 -7V7" stroke="#42faf9" stroke-width="4"/></g>
+<circle id="wave" fill="none" stroke="#62ffeb" stroke-width="3" r="0"/>
+</svg>
+<fieldset id="chart" hidden>
+<div id="brushes" hidden></div>
+<div id="atlasTools">
+<button id="newChart">＋ 新建</button><button id="saveChart">保存</button><button id="renameChart">重命名</button><button id="deleteChart">删除</button>
+<button id="shuffle">随机星图</button><button id="importChart">导入</button><button id="exportChart">导出</button>
+<input id="chartFile" type="file" accept=".json,application/json" hidden></div>
+<div id="mapNotice" role="status"></div></fieldset><div class="row" id="status"></div><div class="coach"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#223954"/><rect x="5" y="10" width="38" height="29" rx="13" fill="#deedff"/><rect x="9" y="15" width="30" height="19" rx="9" fill="#102342"/><path d="M18 22v5m12 -5v5" stroke="#60ffdf" stroke-width="4" stroke-linecap="round"/></svg><div><em>领航员 · 小星</em> <span id="distance"></span><div id="message" aria-live="polite"></div></div></div>
+</section>
+<aside id="practice" hidden>
+<div class="row"><h2>试一试</h2><small>练习不计入通关</small></div>
+<p id="question"></p><div id="miniBlocks"></div>
+<pre id="snippet"></pre>
+<div class="actions"><button id="demo" class="primary">▶ 运行示例</button><button id="back">去挑战 →</button></div>
+<p id="observation" aria-live="polite"></p>
+</aside>
+<aside id="questCommands" hidden>
+<div id="blockPrograms"></div>
+<div id="conversionNote" role="status" hidden></div>
+<fieldset id="questBuild"><div class="row"><h2>指令库</h2><small id="actionCount">点击添加 ↓</small></div>
+<div class="tools" id="questTools"></div>
+<div class="row"><h2>我的程序</h2><button id="qUp">↰ 上一层</button><button id="qRoot">＋ 主程序</button><button class="plain" id="qClear">清空</button></div>
+<small id="qWhere"></small></fieldset>
+<div class="row qDebugBar"><small id="qPointStatus">点击行号设置断点</small><button class="plain" id="qClearPoints" hidden>清除断点</button></div>
+<ol id="qList"></ol>
+<div class="watch"><div class="row"><b>变量</b><span id="qTrace" role="status"></span></div><div id="qValues"></div></div>
+<div class="timeline">
+<div class="row"><label for="qTimeline">调试时间轴</label><small id="qHistory">第 0 / 0 步</small></div>
+<div class="track"><button id="qFirst" disabled>起点</button><input type="range" id="qTimeline" min="0" max="0" step="1" value="0" disabled><button id="qLatest" disabled>最新</button></div>
+<div class="playback" role="group" aria-label="自动回放">
+<button id="qReverse" disabled>◀ 倒放</button>
+<button id="qPauseReplay" disabled>Ⅱ 暂停</button>
+<button id="qReplay" disabled>▶ 正放</button>
+<select id="qSpeed" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div>
+</div>
+<div class="actions"><button class="primary" id="qRun">▶ 运行</button><button id="qBack" class="stepBack" disabled>↶ 回退</button><button id="qStep">▷ 单步</button><button id="qReset" aria-label="回到起点">↺</button></div>
+<div class="row outputTitle"><b>控制台</b><button class="plain" id="clearOutput">清空输出</button></div>
+<pre id="qOutput" aria-label="指令运行输出" aria-live="polite"></pre>
+<div id="courseTools" class="row"><button class="plain" id="code">代码对照</button><button class="plain" id="hint">需要提示？</button></div>
+<p id="blockHelp">点「＋」选择添加位置，再点指令。切换到 Python 查看对应代码。手写代码和指令会分别保存。</p>
+</aside>
+<aside id="studio" hidden>
+<div class="row"><h2>Python 舰桥</h2><button class="plain" id="pyHint">本关提示</button></div>
+<div id="pythonPrograms"><div id="programPanel">
+<div class="row"><label for="sample">当前程序</label><select id="sample" aria-label="选择程序"></select></div>
+<fieldset id="programTools" aria-label="程序管理">
+<button id="newProgram">＋ 新建</button><button id="saveProgram" title="Ctrl / ⌘ S">保存</button>
+<button id="renameProgram">重命名</button><button id="deleteProgram">删除</button>
+<button id="importPy">导入 .py</button><button id="exportPy">导出 .py</button>
+<input id="pyFile" type="file" accept=".py" hidden>
+</fieldset><small id="blockSave"></small></div></div>
+<div class="editor"><div id="source"></div></div>
+<div id="breakTools"><span id="bpStatus">点击行号设置断点</span><button id="clearPoints" hidden>清除断点</button><button id="suggest" title="Ctrl + 空格">补全代码</button></div>
+<div class="actions"><button id="fly" class="primary">▶ 运行</button><button id="pyBack" class="stepBack" disabled>↶ 回退</button><button id="pyStep">▷ 单步</button><button id="halt">■ 停止</button><button id="home" aria-label="重置航线">↺</button></div>
+<div class="watch"><div class="row"><b>变量</b><span id="traceLabel" role="status">单步观察每行的变化</span></div><div id="values"></div></div>
+<div class="timeline">
+<div class="row"><label for="pyTimeline">调试时间轴</label><small id="pyHistory">第 0 / 0 步</small></div>
+<div class="track"><button id="pyFirst" disabled>起点</button><input type="range" id="pyTimeline" min="0" max="0" step="1" value="0" disabled><button id="pyLatest" disabled>最新</button></div>
+<div class="playback" role="group" aria-label="自动回放">
+<button id="pyReverse" disabled>◀ 倒放</button>
+<button id="pyPauseReplay" disabled>Ⅱ 暂停</button>
+<button id="pyReplay" disabled>▶ 正放</button>
+<select id="pySpeed" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div>
+</div>
+<div class="row"><small id="saved"></small><button class="plain" id="fromSpaceBlocks" hidden>导入指令</button><button class="plain" id="restore">恢复示例</button><button class="plain" id="manual">指令手册 ↗</button></div>
+<pre id="console" aria-live="polite" aria-label="运行输出"></pre>
+</aside>
+</div>
+</main>
+<dialog id="win"><div id="winStars"></div><h1 id="result"></h1><p id="lesson"></p><button id="more"></button><br><button id="winBack" hidden>↶ 回退一步</button><button class="plain" id="again">再玩一次</button> <button class="primary" id="next"></button></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+<div class="row"><h2 id="helpTitle">舰桥帮助</h2><form method="dialog"><button aria-label="关闭帮助">关闭 ×</button></form></div>
+<div id="helpTopics" role="group" aria-label="帮助主题">
+<button aria-controls="howToPlay" aria-pressed="true">游戏玩法</button>
+<button aria-controls="helpCommands" aria-pressed="false">指令说明</button>
+<button aria-controls="helpPython" aria-pressed="false">编程示例</button>
+<button aria-controls="helpDebug" aria-pressed="false">调试指南</button>
+</div>
+<div id="helpPages" tabindex="0">
+<div id="howToPlay">
+<h3>第一次出航</h3>
+<ol>
+<li>打开第 1 关「欢迎登舰」，选择第一个挑战。数一数，星舰到金色信标要走几格？</li>
+<li>在「指令」模式点三次「前进」，再点「运行」。领航员旁的数字会从 0 / 3 变到 3 / 3。</li>
+<li>想看清每一步？点「单步」，观察星舰停在哪一格。走过头了就删掉多余的指令，再试一次。</li>
+</ol>
+<h3>收集星星</h3>
+<p>每关有三个挑战。完成一个就能过关，完成不同的挑战各得一颗星。先读任务目标，有时还要扫描、充能或救援。</p>
+<h3>自己设计航线</h3>
+<p>在「自由探索」中选择程序和星图，试着绕开小行星。也可以在「自定义关卡」中设置起点、朝向和目标，给朋友出一道题。</p>
+<p>在线版和本地版分别保存进度。下载 ZIP 后先全部解压，再双击 index.html。要带上自己的程序和进度，先在原版打开「存档」导出 JSON，再到另一版导入。</p>
+</div>
+<div id="helpCommands" hidden>
+<h3>当前任务可用的 Python 指令</h3>
+<p>船头指向前进方向。左转或右转只改变朝向，不会移动。坐标从左上角 [0, 0] 开始，向右、向下分别增加。</p>
+<dl id="helpApi"></dl>
+<h3>读懂程序</h3>
+<p>「重复」让里面的指令执行多次，「如果」只在条件成立时执行。变量用来记住数值，函数把一组动作起名，方便再次调用。积木会随关卡逐步解锁。</p>
+<p><code>print()</code> 把结果写到控制台。循环中，<code>continue</code> 跳过本轮剩余动作，<code>break</code> 退出当前循环。</p>
+</div>
+<div id="helpPython" hidden>
+<label for="examplePicker">选择示例</label> <select id="examplePicker"></select>
+<div id="exampleTiers" role="group" aria-label="挑战难度"></div>
+<article>
+<h3 id="exampleGoal"></h3>
+<p id="exampleQuestion"></p>
+<div id="exampleModes" role="group" aria-label="示例模式">
+<button id="exampleBlocks">图形指令</button><button id="examplePython">Python</button><button id="exampleCompare">对照模式</button>
+</div>
+<button id="runExample" class="primary">▷ 试一试</button>
+<button id="runExamplePython" class="primary" hidden>用 Python 试一试</button>
+<div id="examplePairs" hidden>
+<p>点击任一指令、代码或注释，看看左右两边怎样对应。</p>
+<div id="pairDock">
+<div id="pairControls">
+<button id="pairRun" class="primary">▶ 运行</button>
+<button id="pairStep">▷ 单步</button>
+<button id="pairReset">↺ 重置</button>
+<span id="pairStatus" role="status"></span>
+</div>
+<div id="pairWatch">
+<div><b>星舰状态</b><div id="pairShip"></div></div>
+<div><b>变量</b><div id="pairVars"></div></div>
+<div><b>控制台</b><div id="pairOutput" role="log"></div></div>
+</div>
+<div class="pairHead"><b>图形指令</b><b>Python</b></div>
+</div>
+<div id="pairRows"></div>
+</div>
+<div id="exampleDiagram"></div>
+<pre id="exampleCode"></pre>
+</article>
+<p>以 <code>#</code> 开头的注释是给你看的，星舰会跳过它。点「试一试」会结束当前调试，保留原程序。关卡练习不保存、不计星，自由探索会新建程序。</p>
+</div>
+<div id="helpDebug" hidden>
+<h3>让程序停在想看的地方</h3>
+<ol>
+<li>试试「编程示例」里的自由探索程序。点最后一行的行号，红点表示设置了断点。指令模式也可以点行号。</li>
+<li>点「运行」。程序会在执行这一行之前暂停。先看看变量 <code>i</code> 的值，再点「单步」，对照控制台的输出。</li>
+<li>点「继续」运行到下一次断点。再点一次行号可取消断点。暂停时也能切换编程模式。</li>
+</ol>
+<h3>回看星舰走过的路</h3>
+<p>点「回退」或拖动时间轴，高亮行、变量、星舰和输出会一起恢复。第 0 步是程序开始前，「最新」回到最后记录的位置。</p>
+<p>点「倒放」或「正放」自动回看，速度可从 0.25× 调到 4×。时间轴里的「暂停」「继续」控制回放。要继续执行程序，请用上方的「单步」或「继续」。</p>
+<p>停止、重置或重新运行会清除旧的时间轴。</p>
+</div>
+</div>
+</dialog>
+<dialog id="info"><h2 id="heading"></h2><div id="records"></div><p id="note"></p><button class="primary" id="close">返回舰桥</button></dialog>
+<dialog id="programDialog" aria-labelledby="programTitle">
+<form id="programForm">
+<h2 id="programTitle"></h2>
+<label id="nameLabel">程序名称<input id="programName" maxlength="60" autocomplete="off" required></label>
+<p id="programNote"></p>
+<div id="programError" role="alert"></div>
+<div class="row saveActions"><button type="button" id="cancelProgram">取消</button><button class="primary" id="confirmProgram">确定</button></div>
+</form>
+</dialog>
+<dialog id="atlasDialog" aria-labelledby="atlasTitle">
+<form id="atlasForm"><h2 id="atlasTitle"></h2>
+<label id="atlasLabel">星图名称<input id="atlasName" maxlength="60" required autocomplete="off"></label>
+<p id="atlasInfo"></p><div id="atlasError" role="alert"></div>
+<div class="row saveActions"><button type="button" id="atlasCancel">取消</button><button class="primary" id="atlasConfirm">确定</button></div>
+</form></dialog>
+<dialog id="questLibrary" aria-labelledby="libraryTitle">
+<div class="row"><h2 id="libraryTitle">自定义关卡</h2><button class="plain" id="closeLibrary" aria-label="关闭关卡库">✕</button></div>
+<p>选一张星图，给新星号设计任务。用指令或 Python 试玩，也可以把关卡分享给朋友。</p>
+<div class="row"><button id="newQuest" class="primary">＋ 新建关卡</button><button id="importQuest">导入关卡</button></div>
+<input id="questFile" type="file" accept=".json,application/json" hidden>
+<p id="libraryNote" role="status"></p><div id="questList"></div>
+</dialog>
+<dialog id="questEditor" aria-labelledby="questEditorTitle">
+<form id="questForm">
+<div class="row"><h2 id="questEditorTitle">新建关卡</h2><button type="button" id="cancelQuest" class="plain">取消</button></div>
+<div id="questTabs"></div><p id="tierHelp">每档的航线和条件可分别编辑。任选一档通关，完成三档获得三星。</p>
+<div class="questColumns">
+<div>
+<label>选择星图<select id="questMap"></select></label>
+<div class="questPicks"><button type="button" id="pickStart">设置起点</button><button type="button" id="pickEnd">设置终点</button><button type="button" id="noEnd">清除终点</button></div>
+<div id="questGrid"></div>
+<p id="gridHelp"></p>
+<label>出发朝向<select id="questDir"></select></label>
+<label>额外任务<select id="protocol"><option value="0">无</option><option value="1">出发前自检</option><option value="2">出发前自检，完成后回传</option></select></label>
+</div>
+<div>
+<label>关卡名称（三档共用）<input id="questName" maxlength="60" required placeholder="例如：营救科考队"></label>
+<label>任务目标<textarea rows="2" id="questBrief" maxlength="350" placeholder="写下故事和任务提示（可选）"></textarea></label>
+<h3>通关条件 · 全部满足</h3>
+<div id="questCounts"></div>
+<label>结束朝向<select id="questFace"></select></label>
+<label>最多移动格数<input type="number" id="questLimit" min="1" max="4000" placeholder="不限，转向不消耗格数"></label>
+</div>
+</div>
+<p id="questError" role="alert"></p>
+<div class="row questFooter"><small>星图会随关卡保存，修改原图不会影响关卡。</small><button type="submit" id="saveQuest" class="primary">保存并试玩</button></div>
+</form>
+</dialog>
+<dialog id="questVictory"><h2 id="questResult">任务完成！</h2><div id="questStars"></div><p id="questScore"></p><button id="nextQuest" class="primary"></button><br><button id="questBack" hidden>↶ 回退一步</button><button id="replayQuest" class="plain">再试一次</button><button class="primary" id="returnLibrary">关卡库</button></dialog>
+<dialog id="saveDialog" aria-labelledby="saveTitle">
+<div class="row"><h2 id="saveTitle">迁移存档</h2><button class="plain" id="saveClose" aria-label="关闭存档">✕</button></div>
+<p>在线版和本地版的进度不会自动同步。换版本或电脑时，先在原版导出 JSON 文件，再到新版导入。游戏 ZIP 不含个人存档。</p>
+<div class="saveCard"><b>当前存档</b><div id="currentStats"></div></div>
+<div class="row saveActions"><button id="exportSave" class="primary">↓ 导出存档</button><button id="importSave">↑ 导入存档</button></div>
+<input type="file" id="saveFile" accept=".json,application/json" hidden>
+<button id="undoSave" class="plain" hidden>查看导入前的备份</button>
+<div id="savePreview" hidden>
+<div class="saveCard"><b id="incomingTitle"></b><div id="incomingStats"></div></div>
+<p>确认后将替换本机全部进度、程序和断点，并重新打开游戏。两份存档不会合并。本机只保留上一次替换前的备份。</p>
+<div class="row saveActions"><button id="cancelSave">取消</button><button id="applySave" class="primary">确认导入</button></div>
+</div>
+<div role="status" id="saveStatus"></div>
+</dialog>
+<script src="vendor/skulpt.js"></script>
+<script src="src/game.js"></script>
+<script src="vendor/codemirror.js"></script>
+<script src="src/editor.js"></script>
+<script src="src/debug.js"></script>
+<script src="src/explore.js"></script>
+<script src="src/missions.js"></script>
+<script src="src/guide.js"></script>
+<script src="src/challenges.js"></script>
+<script src="src/programs.js"></script>
+<script src="src/charts.js"></script>
+<script src="src/quests.js"></script>
+<script src="src/quest-play.js"></script>
+<script src="src/block-output.js"></script>
+<script src="src/quest-blocks.js"></script>
+<script src="src/mission-blocks.js"></script>
+<script src="src/python-blocks.js"></script>
+<script src="src/breakpoint-sync.js"></script>
+<script src="src/debug-view.js"></script>
+<script src="src/saves.js"></script>
+<script src="src/debug-history.js"></script>
+<script src="src/help-examples.js"></script>
+<script src="src/help.js"></script>
+<script src="src/help-runner.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
