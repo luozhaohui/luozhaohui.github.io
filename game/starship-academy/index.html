@@ -305,33 +305,38 @@
 </div>
 <div role="status" id="saveStatus"></div>
 </dialog>
+
 <script>
 (function(){
- const scripts=[...document.querySelectorAll('script[defer][src]')]
- const resources=[...document.querySelectorAll('link[rel="stylesheet"]')]
- const total=scripts.length+resources.length
- let done=0,failed=false
  const stage=document.getElementById('bootStage'),detail=document.getElementById('bootDetail')
  const progress=document.getElementById('bootProgress'),percent=document.getElementById('bootPercent')
- const settle=(name,error)=>{
-  if(failed)return
-  if(error){failed=true;stage.textContent='星舰暂时无法启航';detail.textContent='载入 '+name+' 失败，请检查网络后重试。';document.getElementById('bootRetry').hidden=false;return}
-  done++
-  const value=Math.min(95,Math.round(done/total*95))
-  progress.value=value;percent.textContent=value+'%'
-  stage.textContent=name.includes('skulpt')?'正在启动 Python 引擎…':name.includes('codemirror')?'正在准备编程编辑器…':name.endsWith('.css')?'正在绘制星图界面…':'正在布置舰桥…'
+ const retry=document.getElementById('bootRetry')
+ let complete=false,value=0,failed=false
+ function update(next,message){
+  if(complete)return
+  value=Math.max(value,Math.min(95,next))
+  progress.value=value;percent.textContent=value+'%';stage.textContent=message
  }
- for(const item of [...resources,...scripts]){
-  const name=item.getAttribute('src')||item.getAttribute('href')
-  item.addEventListener('load',()=>settle(name,false),{once:true})
-  item.addEventListener('error',()=>settle(name,true),{once:true})
- }
- window.finishBoot=()=>{
-  if(failed)return
+ function close(){
+  if(complete)return
+  complete=true
   progress.value=100;percent.textContent='100%';stage.textContent='舰桥就绪，准备启航！'
-  setTimeout(()=>{if(!failed){document.body.classList.remove('is-loading');document.getElementById('boot').remove()}},220)
+  setTimeout(()=>{document.body.classList.remove('is-loading');document.getElementById('boot')?.remove()},180)
  }
- setTimeout(()=>{if(!window.finishBoot||failed)return;if(document.body.classList.contains('is-loading')){stage.textContent='仍在准备舰桥…';detail.textContent='网络较慢时请稍候，或下载离线版。'}},12000)
+ const assets={'vendor/skulpt.js':[42,'Python 引擎已就绪…'],'vendor/codemirror.js':[75,'编程编辑器已就绪…']}
+ window.addEventListener('load',event=>{
+  const src=event.target?.getAttribute?.('src')
+  if(src&&assets[src])update(...assets[src])
+ },true)
+ window.addEventListener('error',event=>{
+  if(complete||!event.target?.src)return
+  failed=true;detail.textContent='资源载入失败。可以重新加载，或下载离线版。';retry.hidden=false
+ },true)
+ window.bootProgress=update
+ window.finishBoot=close
+ update(5,'正在接通舰桥…')
+ setTimeout(()=>{if(!complete){detail.textContent='连接比预期慢。可以继续等待，或重新加载。';retry.hidden=false}},12000)
+ setTimeout(()=>{if(!complete){detail.textContent='舰桥已经可以操作，部分功能若未响应请重新加载。';close()}},22000)
 })()
 </script>
 <script defer src="vendor/skulpt.js"></script>

@@ -12,4 +12,5 @@ if(location.protocol==='https:'||location.protocol==='http:'){
 $('editionHelp').onclick=()=>$('saves').click()
 showCadet()
 
+window.bootProgress?.(95,"正在绘制航线…")
 window.finishBoot?.()
