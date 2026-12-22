@@ -1,21 +1,51 @@
 :root {
-  --bg: #ffffff;
-  --ink: #202d36;
-  --muted: #515f68;
-  --line: #dce4e7;
+  color-scheme: light;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --prose-size: 18px;
+  --prose: 400 var(--prose-size)/1.8 var(--sans);
+
+  --bg: #fff;
+  --canvas: #f2f5f6;
   --paper: #f5f8fa;
   --cell: #e8eef2;
-  --accent: #a34737;
-  --warm: #a3482d;
+  --line: #dce4e7;
+  --ink: #202d36;
+  --body: #334550;
+  --muted: #566771;
+
+  --link: #176582;
+  --link-hover: #10465e;
+  --code: #275264;
+  --accent: var(--link);
   --cool: #106b65;
-  --violet: #644d8b;
-  --ochre: #874b0c;
   --action: var(--cool);
   --active-ink: #0c5753;
   --active-bg: #e3f4f0;
   --note: #f0f8f6;
+  --control-line: #b5c5cc;
+  --control: #82949d;
   --focus: #225caa;
-  --control: #87959f;
+
+  --warm: #a3482d;
+  --violet: #644d8b;
+  --ochre: #874b0c;
   --chosen-bg: #fff2d4;
   --chosen-line: #ab6716;
+}
+
+@media (max-width: 600px) {
+  :root { --prose-size: 16px; }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: #c8ebe6; color: var(--ink); }
+:is(a, button, select, input, summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }

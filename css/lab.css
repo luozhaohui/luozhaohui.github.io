@@ -3,50 +3,131 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--bg);
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+  font: var(--prose);
 }
-
-a { color: var(--accent); }
+:where(p, .lab-note) {
+  font: var(--prose);
+  color: var(--body);
+}
+a {
+  color: var(--link);
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
 .lab-embedded main { padding: 0; }
 .card {
   background: var(--bg);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: none;
+  border-radius: 12px;
 }
 .lab-panel { background: var(--paper); color: var(--ink); }
+
 nav.toc {
-  border: 0;
-  border-left: 3px solid var(--accent);
-  background: #f7f9fa;
-  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  margin: 0 0 32px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+nav.toc h2 { margin: 0; font-size: 17px; letter-spacing: .08em; }
+nav.toc ol {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border-left: 1px solid var(--line);
+}
+nav.toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 8px;
+  color: var(--body);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+nav.toc a::before {
+  content: counter(list-item, decimal-leading-zero);
+  font: 600 13px var(--mono);
+  color: var(--cool);
+}
+nav.toc a:is(:hover, :focus-visible) {
+  color: var(--active-ink);
+  background: var(--active-bg);
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  nav.toc { display: block; padding: 12px 14px; margin-bottom: 24px; }
+  nav.toc h2 { margin-bottom: 6px; font-size: 16px; }
+  nav.toc ol { grid-template-columns: repeat(2, 1fr); padding: 0; border: 0; }
+  nav.toc a { gap: 7px; padding: 8px 0; font-size: 14px; }
+}
+@media (max-width: 298px) {
+  nav.toc ol { grid-template-columns: 1fr; }
 }
 
 button, select {
-  font: inherit;
-  font-size: 14px;
-  color: inherit;
+  font: 500 14px/1.5 var(--sans);
+  color: var(--body);
   cursor: pointer;
   border: 1px solid var(--control);
-  border-radius: 5px;
+  border-radius: 7px;
   background: var(--bg);
-  padding: 7px 14px;
+  padding: 8px 14px;
 }
-nav.toc a { color: #344c5a; text-decoration-color: #95a9b3; text-decoration-thickness: 1px; }
-nav.toc a:hover { color: var(--accent); text-decoration-color: currentColor; }
 input { accent-color: var(--action); }
-button:hover, select:hover { border-color: var(--action); }
-button.lab-primary { background:var(--action); border-color:var(--action); color:white; }
-button.lab-primary:hover { background:var(--active-ink); }
-.lab-steps [aria-current]:not([aria-current="false"]) {
-  color:var(--active-ink); background:var(--active-bg);
-  border-color:var(--action); box-shadow:inset 0 -3px var(--action);
+button:enabled:hover, select:enabled:hover { border-color: var(--action); }
+select:disabled { color: var(--muted); background: var(--paper); cursor: default; }
+.controls button { min-height: 44px; }
+.controls button[aria-label] { min-width: 44px; }
+.controls button:not(.lab-primary) { border-color: var(--control-line); }
+.controls button:not(.lab-primary):hover {
+  border-color: var(--action);
+  color: var(--active-ink);
+  background: var(--note);
 }
-:is(button, select, input, a, summary):focus-visible {outline:3px solid var(--focus);outline-offset:3px}
-.lab-note { background: var(--note); border-left: 4px solid var(--action); }
+button.lab-primary {
+  background: var(--action);
+  border-color: var(--action);
+  color: white;
+  font-weight: 600;
+}
+button.lab-primary:hover { background: var(--active-ink); }
+.lab-steps button {
+  background: var(--paper);
+  color: var(--body);
+  border-color: var(--line);
+  min-height: 44px;
+}
+.lab-steps button:hover { background: var(--note); color: var(--active-ink); }
+.lab-steps [aria-current]:not([aria-current="false"]) {
+  color: var(--active-ink);
+  background: var(--active-bg);
+  border-color: var(--action);
+  box-shadow: inset 0 -3px var(--action);
+  font-weight: 600;
+}
+.lab-note {
+  background: var(--note);
+  border-left: 3px solid var(--action);
+  border-radius: 0 8px 8px 0;
+}
 .lab-result {
   background: var(--chosen-bg);
   color: var(--ochre);
   box-shadow: inset 0 0 0 2px var(--chosen-line);
+}
+@media (max-width: 400px) {
+  .controls { gap: 5px; }
+  .controls button { padding-inline: 9px; }
 }

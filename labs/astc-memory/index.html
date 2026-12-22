@@ -8,30 +8,28 @@
 main{max-width:1120px;margin:auto;padding:32px 30px 48px}
 .row,nav,.settings,.controls,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .row,nav{justify-content:space-between}
-
-
-
 h1,h2,p{margin:0}h1{text-wrap:balance;font-size:clamp(27px,3.2vw,40px);letter-spacing:-1px;line-height:1.3;margin:26px 0 8px}
-.intro{color:var(--muted);margin-bottom:23px}
+.intro{margin-bottom:23px}
 input{width:16px;height:16px;vertical-align:middle;margin:0 5px 2px 0}
 .card{overflow:hidden}
-nav{padding:16px 24px;gap:10px;border-bottom:1px solid var(--line)}
+#demo nav{padding:16px 24px;gap:10px}
 #steps{display:flex;gap:6px}
-#steps button{border:0;font-weight:600;display:flex;gap:8px;align-items:center;padding:8px 13px;color:var(--muted)}
-#steps i{font:600 12px/22px ui-monospace,monospace;width:22px;border-radius:50%;background:#edf2f1;color:var(--muted)}
-#steps [aria-current]{color:var(--active-ink)}
+#steps button{display:flex;gap:7px;align-items:center;padding:8px 12px;background:transparent;border-color:transparent}
+#steps i{font:600 12px/22px ui-monospace,monospace;width:22px;border-radius:50%;background:var(--cell);color:var(--muted)}
+#steps button:hover{background:var(--note)}
+#steps [aria-current]{color:var(--active-ink);background:var(--active-bg)}
 #steps [aria-current] i{color:white;background:var(--cool)}
 .controls{gap:7px}
-#play{min-width:95px}
-.track{height:3px;background:#eef4f2}
+.controls .lab-primary{min-width:88px}
+.track{height:3px;background:var(--cell)}
 #progress{height:100%;background:var(--cool);transform-origin:left;transform:scaleX(0)}
 .explain{padding:19px 28px 10px;min-height:105px}
 h2{font-size:21px;line-height:1.4}
-#caption{color:var(--muted);font-size:15px;margin-top:5px}
+#caption{margin-top:6px}
 .board{margin:0 24px 18px}
-.lane{--tone:var(--warm);--tint:#fff5ee;--fill:#ed885b;background:var(--tint);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:145px minmax(130px,1fr) 44px minmax(130px,1fr) 44px minmax(130px,1fr);align-items:center;gap:12px;position:relative}
+.lane{--tone:var(--warm);--tint:#fff5ee;--fill:#ed885b;background:var(--tint);border-radius:9px;padding:16px 18px;display:grid;grid-template-columns:145px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:12px;position:relative}
 .lane+.lane{--tone:var(--cool);--tint:#eaf8f4;--fill:#19a88f;margin-top:10px}
-.lane h3{margin:0;font-size:19px;color:var(--tone);line-height:1.3}
+.lane h3{margin:0;font-size:18px;color:var(--tone);line-height:1.3}
 .lane small{font-size:13px;color:var(--muted)}
 .unit{position:relative;text-align:center;min-width:0;padding:7px 4px;border:2px solid transparent;border-radius:11px;transition:background .4s,border-color .4s}
 .unit.active{border-color:var(--tone);background:#ffffffbc}
@@ -55,18 +53,19 @@ h2{font-size:21px;line-height:1.4}
 .result{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:21px 30px}
 .result small{color:var(--muted);font-size:13px}
 #equation{font-size:clamp(21px,3vw,32px);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+#equation small{display:inline-block;white-space:nowrap;padding:3px 8px;border-radius:5px;background:var(--chosen-bg);color:var(--ochre);vertical-align:middle;letter-spacing:0}
 #equation em{color:var(--cool);font-style:normal}
-.settings{font-size:14px;gap:17px}
-.settings select{background:white;color:var(--ink);border:1px solid var(--control);margin-left:4px}
+.settings{font-size:14px;gap:14px}.settings label{cursor:pointer}
+.settings select{margin-left:6px}
 section.detail{margin-top:27px;padding:24px 28px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
-.detail p,.note{font-size:14px;color:var(--muted);margin-top:9px}
+.detail p,.note{margin-top:9px}
 #zoom{display:flex;gap:12px;align-items:center;justify-content:space-around;text-align:center;font-size:13px}
 #zoom svg{width:100%;max-width:112px;display:block;margin:0 auto 7px}
 #zoom b{display:block;font-size:15px}
 #zoom .mini{font-size:22px;color:var(--muted)}
-#calc{font-size:14px;background:#edf5f2;color:#1d5349;padding:10px 13px;border-radius:5px;margin-top:12px}
+#calc{font-size:14px;background:var(--note);color:var(--active-ink);padding:10px 13px;border-radius:5px;margin-top:12px}
 @media(max-width:880px){.lane{grid-template-columns:105px 1fr 20px 1fr 20px 1fr;gap:6px;padding:12px}.board{margin:0 12px 14px}.result{grid-template-columns:1fr;gap:12px}section.detail{grid-template-columns:1fr;gap:20px}nav{justify-content:center}}
-@media(max-width:690px){main{padding:16px 10px 30px}.lane{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr);padding:9px 3px;gap:2px}.labelCol{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:3px 7px}.lane h3{font-size:16px}.unit b,.unit span{font-size:11px}.unit strong{font-size:12px}.unit{padding:4px 0}.unit svg{height:42px}.board{margin:0 6px 14px}.arrow:after{width:4px;height:4px;top:-2px}.flow:before{width:5px;height:5px;top:-2px}.explain{padding:14px;min-height:145px}#caption{font-size:14px}h2{font-size:18px}nav{padding:9px 3px}#steps{gap:0;width:100%;justify-content:space-evenly}#steps button{font-size:13px;padding:6px 8px;flex-direction:column;gap:3px}.result,section.detail{padding:16px}.settings{gap:8px;font-size:13px}.settings select{padding:6px}.intro{font-size:14px}.legend{padding:0 5px}#zoom{gap:6px;font-size:11px}#zoom b{font-size:13px}}
+@media(max-width:690px){main{padding:16px 10px 30px}.lane{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr);padding:9px 3px;gap:2px}.labelCol{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:3px 7px}.lane h3{font-size:16px}.unit b,.unit span{font-size:11px}.unit strong{font-size:12px}.unit{padding:4px 0}.unit svg{height:42px}.board{margin:0 6px 14px}.arrow:after{width:4px;height:4px;top:-2px}.flow:before{width:5px;height:5px;top:-2px}.explain{padding:14px;min-height:145px}h2{font-size:18px}#demo nav{padding:10px 6px}#steps{gap:0;width:100%;justify-content:space-evenly}#steps button{font-size:13px;padding:6px 8px;flex-direction:column;gap:3px}.result,section.detail{padding:16px}.settings{gap:8px;font-size:13px}.settings select{padding:6px}.legend{padding:0 5px}#zoom{gap:6px;font-size:11px}#zoom b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
  .unit.future .cell{opacity:.14}.unit.released .cell{opacity:0}
 .unit.released svg{background:center/contain no-repeat}
@@ -76,25 +75,26 @@ section.detail{margin-top:27px;padding:24px 28px;display:grid;grid-template-colu
 @media(max-width:690px){.unit.released:after{font-size:10px}.explain{min-height:132px}}
 @media(min-width:881px) and (max-height:960px){
 main{padding-top:16px}h1{margin:14px 0 4px;font-size:32px}.intro{margin-bottom:14px}
-nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px auto}
+#demo nav{padding:12px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px auto}
 .explain{padding-top:12px;min-height:86px}.result{padding:14px 26px}.board{margin-bottom:12px}
 }
 .lab{margin-top:26px;--purple:#856bc5;--blue:#4277a3}
 .labtop,.math,.binary{padding:22px 28px}
-.kicker{font-size:13px;color:var(--cool);font-weight:650;letter-spacing:1px}
-.lab h2{font-size:26px;margin:10px 0 5px}
-.lab p,.lab small{font-size:14px;color:var(--muted)}
+.kicker{font-size:14px;color:var(--cool);font-weight:600;letter-spacing:.025em;text-wrap:pretty}
+#intro .kicker{font-size:20px;margin-bottom:6px}
+.lab h2{font-size:24px;margin:10px 0 5px}
+.lab small{font-size:14px;color:var(--muted)}
 .lab h3{font-size:18px;margin:0 0 4px}
 #labSteps{display:flex;gap:6px;margin-top:17px;flex-wrap:wrap}
 #labSteps button{flex:1;padding:8px 3px;white-space:nowrap;font-weight:550}
-#labPlay{min-width:94px}
+
 .lesson{padding:15px 24px;min-height:107px}
 .labstage{display:grid;grid-template-columns:1fr 40px 1.2fr 40px 1fr;align-items:center;gap:8px;padding:18px 26px;text-align:center}
 .pane{padding:12px 8px;border-radius:15px;border:2px solid transparent}
 .pane b{font-size:15px}
 .lab[data-phase="0"] .original,.lab[data-phase="1"] .middle,.lab[data-phase="2"] .middle,.lab[data-phase="4"] .middle,.lab[data-phase="5"] .decoded{background:#f0f8f5;border-color:#85cbbd}
 .pixels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px auto;max-width:206px}
-.pixels button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:6px;font:600 14px ui-monospace,monospace;color:var(--fg);background:var(--swatch)}
+.pixels button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:6px;font:600 14px var(--mono);color:var(--fg);background:var(--swatch)}
 .pixels button:hover,.pixels [aria-pressed=true]{outline:2px solid #152e39;outline-offset:1px;box-shadow:inset 0 0 0 2px white;z-index:1}
 .pixels [aria-pressed=true]:after{content:'';position:absolute;inset:40%;border-radius:50%;background:var(--fg)}
 #weightGrid [aria-pressed=true]:after{display:none}
@@ -104,10 +104,10 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 .ramp{background:linear-gradient(90deg,#104470,#d0e4b0);border-radius:5px;height:22px;position:relative;margin:5px auto;max-width:248px}
 #marker{position:absolute;width:8px;top:-3px;bottom:-3px;border-radius:4px;border:2px solid white;box-shadow:0 0 0 1px #0d2433;transition:left .55s;background:#122f39;transform:translateX(-50%)}
 #choices button{padding:2px 7px;font:600 13px/1.45 ui-monospace,monospace;border:1px solid transparent;background:transparent}
-#choices button.chosen{border-color:var(--cool);background:#e2f5ed}
+#choices button.chosen{border-color:var(--cool);background:var(--active-bg)}
 #choices button span{display:block;font-weight:400}
 .bridge{color:var(--cool);font-size:28px;position:relative}
-.binary .row span,.binary p{font-size:14px;color:var(--muted)}
+.binary .row span{font-size:14px;color:var(--muted)}
 #bitbar{display:grid;grid-template-columns:repeat(128,1fr);height:28px;border-radius:5px;overflow:hidden;gap:1px;margin:14px 0 9px}
 #bitbar i{background:var(--color);opacity:.82}
 #bitbar .hit{opacity:1;background:#fff0a2}
@@ -116,10 +116,10 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 .key span:nth-child(1){--color:#ba9ff6}.key span:nth-child(2){--color:#65ddc5}.key span:nth-child(3){--color:#788e98}.key span:nth-child(4){--color:#f8a97e}
 .hex{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:13px 0}
 .hex span{background:var(--cell);text-align:center;border-radius:5px;padding:6px 0;font:600 15px ui-monospace,monospace}
-.hex .hit{color:#102b36;background:#fff0a2}
+.hex .hit{color:var(--ochre);background:var(--chosen-bg);border-bottom:2px solid var(--chosen-line)}
 #pair{display:flex;gap:12px;align-items:center;font-size:14px}
 #pair i{display:inline-block;vertical-align:middle;width:27px;height:27px;border-radius:6px;margin-right:5px}
-#expression{padding:12px;background:#eaf6f2;border-radius:8px;margin:12px 0;color:#175a52;font-size:15px}
+#expression{padding:12px;background:var(--note);border-radius:8px;margin:12px 0;color:var(--active-ink);font-size:15px}
 #channels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
 #channels div{background:#f3f6f7;border-radius:5px;padding:9px;font-size:13px}
 #channels b{display:block;font-size:15px}
@@ -143,7 +143,7 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 .lab[data-phase="5"].running #channels div:nth-child(2){animation-delay:.4s}
 .lab[data-phase="5"].running #channels div:nth-child(3){animation-delay:.8s}
 .lab[data-phase="5"].running #channels div:nth-child(4){animation-delay:1.2s}
-#errors{font-size:13px;margin:10px 0}
+#errors{margin:10px 0}
 @media(max-width:380px){.lab h3{font-size:16px}#channels b{font-size:13px}}
  .binary .brief{margin:6px 0 14px}
 .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ochre)}
@@ -154,13 +154,12 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 .hex span{position:relative}
 .hex span:after{content:attr(data-byte);position:absolute;left:0;right:0;top:100%;color:var(--muted);font-size:11px;line-height:20px}
 .hex .focusByte{box-shadow:inset 0 0 0 2px #c7a6ff}
-.binary .bytehint{font-size:12px}
 .parts{display:grid;grid-template-columns:1fr 1fr;gap:26px;border-top:1px solid var(--line);margin-top:18px;padding:18px 0}
 .parts h3 small{color:var(--violet);margin-left:8px;font-weight:500}
 .parts section+section h3 small{color:var(--ochre)}
 #fields,#weightRows{margin:13px 0;display:grid;gap:6px}
 #fields button{color:var(--ink);text-align:left;background:white;border:1px solid var(--line);padding:8px 12px;line-height:1.6}
-#fields button[aria-pressed=true]{border-color:#ccafff;background:#f0eaf6}
+#fields button[aria-pressed=true]{border-color:var(--violet);background:#f0eaf6}
 #fields b{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;color:var(--violet)}
 #fields code{margin:0;font-size:14px}
 #fieldNote{color:var(--violet)}
@@ -171,7 +170,7 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 #weightRows button{padding:6px 1px;line-height:1.4;font-size:13px}
 #weightRows button b{display:block;font:600 16px ui-monospace,monospace}
 #weightRows button:hover,.trace button:hover{border-color:var(--ochre)}
-#weightRows button[aria-pressed=true],#lookup .on,#byteBits .on{background:#fff0a2;color:#152e39}
+#weightRows button[aria-pressed=true],#lookup .on,#byteBits .on{background:var(--chosen-bg);color:var(--ochre);box-shadow:inset 0 0 0 1px var(--chosen-line)}
 #lookup{display:flex;gap:5px;flex-wrap:wrap;font-size:13px}
 #lookup span{flex:1;text-align:center;padding:5px 0;border-radius:6px;white-space:nowrap}
 .trace{border-top:1px solid var(--line);padding-top:16px}
@@ -185,23 +184,21 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 @media(max-width:840px){.parts{grid-template-columns:1fr;gap:18px}.hex{grid-template-columns:repeat(8,1fr);row-gap:24px}}
 @media(max-width:480px){#byteBits{gap:3px}#byteBits div{font-size:11px;padding:5px 0}#weightRows>div{grid-template-columns:59px repeat(4,1fr);gap:3px}#fields button{padding:7px}#lookup{font-size:12px}.axis{font-size:11px}.parts h3 small{font-size:12px}.binary .row{gap:5px}#mixTrace{gap:6px;font-size:13px}}
 #endpoints{margin-top:26px;padding:24px 28px;scroll-margin-top:12px}
-#endpoints h2{font-size:25px;margin:12px 0 6px}
+#endpoints h2{font-size:24px;margin:12px 0 6px}
 #endpoints h3{font-size:18px;margin:0}
-#endpoints p,#endpoints a{font-size:14px;color:var(--muted);margin:6px 0 10px}
-#endpoints a{color:var(--accent)}
+#endpoints p{margin:6px 0 10px}
 #epColors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 #epColors>div{display:flex;align-items:center;gap:7px;border:1px solid #dae5e4;border-radius:12px;padding:10px}
 #epColors i{width:40px;height:44px;flex-shrink:0;border-radius:7px}
 #epColors b{font-size:14px;white-space:nowrap}
-#epColors button,#epOrder button{flex:1;padding:6px 0;line-height:1.5;border:1px solid transparent;background:#eff4f3;font-size:14px}
+#epColors button,#epOrder button{flex:1;padding:6px 0;line-height:1.5;border:1px solid transparent;background:var(--paper);font-size:14px}
 #epColors button strong,#epOrder button strong{display:block;font:600 17px/1.5 ui-monospace,monospace}
 #epOrder{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0 16px}
 #epOrder button{border-top:4px solid var(--t);font-size:12px}
 #epOrder button span{display:block;font:13px/1.7 ui-monospace,monospace}
-#epColors button[aria-pressed=true],#epOrder button[aria-pressed=true]{background:#d7f7ee;color:#104b45;box-shadow:inset 0 0 0 2px #007567}
-#epColors button:hover,#epOrder button:hover{border-color:#007567}
-#epPanel{border-radius:14px;padding:18px 22px;margin-bottom:14px}
-#epPanel p,#epCount{color:var(--muted);font-size:14px}
+#epColors button:hover,#epOrder button:hover{border-color:var(--action)}
+#epPanel{border-radius:9px;padding:16px 18px;margin-bottom:14px}
+#epCount{color:var(--muted);font-size:14px}
 #epBytes>div,.epJoinRow{display:grid;grid-template-columns:128px repeat(8,minmax(0,1fr));gap:5px;align-items:center;text-align:center;margin:6px 0}
 #epBytes b,.epJoinRow b{text-align:left;font-size:14px;font-weight:500}
 #epBytes b span,.epJoinRow b span{font:600 17px/1.5 ui-monospace,monospace;display:block}
@@ -212,8 +209,8 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 #epPanel .hi,.epLegend span:last-child:before{color:#46320f;background:#ffce83}
 .epLegend{display:flex;gap:5px 18px;flex-wrap:wrap;font-size:13px;margin:14px 0}
 .epLegend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-#epJoin{border-top:1px solid #3d5e6b;padding-top:8px}
-#epPanel #epNote{color:var(--ink);margin:12px 0 0}
+#epJoin{border-top:1px solid var(--control);padding-top:8px}
+#epPanel #epNote{margin:12px 0 0}
 #epPanel .epJoinRow .epBit{position:relative;z-index:2}
 #bitbar .epMarked{background:#95ffeb;opacity:1;border-bottom:5px solid #16b994}
 #hex .epMarked{box-shadow:inset 0 -4px #79e1ca}
@@ -223,17 +220,18 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 #fit{margin-top:26px;padding:24px 28px;scroll-margin-top:12px}
 #fit h2{font-size:24px;margin:12px 0 6px}
 #fit h3{font-size:18px;margin:0}
-#fit p,#fit a,#fit small{font-size:14px;color:var(--muted);margin:6px 0}
-#fit a,#fit summary{color:var(--cool);font-size:14px}
+#fit p,#fit small{margin:6px 0}
+#fit small{font-size:14px;color:var(--muted)}
+#fit summary{color:var(--cool);font-size:14px}
 #fitSteps,#fitErrors,#fitModel,#fitCodes{display:grid;gap:6px}
 #fitSteps{grid-template-columns:repeat(6,1fr);margin:16px 0 10px}
 #fitSteps button{padding:8px 0}
-.fitLesson{background:#f8f5ec;padding:13px 18px;border-left:4px solid var(--cool);min-height:105px}
+.fitLesson{padding:13px 18px;min-height:105px}
 .fitMain{display:grid;grid-template-columns:214px 1fr;align-items:center;gap:24px;margin:18px 0}
 .fitSource{text-align:center;font-size:14px}
 #fitPixels{margin:10px auto}
 #fitPixels [aria-pressed=true]:after{display:none}
-#fitPixels [aria-pressed=true]{outline-color:#c44e1b;outline-width:3px}
+#fitPixels [aria-pressed=true]{outline-color:var(--warm);outline-width:3px}
 #fitPoint{font-size:13px;font-variant-numeric:tabular-nums}
 .fitView{border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0}
 #fitPlot{width:100%;display:block;overflow:visible;max-height:258px}
@@ -250,8 +248,7 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 .fitCalc{border-radius:13px;padding:18px 22px}
 #fitResult{margin-top:10px;font-size:15px;color:var(--muted)}
 #fitResult b,#fitCalc b{color:var(--cool)}
-#fit .fitCalc p{color:var(--muted)}
-#fitSweep{background:white;color:var(--ink);border-color:var(--line)}
+
 .fitRail{height:14px;background:linear-gradient(to right,#104470,#d0e4b0);border-radius:12px;margin:48px 16px 42px;position:relative}
 #fitStops span,#fitNeedle{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:13px}
 #fitStops span{top:20px;color:var(--muted)}
@@ -261,43 +258,41 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 #fitNeedle{top:-35px;color:var(--ink);background:white;border-radius:5px;padding:1px 6px;transition:left .55s;font-weight:600}
 #fitNeedle:after{content:"";position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top-color:var(--ink)}
 #fitErrors{grid-template-columns:repeat(4,1fr)}
-#fitErrors>div{padding:10px;background:var(--cell);border-radius:8px;font-size:13px;border:1px solid transparent}
-#fitErrors .best{border-color:#ffd285;color:var(--ochre)}
+#fitErrors>div{padding:10px;background:var(--bg);border-radius:8px;font-size:13px;border:1px solid var(--line)}
 #fitErrors strong{display:block;font-size:16px;margin-top:4px}
 #fitErrors span{font:13px/1.8 ui-monospace,monospace;display:block}
 #fitCodes{grid-template-columns:repeat(16,1fr);gap:4px;margin-top:12px}
 #fitCodes button{padding:5px 0;background:var(--cell);color:var(--ink);border:0;border-radius:4px;font:14px/1.6 ui-monospace,monospace}
 #fitCodes button span{display:block;font-size:11px;color:var(--muted)}
-#fitCodes [aria-pressed=true],#fitCodes [aria-pressed=true] span{background:#ffdc98;color:var(--ink)}
 #fit details{padding:15px 0 6px}
 #fit summary{cursor:pointer;font-weight:600}
 #fitFormula{overflow-wrap:anywhere}
-#fit .fitScope{font-size:13px}
 @media(max-width:820px){.fitMain{grid-template-columns:1fr;gap:10px}.fitSource{display:grid;grid-template-columns:1fr 1fr;align-items:center}.fitSource b{align-self:end}#fitPixels{grid-column:2;grid-row:1/3;width:100%;max-width:158px}#fitPoint{align-self:start;margin-top:10px}#fitCodes{grid-template-columns:repeat(8,1fr)}#fitSteps{grid-template-columns:repeat(3,1fr)}#fitErrors{grid-template-columns:1fr 1fr}}
 @media(max-width:610px){#fit{padding:14px}#fit h2{font-size:21px}#fitSteps button{font-size:13px}#fitModel{grid-template-columns:1fr}#fitModel>div{padding:6px}#fitModel span{display:inline;margin-left:6px}.fitView,.fitCalc{padding:10px}.fitLesson{min-height:150px;padding:10px}.fitView .row{gap:0}#fit .fitView small{font-size:12px}#fitPlot text{font-size:20px}#fitPlot .fitDot text{font-size:16px}#fitErrors>div{padding:6px}#fitErrors span{font-size:11px}#fitCodes{gap:3px}#fitPixels button{font-size:11px}#fit h3{font-size:16px}.fitRail{margin-left:20px;margin-right:20px}}
 #block-mode{padding:24px 28px;margin-top:26px;scroll-margin-top:12px;--ctrl:#bda6f6;--ep:#56cbb5;--pad:#ced8da;--sel:#6e9fed;--wt:#f19a65}
 #block-mode h2{font-size:24px;margin:12px 0 6px}
 #block-mode h3{font-size:18px;margin:0}
-#block-mode p,#block-mode summary,#block-mode small{font-size:14px;line-height:1.65;margin:6px 0;color:var(--muted)}
+#block-mode p,#block-mode summary,#block-mode small{margin:6px 0}
+#block-mode summary,#block-mode small{font-size:14px;line-height:1.65;color:var(--muted)}
 #block-mode summary{color:var(--cool);cursor:pointer;font-weight:600}
 #block-mode details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 #modeInputs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
 #modeInputs label{font-size:13px;color:var(--muted)}
 #modeInputs select{display:block;width:100%;margin-top:4px;font-weight:600;color:var(--ink)}
-#modeInputs select:disabled{opacity:.45;cursor:default}
-#modeStory{font-size:15px;padding:12px 15px;margin:12px 0}
+#modeInputs select:disabled{color:var(--muted);opacity:1}
+#modeStory{padding:12px 15px;margin:12px 0}
 .modeBoard{padding:18px 20px;border-radius:14px}
-#block-mode .modeBoard p,#block-mode .modeBoard small{color:var(--muted);font-size:13px}
+#block-mode .modeBoard small{color:var(--muted);font-size:13px}
 #modeBits{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin:12px 0}
 #modeBits button{padding:6px 0;border-radius:6px;color:#182e38;border:0;background:var(--shade);font:13px/1.4 ui-monospace,monospace}
 #modeBits b{display:block;font-size:24px}
-#modeBits [aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+#modeBits [aria-pressed=true]{outline:2px solid var(--warm);outline-offset:1px}
 #modeBits .flip b{animation:bitFlip .55s}
 @keyframes bitFlip{from{transform:rotateX(100deg);opacity:.1}}
 #modeHelp{font-size:14px;color:var(--ochre);min-height:44px}
 .modeExplain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
 .modeExplain>div{background:white;border-radius:10px;padding:12px}
-.modeExplain h4{font-size:14px;margin:0 0 8px;color:var(--cool)}
+.modeExplain h4{font-size:1em;line-height:1.5;margin:0 0 8px;color:var(--cool)}
 .modeExplain div:nth-child(2) h4{color:var(--ochre)}
 .modeExplain div:nth-child(3) h4{color:var(--violet)}
 #modeMesh{display:flex;justify-content:center;gap:10px}
@@ -316,13 +311,13 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 #modeBar.invalid{background:repeating-linear-gradient(120deg,#eee 0 6px,#f8f8f8 6px 12px)}
 #modeLegend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:13px}
 #modeLegend span:before{content:"";display:inline-block;width:11px;height:11px;background:var(--c);margin-right:4px;border-radius:2px}
-#modeBudget{background:#f1f6f5;padding:12px 14px;font-size:14px;margin-top:12px;border-radius:5px}
+#modeBudget{background:var(--note);padding:12px 14px;font-size:14px;margin-top:12px;border-radius:5px}
 #modeBudget strong{color:var(--cool)}
 #modeCompare>div,#modeCompare button{width:100%;padding:7px 9px;display:grid;grid-template-columns:58px 1fr 62px 62px 60px 84px;gap:6px;align-items:center;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
 #modeCompare>div{color:var(--muted)}
 #modeCompare button{border:1px solid transparent;border-radius:7px}
-#modeCompare button:nth-child(even){background:#f5f8f8}
-#modeCompare button[aria-pressed=true],#modeCompare button:hover{border-color:var(--cool);background:#e7f7f3}
+#modeCompare button:nth-child(even){background:var(--paper)}
+#modeCompare button[aria-pressed=true],#modeCompare button:hover{border-color:var(--cool);background:var(--active-bg)}
 #modeCompare button.bad{color:#925334}
 .miniBudget{height:16px}
 #modeCompare .why{font-size:12px;text-align:left}
@@ -332,37 +327,26 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 #modeTable span{color:var(--ochre)}
 #modeTable button{font-size:13px;padding:4px 0;border:1px solid transparent;background:var(--cell);color:var(--ink);border-radius:5px}
 #modeTable button:hover{border-color:#f7c48a}
-#modeTable button[aria-pressed=true]{background:#ffca96;color:#163141;font-weight:700}
+#modeTable button[aria-pressed=true]{font-weight:700}
 @media(max-width:520px){#modeTable,#modeTable button{font-size:11px}#modeTable{gap:2px}}
 h1{font-size:clamp(30px,4.3vw,52px);font-weight:780;letter-spacing:-.035em}
-h1 em{font-style:normal;color:#007567;white-space:nowrap}
+h1 em{font-style:normal;color:var(--cool);white-space:nowrap}
 .intro b{color:var(--ink);white-space:nowrap}
-#exact{font-size:13px;color:var(--muted);margin:10px 4px}
+#exact{margin:10px 4px}
 #history{padding:25px 28px;margin-top:24px;scroll-margin-top:12px}
 #history h2{margin:9px 0;font-size:24px}
 #history h3{font-size:18px;margin:18px 0 8px}
-#history p{color:var(--muted);margin:8px 0;font-size:15px;line-height:1.8}
+#history p{margin:.85em 0}
 #history p b{color:var(--ink)}
 .origins,.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
 .origins>div{border-top:3px solid #80c8b7;padding-top:12px}
 .origins b,.rates b{color:var(--cool)}
-#history .origins p{font-size:14px}
 .rates{grid-template-columns:repeat(4,1fr);gap:8px}
-.rates span{padding:10px;background:#f8f5ec;text-align:center;border-radius:5px;font-size:14px}
+.rates span{padding:10px;background:var(--paper);text-align:center;border-radius:5px;font-size:14px}
 .rates b{display:block;font-size:18px}
 @media(max-width:740px){.origins{grid-template-columns:1fr;gap:8px}.rates{grid-template-columns:1fr 1fr}#history{padding:16px}#history h2{font-size:20px}}
 main>h1{margin-top:0}
-nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
-.toc h2{font-size:17px;margin-bottom:4px}
-.toc ol{margin:0;padding-left:1.7em}
-.toc li{padding-left:4px}
-.toc li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
-.toc a{display:inline-block;padding:3px 0;text-underline-offset:4px;text-decoration-color:var(--accent)}
-.toc a:hover,.toc a:focus-visible{text-decoration-color:currentColor;color:#004d45}
-@media(max-width:690px){.toc a{padding:7px 0}}
 #intro{scroll-margin-top:12px}
-.intro, #fit>p, .lab>p, #endpoints>p, #block-mode>p {color:#36454e}
-#fitErrors>div {background:#fff;border-color:var(--line)}
 #fitErrors .best, #fitCodes [aria-pressed=true], #modeTable button[aria-pressed=true] {
   background:var(--chosen-bg);color:var(--ochre);border-color:var(--chosen-line);
   box-shadow:inset 0 0 0 1px var(--chosen-line);
@@ -372,8 +356,45 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 #epColors button[aria-pressed=true],#epOrder button[aria-pressed=true]{
   background:var(--active-bg);color:var(--active-ink);box-shadow:inset 0 0 0 2px var(--action);
 }
-#fields button[aria-pressed=true]{border-color:var(--violet)}
-#fitPixels [aria-pressed=true]{outline-color:var(--accent)}
+.card h2 { text-wrap: pretty; }
+#fit .fitLesson p, .lesson p { margin: 5px 0 0; }
+#modeCompare button[aria-pressed=true] { box-shadow: inset 3px 0 var(--action); }
+.pixels button:focus-visible, #fitPixels button:focus-visible, #modeBits button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  box-shadow: inset 0 0 0 2px white;
+  z-index: 2;
+}
+@media (max-width: 690px) {
+  .controls { justify-content: center; width: 100%; }
+  #steps button { flex: 1; }
+  .kicker { font-size: 13px; }
+  .unit b, .unit span, .unit.released:after { font-size: 12px; }
+  .unit.released:after { background: var(--tint); }
+  #equation { letter-spacing: 0; }
+}
+.bit-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-block: 12px;
+}
+.bit-controls button, #modeTable button, #modeCompare button { min-height: 44px; }
+#bitValue { font: 600 18px var(--mono); min-width: 8em; text-align: center; }
+#modeBits [aria-current=true] { box-shadow: inset 0 -5px var(--warm); }
+@media (max-width: 480px) {
+  .bit-controls { gap: 4px; justify-content: space-between; }
+  .bit-controls button { font-size: 13px; padding-inline: 5px; }
+  #bitValue { min-width: 0; font-size: 15px; }
+}
+@media (max-width: 330px) {
+  .bit-controls { display: grid; grid-template-columns: 1fr 1fr; }
+  #bitValue { grid-row: 1; grid-column: 1/-1; }
+  .controls { gap: 4px; }
+  .controls button { padding-inline: 5px; }
+  .controls .lab-primary { min-width: 72px; }
+}
 </style>
 <link rel="stylesheet" href="/css/palette.css">
 <link rel="stylesheet" href="/css/lab.css">
@@ -396,7 +417,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 <div class="kicker">纹理内存对比</div>
 <p class="intro">以 4×4 个像素为例，RGBA8 需要 <b>64 字节</b>，ASTC 只用 <b>16 字节</b>。省下的 48 字节，正好占原来的 75%。</p>
 <article class="card" id="demo" aria-label="纹理加载分步动画">
-<nav aria-label="播放控制"><div class="lab-steps" id="steps"></div><div class="controls"><button id="prev" aria-label="上一步">←</button><button class="lab-primary" id="play">播放</button><button id="next" aria-label="下一步">→</button><button id="reset">重播</button></div></nav>
+<nav aria-label="播放控制"><div class="lab-steps" id="steps"></div><div class="controls"><button id="prev" aria-label="上一步">←</button><button class="lab-primary" id="play">播放</button><button id="next" aria-label="下一步">→</button><button id="reset">回到开头</button></div></nav>
 <div class="track"><div id="progress"></div></div>
 <div class="explain" aria-live="polite"><h2 id="heading"></h2><p id="caption"></p></div>
 <div class="board">
@@ -435,7 +456,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 </section>
 <section class="card" id="fit" aria-labelledby="fitTitle">
 <div class="row"><div class="kicker">编码放大镜　/　16 个像素 → 两个端点 + 16 个编号</div>
-<div class="controls"><button id="fitPrev" aria-label="编码上一步">←</button><button class="lab-primary" id="fitPlay">▶ 播放</button><button id="fitNext" aria-label="编码下一步">→</button><button id="fitReset">重播</button></div></div>
+<div class="controls"><button id="fitPrev" aria-label="编码上一步">←</button><button class="lab-primary" id="fitPlay">▶ 播放</button><button id="fitNext" aria-label="编码下一步">→</button><button id="fitReset">回到开头</button></div></div>
 <h2 id="fitTitle">颜色端点从哪里来？每个像素该分到多少权重？</h2>
 <p>把每种颜色想成空间里的一个点。编码器先找一条能代表整组颜色的渐变线，再用每个点沿线的位置表示颜色。本例所有像素的 Alpha 都是 255，只需要拟合 RGB。</p>
 <div class="lab-steps" id="fitSteps" role="group" aria-label="编码演示步骤"></div>
@@ -466,7 +487,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 </section>
 <section class="card lab" id="block-lab" aria-labelledby="lab-title">
 <div class="labtop">
-<div class="row"><div class="kicker">放大一个 4 × 4 块</div><div class="controls"><button id="labPrev" aria-label="块动画上一步">←</button><button class="lab-primary" id="labPlay">▶ 播放</button><button id="labNext" aria-label="块动画下一步">→</button><button id="labReset">重播</button></div></div>
+<div class="row"><div class="kicker">放大一个 4 × 4 块</div><div class="controls"><button id="labPrev" aria-label="块动画上一步">←</button><button class="lab-primary" id="labPlay">▶ 播放</button><button id="labNext" aria-label="块动画下一步">→</button><button id="labReset">回到开头</button></div></div>
 <h2 id="lab-title">64 字节如何装进 16 字节？</h2>
 <p>这里选用一种真实的 ASTC 模式，让 16 个像素共用两种代表色。每个像素只记录一个小编号，表示它更接近哪一种颜色。点击任一格，跟踪它从编码到采样的过程。</p>
 <div class="lab-steps" id="labSteps" role="group" aria-label="块编码与解码步骤"></div>
@@ -490,14 +511,14 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 <p class="brief">先读紫色的规则，确定绿色的两种颜色和橙色的混合比例该怎么用。规则对整个块生效，比例则随像素变化。</p>
 <div class="axis"><span>位 0　控制信息 →</span><span>← 权重从位 127 开始</span></div>
 <div id="bitbar" aria-label="控制信息17位、端点64位、未用15位、权重32位"></div>
-<div class="key"><span>控制信息 · 位 0–16</span><span><a style="color:var(--cool)" href="#endpoints">颜色端点 · 位 17–80 ↓</a></span><span>未用 · 位 81–95</span><span>权重编号 · 位 96–127</span></div>
+<div class="key"><span>控制信息 · 位 0–16</span><span><a href="#endpoints">颜色端点 · 位 17–80 ↓</a></span><span>未用 · 位 81–95</span><span>权重编号 · 位 96–127</span></div>
 <div class="hex" id="hex"></div>
 <p class="bytehint">上图每小格是 1 位，下方编号 1～16 对应文件里的 16 个字节，每个字节用两位十六进制表示。字段可以跨字节。绿色下划线标出下方端点动画所选的通道。</p>
 <div class="parts">
 <section><h3>控制信息 <small>17 位 · 全块共用</small></h3>
 <p>点击字段，查看它占用的位和字节。字段值按通常的二进制写法显示，高位在左。</p>
 <div id="fields"></div>
-<p id="fieldNote" aria-live="polite"></p><a style="color:var(--violet)" href="#block-mode">拆解 Block Mode 的 11 位，切换权重档位 ↓</a></section>
+<p id="fieldNote" aria-live="polite"></p><a href="#block-mode">拆解 Block Mode 的 11 位，切换权重档位 ↓</a></section>
 <section><h3>权重区 <small>32 位 · 每格 2 位</small></h3>
 <p>按原图的行列点选像素。每行 4 个编号，正好占 1 字节。格内显示解码后的编号和权重。</p>
 <div id="weightRows"></div>
@@ -523,7 +544,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 </section>
 <section id="endpoints" class="card">
 <div class="row"><div class="kicker">颜色端点 · 位 17～80</div>
-<div class="controls"><button id="epPrev" aria-label="上一个颜色通道">←</button><button class="lab-primary" id="epPlay">▶ 播放</button><button id="epNext" aria-label="下一个颜色通道">→</button><button id="epReplay">重播</button></div></div>
+<div class="controls"><button id="epPrev" aria-label="上一个颜色通道">←</button><button class="lab-primary" id="epPlay">▶ 播放</button><button id="epNext" aria-label="下一个颜色通道">→</button><button id="epReplay">回到开头</button></div></div>
 <h2>64 位如何存下两种 RGBA 颜色？</h2>
 <p>本例的两个端点各有红、绿、蓝、Alpha 四个通道。每个通道占 8 位，所以共用 2 × 4 × 8 = 64 位。下标 ₀ 代表端点 A，₁ 代表端点 B，通道名 A 代表 Alpha。</p>
 <div id="epColors"></div>
@@ -557,6 +578,11 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 <div class="modeBoard lab-panel">
 <div class="row"><h3 id="modeHex"></h3><small>从高位 b10 到低位 b0 · 点击位格查看含义</small></div>
 <div id="modeBits"></div>
+<div class="bit-controls">
+  <button id="bitPrev">← 上一位</button>
+  <output id="bitValue" aria-live="polite"></output>
+  <button id="bitNext">下一位 →</button>
+</div>
 <div id="modeHelp"></div>
 <div id="modeTable" aria-label="按 R 和 H 选择量化档位"></div>
 <div class="modeExplain">
@@ -654,7 +680,7 @@ if(on)frame=requestAnimationFrame(tick)
 function jump(i,run=false){index=(i+4)%4;elapsed=0;draw();setPlay(run)}
 $('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1)
 $('play').onclick=()=>elapsed===duration?jump(0,true):setPlay(!playing)
-$('reset').onclick=()=>jump(0,true)
+$('reset').onclick=()=>jump(0)
 const mib=x=>Number((x/1048576).toFixed(3))+' MiB'
 function update(){
 let n=Number($('size').value),a=0,b=0,levels=0
@@ -677,7 +703,7 @@ if(mode===2)s+='<rect x="26" y="26" width="24" height="24" rx="3" stroke="#152e3
 return svg('0 0 101 101',s)
 }
 $('zoom').innerHTML=['原始像素|16 × 4 B','压缩数据|共 16 B','采样示意|按需取色'].map((s,i)=>'<div>'+block(i)+'<b>'+s.split('|')[0]+'</b>'+s.split('|')[1]+'</div>').join('<div class="mini">→</div>')
-update();jump(0,!matchMedia('(prefers-reduced-motion: reduce)').matches)
+update();jump(0)
 ;
 ;(()=>{
 const lab=$('block-lab'),weights=[0,21,43,64]
@@ -722,11 +748,11 @@ const steps=[
 ['读权重','GPU 先定位块，再读取像素编号','按纹理坐标找到 4×4 块和块内位置。读取模式和端点后，从权重区取出对应的 2 位编号，查表得到 0、21、43 或 64。黄色标出这两位及所在字节。'],
 ['还原','用同一个权重混合四个通道','权重越大，颜色越接近 B。下方展开了选中像素的四个通道。为比较误差，这里展示整块的还原结果，采样时无需保存完整的解压纹理。']
 ]
-let picked=5,phase=0,playing=false,timer,seen=false
+let picked=5,phase=0,playing=false,timer
 const groups=['sourceGrid','weightGrid','destGrid']
 const grids=groups.map((id,g)=>original.map((p,i)=>{
 const btn=document.createElement('button'),c=g?restored[i]:p
-btn.style.setProperty('--swatch',rgb(c));btn.style.setProperty('--fg',c[1]<130?'white':'#152e39')
+btn.style.setProperty('--swatch',rgb(c));btn.style.setProperty('--fg',labelColor(c))
 btn.style.setProperty('--delay',i*85+'ms')
 btn.textContent=g===1?bits(codes[i]):''
 btn.title='第 '+(1+(i>>2))+' 行，第 '+(1+i%4)+' 列 · '+(g===1?'编号 '+bits(codes[i]):'RGBA '+c.join(', '))
@@ -808,7 +834,7 @@ const q=readCode(picked),w=weights[q],p=original[picked],c=restored[picked],pos=
 lab.dataset.phase=phase;lab.classList.toggle('running',playing)
 tabs.forEach((t,i)=>i===phase?t.setAttribute('aria-current','step'):t.removeAttribute('aria-current'))
 $('labHeading').textContent=steps[phase][1];$('labText').textContent=steps[phase][2]
-$('labPlay').textContent=playing?'Ⅱ 暂停':'▶ 播放'
+$('labPlay').textContent=playing?'Ⅱ 暂停':phase===5?'↻ 重播':'▶ 播放'
 grids.forEach((grid,g)=>grid.forEach((e,i)=>{
 e.setAttribute('aria-pressed',i===picked)
 e.classList.toggle('fly',phase===[0,2,5][g]||(phase===4&&g===2&&i===picked))
@@ -826,18 +852,14 @@ $('channels').innerHTML=['R 红','G 绿','B 蓝','A 透明度'].map((k,i)=>'<div
 $('loss').textContent='还原值减去原值为 ('+c.map((v,i)=>v-p[i]).join(', ')+')。'+(distance(p,c)?'多个原色共用同一档，省下了空间，也丢失了部分色彩细节。':'这个像素刚好可以精确表示。选择其他像素看看量化误差。')+' 通道结果按下方整数规则计算。'
 }
 function go(n,run){
-seen=true;clearTimeout(timer);phase=(n+6)%6;playing=run;render()
+clearTimeout(timer);phase=(n+6)%6;playing=run;render()
 if(run)timer=setTimeout(()=>{if(phase===5){playing=false;render()}else go(phase+1,true)},6500)
 }
 $('labPrev').onclick=()=>go(phase-1,false)
 $('labNext').onclick=()=>go(phase+1,false)
 $('labPlay').onclick=()=>go(!playing&&phase===5?0:phase,!playing)
-$('labReset').onclick=()=>go(0,true)
+$('labReset').onclick=()=>go(0,false)
 render()
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-const io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!seen){go(0,true);io.disconnect()}},{threshold:.6})
-io.observe($('labSteps'))
-}
 const fitSteps=[
  ['求平均色','把 16 个像素看成 16 个颜色点','分别对 16 个 R、G、B 求平均，得到色群的中心 M。圆点的颜色与原图一致，编号保留了它在原图中的位置。'],
  ['找方向','找出颜色变化最明显的方向','分别挑出 R、G、B 高于各自平均值的像素。对每组，把像素相对中心的 RGB 偏移向量加起来，选最长的向量作为方向。本例三组恰好相同。'],
@@ -846,7 +868,7 @@ const fitSteps=[
  ['量化','用 2 位编号代替连续权重','本例只能选 00、01、10、11，分别对应 0、21、43、64。用取整后的 A、B 解码四种候选颜色，再比较它们与原色的 RGB 误差平方和，选误差最小的一档。'],
  ['逐格编码','多个原色可以共用一个编号','每列圆点使用同一档权重。16 个像素各用 2 位，总共占 32 位。切换下方像素查看误差，或者逐个播放整块的选择过程。']
 ]
-let fi=5,fs=0,autoFit=false,sweep=false,fitTimer,fitSeen=false
+let fi=5,fs=0,autoFit=false,sweep=false,fitTimer
 const num=(v,d=2)=>Number(v.toFixed(d))
 const vec=(p,d=2)=>'('+p.map(v=>num(v,d)).join(', ')+')'
 const swatch=c=>'<i style="background:'+rgb(c.map(Math.round))+'"></i>'
@@ -884,7 +906,7 @@ function renderFit(){
  const errors=palette.map(c=>distance(original[fi],c)),x=fx(t),snap=fx(w/64)
  const projections=fs>=2,quant=fs>=4
  fTabs.forEach((el,i)=>i===fs?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'))
- $('fitPlay').textContent=autoFit?'Ⅱ 暂停':'▶ 播放'
+ $('fitPlay').textContent=autoFit?'Ⅱ 暂停':fs===5?'↻ 重播':'▶ 播放'
  $('fitSweep').textContent=sweep?'Ⅱ 暂停逐格':'逐个演算 16 格'
  $('fitH').textContent=fitSteps[fs][1];$('fitP').textContent=fitSteps[fs][2]
  $('fitPoint').innerHTML=swatch(p)+'#'+(fi+1)+' RGB '+vec(p)
@@ -935,26 +957,22 @@ function renderFit(){
  $('fitFormula').innerHTML='<p>① 平均色 M = Σ RGB ÷ 16 = '+vec(mean,4)+'。像素 P = '+vec(p)+'，相对中心的偏移 P − M = '+vec(offsets[fi],4)+'。</p><p>② 按 R、G、B 分别大于各自均值分组，同一个点可进入多组。三组偏移之和分别为 '+directions.map(d=>vec(d)).join('、')+'。取最长向量，除以其长度，得到单位方向 d ≈ '+vec(unit,5)+'。</p><p>③ 投影坐标 s = (P − M) · d ≈ '+num(positions[fi],4)+'。16 个 s 中最小为 '+num(minPos,4)+'，最大为 '+num(maxPos,4)+'。初始端点分别是 M + sₘᵢₙ × d 和 M + sₘₐₓ × d，取整后得到图中的两个 RGB 值。</p><p>④ 连续权重 t = (s − sₘᵢₙ) ÷ (sₘₐₓ − sₘᵢₙ) ≈ '+num(t,5)+'。用未取整的投影位置求 t，再以取整后的端点比较各档的实际还原色。每档误差为 (R − R′)² + (G − G′)² + (B − B′)²。Alpha 恒定，误差为 0。</p>'
 }
 function fitGo(stage,run,scan=false){
- clearTimeout(fitTimer);fitSeen=true;fs=(stage+6)%6;autoFit=run;sweep=scan;renderFit()
+ clearTimeout(fitTimer);fs=(stage+6)%6;autoFit=run;sweep=scan;renderFit()
  if(scan)fitTimer=setTimeout(()=>{if(fi<15){fi++;fitGo(5,false,true)}else fitGo(5,false)},1500)
  else if(run)fitTimer=setTimeout(()=>{if(fs===5)fitGo(5,false);else fitGo(fs+1,true)},6200)
 }
 $('fitPrev').onclick=()=>fitGo(fs-1,false)
 $('fitNext').onclick=()=>fitGo(fs+1,false)
 $('fitPlay').onclick=()=>fitGo(fs===5&&!autoFit?0:fs,!autoFit)
-$('fitReset').onclick=()=>{fi=5;fitGo(0,true)}
+$('fitReset').onclick=()=>{fi=5;fitGo(0,false)}
 $('fitSweep').onclick=()=>{if(!sweep)fi=0;fitGo(5,false,!sweep)}
 renderFit()
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
- const watch=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!fitSeen){fitGo(0,true);watch.disconnect()}},{threshold:.65})
- watch.observe($('fitSteps'))
-}
 const epNames=['红','绿','蓝','Alpha'],epChannels=['R','G','B','A']
 const epData=Array.from({length:8},(_,i)=>{
  const start=17+i*8,channel=i>>1,which=i%2,value=get(start,8)
  return {start,channel,which,value,name:epChannels[channel]+(which?'₁':'₀'),binary:value.toString(2).padStart(8,'0')}
 })
-let epIndex=1,epRun=false,epTimer,epSeen=false
+let epIndex=1,epRun=false,epTimer
 const epOptions=[[],[]],epOrder=[]
 function epButton(i,content,parent){
  const button=document.createElement('button')
@@ -977,7 +995,7 @@ function epShow(index,run,animate=true){
  clearTimeout(epTimer)
  epIndex=(index+8)%8;epRun=run
  const {start,name,channel,which,value,binary}=epData[epIndex],j=start>>3
- $('epPlay').textContent=run?'Ⅱ 暂停':'▶ 播放'
+ $('epPlay').textContent=run?'Ⅱ 暂停':epIndex===7?'↻ 重播':'▶ 播放'
  epOrder.forEach((btn,i)=>{
   btn.setAttribute('aria-pressed',i===epIndex)
   epOptions[i%2][i>>1].setAttribute('aria-pressed',i===epIndex)
@@ -1002,20 +1020,13 @@ function epShow(index,run,animate=true){
    dest.animate([{transform:'translate('+(src.x-end.x)+'px,'+(src.y-end.y)+'px)',opacity:0},{opacity:1,offset:.15},{transform:'translate(0,0)',opacity:1}],{duration:720,delay:i?100+i*75:900,easing:'ease-in-out',fill:'backwards'})
   })
  }
- if(run)epTimer=setTimeout(()=>{if(epIndex===7){epRun=false;$('epPlay').textContent='▶ 播放'}else epShow(epIndex+1,true)},3600)
+ if(run)epTimer=setTimeout(()=>{if(epIndex===7){epRun=false;$('epPlay').textContent='↻ 重播'}else epShow(epIndex+1,true)},3600)
 }
 $('epPlay').onclick=()=>epShow(!epRun&&epIndex===7?0:epIndex,!epRun,!epRun)
 $('epPrev').onclick=()=>epShow(epIndex-1,false)
 $('epNext').onclick=()=>epShow(epIndex+1,false)
-$('epReplay').onclick=()=>epShow(0,true)
-$('endpoints').addEventListener('click',()=>{epSeen=true})
-epShow(1,false,false)
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>{
- if(entries[0].isIntersecting&&!epSeen){epSeen=true;epShow(0,true);observer.disconnect()}
- },{threshold:.55})
- observer.observe($('epPanel'))
-}
+$('epReplay').onclick=()=>epShow(0,false,false)
+epShow(0,false,false)
 })()
 ;(()=>{
 const levels=[2,3,4,5,6,8,10,12,16,20,24,32,40,48,64,80,96,128,160,192,256]
@@ -1051,12 +1062,20 @@ const examples=[
  ['44',0,1,'试试单平面 2 档。16 个权重只占 16 位，低于格式下限。这种组合不能编码。'],
  ['44',0,2,'保持 2 档，换成双平面。32 个权重正好占 32 位，符合范围。档位是否合法与网格、平面数有关。']
 ]
-let step=0,run=false,timeout,focus='Q',lastMode=-1
+let step=0,run=false,timeout,focus='Q',lastMode=-1,selectedBit=6
 const cells=Array.from({length:11},(_,k)=>{
  const el=document.createElement('button')
- el.onclick=()=>{stop();focus=el.dataset.group;paint()}
+ el.onclick=()=>selectBit(k)
  $('modeBits').append(el);return el
 })
+function selectBit(index){
+ stop()
+ selectedBit=(index+cells.length)%cells.length
+ focus=cells[selectedBit].dataset.group
+ paint()
+}
+$('bitPrev').onclick=()=>selectBit(selectedBit-1)
+$('bitNext').onclick=()=>selectBit(selectedBit+1)
 const table=$('modeTable')
 table.innerHTML='<span>H / R</span>'+[2,3,4,5,6,7].map(v=>'<span>'+digits(v,3)+'</span>').join('')
 const choicesQ=weightSets.map((set,q)=>{
@@ -1087,7 +1106,10 @@ function paint(story){
  B:short?'此布局只用 b7 作为 B。网格宽度为 2 + '+(x-2)+' = '+x+'。':'尺寸字段 B = b8:b7 = 00。网格宽度为 4 + 0 = 4。',
  L:short?'b3:b2 = 11 且 b8 = 1，采用窄网格布局。宽度为 2 + b7，高度为 2 + A。':'b3:b2 = 00，采用宽度为 4 + B、高度为 2 + A 的布局。'
  }
+ if(groups[selectedBit]!==focus)selectedBit=groups.indexOf(focus)
+ $('bitValue').textContent='b'+(10-selectedBit)+' · '+labels[selectedBit]+' = '+((mode>>(10-selectedBit))&1)
  cells.forEach((el,k)=>{
+  el.setAttribute('aria-current',String(k===selectedBit))
   const bit=(mode>>(10-k))&1
   el.innerHTML='b'+(10-k)+'<b>'+bit+'</b>'+labels[k]
   el.dataset.group=groups[k];el.style.setProperty('--shade',palette[groups[k]])
