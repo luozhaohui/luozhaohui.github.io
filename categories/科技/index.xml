@@ -6,10 +6,21 @@
     <description>Recent content in 科技 on 飘飘白云：所读，所观，所思</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 21:00:00 +0800</lastBuildDate>
     
         <atom:link href="https://luozhaohui.github.io/categories/%E7%A7%91%E6%8A%80/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>ASTC 如何省下 75% 的纹理内存？</title>
+      <link>https://luozhaohui.github.io/post/2026/2026-12-21-astc-memory/</link>
+      <pubDate>Mon, 21 Dec 2026 21:00:00 +0800</pubDate>
+      
+      <guid>https://luozhaohui.github.io/post/2026/2026-12-21-astc-memory/</guid>
+      
+        <description>&lt;div id=&#34;lab&#34; data-lab=&#34;astc-memory&#34; data-src=&#34;https://luozhaohui.github.io/labs/astc-memory/&#34;&gt;&lt;/div&gt;</description>
+      
+    </item>
     
     <item>
       <title>AI 将如何重构软件公司的组织形态？</title>

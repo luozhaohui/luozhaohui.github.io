@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTC 如何省下约 75% 的纹理内存？</title>
+<style>
+*{box-sizing:border-box}
+main{max-width:1120px;margin:auto;padding:32px 30px 48px}
+.row,nav,.settings,.controls,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,nav{justify-content:space-between}
+
+
+
+h1,h2,p{margin:0}h1{text-wrap:balance;font-size:clamp(27px,3.2vw,40px);letter-spacing:-1px;line-height:1.3;margin:26px 0 8px}
+.intro{color:var(--muted);margin-bottom:23px}
+input{width:16px;height:16px;vertical-align:middle;margin:0 5px 2px 0}
+.card{overflow:hidden}
+nav{padding:16px 24px;gap:10px;border-bottom:1px solid var(--line)}
+#steps{display:flex;gap:6px}
+#steps button{border:0;font-weight:600;display:flex;gap:8px;align-items:center;padding:8px 13px;color:var(--muted)}
+#steps i{font:600 12px/22px ui-monospace,monospace;width:22px;border-radius:50%;background:#edf2f1;color:var(--muted)}
+#steps [aria-current]{color:var(--active-ink)}
+#steps [aria-current] i{color:white;background:var(--cool)}
+.controls{gap:7px}
+#play{min-width:95px}
+.track{height:3px;background:#eef4f2}
+#progress{height:100%;background:var(--cool);transform-origin:left;transform:scaleX(0)}
+.explain{padding:19px 28px 10px;min-height:105px}
+h2{font-size:21px;line-height:1.4}
+#caption{color:var(--muted);font-size:15px;margin-top:5px}
+.board{margin:0 24px 18px}
+.lane{--tone:var(--warm);--tint:#fff5ee;--fill:#ed885b;background:var(--tint);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:145px minmax(130px,1fr) 44px minmax(130px,1fr) 44px minmax(130px,1fr);align-items:center;gap:12px;position:relative}
+.lane+.lane{--tone:var(--cool);--tint:#eaf8f4;--fill:#19a88f;margin-top:10px}
+.lane h3{margin:0;font-size:19px;color:var(--tone);line-height:1.3}
+.lane small{font-size:13px;color:var(--muted)}
+.unit{position:relative;text-align:center;min-width:0;padding:7px 4px;border:2px solid transparent;border-radius:11px;transition:background .4s,border-color .4s}
+.unit.active{border-color:var(--tone);background:#ffffffbc}
+.unit b{display:block;font-size:14px}
+.unit svg{display:block;width:100%;height:65px;margin:4px auto}
+.unit span{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.unit strong{color:var(--tone);font-size:16px;font-variant-numeric:tabular-nums}
+.arrow{color:var(--tone);position:relative;height:2px;background:currentColor;opacity:.38}
+.arrow:after{content:'';position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.arrow.flow{opacity:1}
+.flow:before{content:'';position:absolute;top:-4px;width:10px;height:10px;background:currentColor;border:1px solid white;border-radius:3px;animation:flow 1.4s ease-in-out infinite}
+@keyframes flow{0%{left:0;opacity:0}25%,75%{opacity:1}100%{left:85%;opacity:0}}
+.cell{fill:var(--fill)}
+.active .cell{animation:arrive .46s backwards;animation-delay:var(--d)}
+@keyframes arrive{from{opacity:0;transform:translateX(-12px)}}
+.probe{display:none}
+.sampling .probe{display:block;animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.5}to{opacity:1}}
+.paused .cell{animation:none}.paused .flow:before,.paused .probe{animation-play-state:paused!important}
+.legend{margin:10px 3px 0;font-size:13px;color:var(--muted)}
+.result{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:21px 30px}
+.result small{color:var(--muted);font-size:13px}
+#equation{font-size:clamp(21px,3vw,32px);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+#equation em{color:var(--cool);font-style:normal}
+.settings{font-size:14px;gap:17px}
+.settings select{background:white;color:var(--ink);border:1px solid var(--control);margin-left:4px}
+section.detail{margin-top:27px;padding:24px 28px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.detail p,.note{font-size:14px;color:var(--muted);margin-top:9px}
+#zoom{display:flex;gap:12px;align-items:center;justify-content:space-around;text-align:center;font-size:13px}
+#zoom svg{width:100%;max-width:112px;display:block;margin:0 auto 7px}
+#zoom b{display:block;font-size:15px}
+#zoom .mini{font-size:22px;color:var(--muted)}
+#calc{font-size:14px;background:#edf5f2;color:#1d5349;padding:10px 13px;border-radius:5px;margin-top:12px}
+@media(max-width:880px){.lane{grid-template-columns:105px 1fr 20px 1fr 20px 1fr;gap:6px;padding:12px}.board{margin:0 12px 14px}.result{grid-template-columns:1fr;gap:12px}section.detail{grid-template-columns:1fr;gap:20px}nav{justify-content:center}}
+@media(max-width:690px){main{padding:16px 10px 30px}.lane{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr);padding:9px 3px;gap:2px}.labelCol{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:3px 7px}.lane h3{font-size:16px}.unit b,.unit span{font-size:11px}.unit strong{font-size:12px}.unit{padding:4px 0}.unit svg{height:42px}.board{margin:0 6px 14px}.arrow:after{width:4px;height:4px;top:-2px}.flow:before{width:5px;height:5px;top:-2px}.explain{padding:14px;min-height:145px}#caption{font-size:14px}h2{font-size:18px}nav{padding:9px 3px}#steps{gap:0;width:100%;justify-content:space-evenly}#steps button{font-size:13px;padding:6px 8px;flex-direction:column;gap:3px}.result,section.detail{padding:16px}.settings{gap:8px;font-size:13px}.settings select{padding:6px}.intro{font-size:14px}.legend{padding:0 5px}#zoom{gap:6px;font-size:11px}#zoom b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+ .unit.future .cell{opacity:.14}.unit.released .cell{opacity:0}
+.unit.released svg{background:center/contain no-repeat}
+.unit.released:after{content:"临时缓冲已释放";position:absolute;top:39%;left:0;width:100%;font-size:13px;color:var(--muted)}
+.unit.released strong,.unit.released span{visibility:hidden}
+.cell{transition:opacity .5s}
+@media(max-width:690px){.unit.released:after{font-size:10px}.explain{min-height:132px}}
+@media(min-width:881px) and (max-height:960px){
+main{padding-top:16px}h1{margin:14px 0 4px;font-size:32px}.intro{margin-bottom:14px}
+nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px auto}
+.explain{padding-top:12px;min-height:86px}.result{padding:14px 26px}.board{margin-bottom:12px}
+}
+.lab{margin-top:26px;--purple:#856bc5;--blue:#4277a3}
+.labtop,.math,.binary{padding:22px 28px}
+.kicker{font-size:13px;color:var(--cool);font-weight:650;letter-spacing:1px}
+.lab h2{font-size:26px;margin:10px 0 5px}
+.lab p,.lab small{font-size:14px;color:var(--muted)}
+.lab h3{font-size:18px;margin:0 0 4px}
+#labSteps{display:flex;gap:6px;margin-top:17px;flex-wrap:wrap}
+#labSteps button{flex:1;padding:8px 3px;white-space:nowrap;font-weight:550}
+#labPlay{min-width:94px}
+.lesson{padding:15px 24px;min-height:107px}
+.labstage{display:grid;grid-template-columns:1fr 40px 1.2fr 40px 1fr;align-items:center;gap:8px;padding:18px 26px;text-align:center}
+.pane{padding:12px 8px;border-radius:15px;border:2px solid transparent}
+.pane b{font-size:15px}
+.lab[data-phase="0"] .original,.lab[data-phase="1"] .middle,.lab[data-phase="2"] .middle,.lab[data-phase="4"] .middle,.lab[data-phase="5"] .decoded{background:#f0f8f5;border-color:#85cbbd}
+.pixels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px auto;max-width:206px}
+.pixels button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:6px;font:600 14px ui-monospace,monospace;color:var(--fg);background:var(--swatch)}
+.pixels button:hover,.pixels [aria-pressed=true]{outline:2px solid #152e39;outline-offset:1px;box-shadow:inset 0 0 0 2px white;z-index:1}
+.pixels [aria-pressed=true]:after{content:'';position:absolute;inset:40%;border-radius:50%;background:var(--fg)}
+#weightGrid [aria-pressed=true]:after{display:none}
+#weightGrid{max-width:200px;gap:3px;margin-bottom:0}
+#weightGrid button{aspect-ratio:2.1}
+.ends,#choices{display:flex;justify-content:space-between;font-size:13px;margin:9px auto 0;max-width:248px}
+.ramp{background:linear-gradient(90deg,#104470,#d0e4b0);border-radius:5px;height:22px;position:relative;margin:5px auto;max-width:248px}
+#marker{position:absolute;width:8px;top:-3px;bottom:-3px;border-radius:4px;border:2px solid white;box-shadow:0 0 0 1px #0d2433;transition:left .55s;background:#122f39;transform:translateX(-50%)}
+#choices button{padding:2px 7px;font:600 13px/1.45 ui-monospace,monospace;border:1px solid transparent;background:transparent}
+#choices button.chosen{border-color:var(--cool);background:#e2f5ed}
+#choices button span{display:block;font-weight:400}
+.bridge{color:var(--cool);font-size:28px;position:relative}
+.binary .row span,.binary p{font-size:14px;color:var(--muted)}
+#bitbar{display:grid;grid-template-columns:repeat(128,1fr);height:28px;border-radius:5px;overflow:hidden;gap:1px;margin:14px 0 9px}
+#bitbar i{background:var(--color);opacity:.82}
+#bitbar .hit{opacity:1;background:#fff0a2}
+.key,.hex{display:flex;gap:9px 20px;flex-wrap:wrap;font-size:13px}
+.key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--color)}
+.key span:nth-child(1){--color:#ba9ff6}.key span:nth-child(2){--color:#65ddc5}.key span:nth-child(3){--color:#788e98}.key span:nth-child(4){--color:#f8a97e}
+.hex{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:13px 0}
+.hex span{background:var(--cell);text-align:center;border-radius:5px;padding:6px 0;font:600 15px ui-monospace,monospace}
+.hex .hit{color:#102b36;background:#fff0a2}
+#pair{display:flex;gap:12px;align-items:center;font-size:14px}
+#pair i{display:inline-block;vertical-align:middle;width:27px;height:27px;border-radius:6px;margin-right:5px}
+#expression{padding:12px;background:#eaf6f2;border-radius:8px;margin:12px 0;color:#175a52;font-size:15px}
+#channels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+#channels div{background:#f3f6f7;border-radius:5px;padding:9px;font-size:13px}
+#channels b{display:block;font-size:15px}
+.lab details{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:14px}
+.lab summary{color:var(--cool);cursor:pointer;font-weight:600}
+.lab details p,.lab code{display:block;margin-top:10px;overflow-wrap:anywhere}
+.lab[data-phase="0"] #weightGrid button,.lab[data-phase="0"] #destGrid button,.lab[data-phase="1"] #destGrid button,.lab[data-phase="1"] #weightGrid button,.lab[data-phase="2"] #destGrid button,.lab[data-phase="3"] #destGrid button,.lab[data-phase="4"] #destGrid button:not([aria-pressed=true]){background:#e1eaeb;color:transparent;--fg:#82969e}
+.lab[data-phase="0"] #weightGrid button,.lab[data-phase="1"] #weightGrid button{color:#e1eaeb}
+.lab.running .fly{animation:showcell .48s var(--delay,0ms) backwards}
+.lab.running .bridge{animation:moveblock 1.7s infinite}
+@keyframes showcell{from{opacity:0;transform:translateY(9px) scale(.65)}}
+@keyframes moveblock{from{opacity:0;transform:translateX(-7px)}50%{opacity:1}to{opacity:0;transform:translateX(7px)}}
+@media(max-width:780px){.labstage{grid-template-columns:1fr 1fr;padding:12px;gap:4px}.middle{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;column-gap:15px;align-items:center}.middle b{grid-column:1/-1}#weightGrid{grid-row:2/6;grid-column:2;width:100%}.middle .ends,.middle .ramp,.middle #choices{width:100%}.bridge{display:none}.labtop,.math,.binary,.lesson{padding:16px}#labSteps button{flex-basis:29%}.lab h2{font-size:22px}.hex{grid-template-columns:repeat(8,1fr)}#channels{grid-template-columns:1fr 1fr}.lab small{font-size:12px}.pane{padding:7px 3px}.pixels button{font-size:12px}#choices button{padding:2px}.key{gap:6px 12px}.labstage .pane b{font-size:13px}#weightGrid button{aspect-ratio:1.4}.pixels{margin:10px auto}.lesson{min-height:148px}}
+ .lab[data-phase="1"] #sourceGrid button:first-child:before,.lab[data-phase="1"] #sourceGrid button:last-child:before{content:"A";color:var(--fg);font-size:17px}
+.lab[data-phase="1"] #sourceGrid button:last-child:before{content:"B"}
+.lab[data-phase="1"] #sourceGrid [aria-pressed=true]:after{display:none}
+.lab[data-phase="4"].running #marker{animation:seek 2s ease both}
+@keyframes seek{0%{left:0}45%{left:100%}}
+.lab[data-phase="4"].running #bitbar .hit,.lab[data-phase="4"].running #hex .hit{animation:pulse .7s infinite alternate}
+.lab[data-phase="5"].running #channels div{animation:showcell .6s backwards}
+.lab[data-phase="5"].running #channels div:nth-child(2){animation-delay:.4s}
+.lab[data-phase="5"].running #channels div:nth-child(3){animation-delay:.8s}
+.lab[data-phase="5"].running #channels div:nth-child(4){animation-delay:1.2s}
+#errors{font-size:13px;margin:10px 0}
+@media(max-width:380px){.lab h3{font-size:16px}#channels b{font-size:13px}}
+ .binary .brief{margin:6px 0 14px}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ochre)}
+.axis span:first-child{color:var(--violet)}
+#bitbar{margin:5px 0 9px}
+#bitbar .focusBit{background:#e4d4ff;opacity:1;border-bottom:5px solid #a883ff}
+.hex{margin-bottom:25px}
+.hex span{position:relative}
+.hex span:after{content:attr(data-byte);position:absolute;left:0;right:0;top:100%;color:var(--muted);font-size:11px;line-height:20px}
+.hex .focusByte{box-shadow:inset 0 0 0 2px #c7a6ff}
+.binary .bytehint{font-size:12px}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:26px;border-top:1px solid var(--line);margin-top:18px;padding:18px 0}
+.parts h3 small{color:var(--violet);margin-left:8px;font-weight:500}
+.parts section+section h3 small{color:var(--ochre)}
+#fields,#weightRows{margin:13px 0;display:grid;gap:6px}
+#fields button{color:var(--ink);text-align:left;background:white;border:1px solid var(--line);padding:8px 12px;line-height:1.6}
+#fields button[aria-pressed=true]{border-color:#ccafff;background:#f0eaf6}
+#fields b{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;color:var(--violet)}
+#fields code{margin:0;font-size:14px}
+#fieldNote{color:var(--violet)}
+#weightRows>div{display:grid;grid-template-columns:68px repeat(4,1fr);gap:6px;align-items:center}
+#weightRows label{font-size:12px;color:var(--muted)}
+#weightRows label b{display:block;color:var(--ochre)}
+#weightRows button,#lookup span,.trace button{background:var(--cell);color:var(--ink);border:1px solid transparent}
+#weightRows button{padding:6px 1px;line-height:1.4;font-size:13px}
+#weightRows button b{display:block;font:600 16px ui-monospace,monospace}
+#weightRows button:hover,.trace button:hover{border-color:var(--ochre)}
+#weightRows button[aria-pressed=true],#lookup .on,#byteBits .on{background:#fff0a2;color:#152e39}
+#lookup{display:flex;gap:5px;flex-wrap:wrap;font-size:13px}
+#lookup span{flex:1;text-align:center;padding:5px 0;border-radius:6px;white-space:nowrap}
+.trace{border-top:1px solid var(--line);padding-top:16px}
+.trace button{font-size:13px}
+#byteBits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+#byteBits div{border-radius:8px;background:var(--cell);text-align:center;font-size:13px;padding:6px}
+#byteBits b{display:block;font:600 19px/1.5 ui-monospace,monospace;letter-spacing:.35em;padding-left:.35em}
+#mixTrace{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:13px;font-size:14px}
+#mixTrace i{display:inline-block;width:26px;height:26px;vertical-align:middle;border-radius:5px;border:1px solid #ffffff60;margin-right:5px}
+#mixTrace strong{color:var(--ochre)}
+@media(max-width:840px){.parts{grid-template-columns:1fr;gap:18px}.hex{grid-template-columns:repeat(8,1fr);row-gap:24px}}
+@media(max-width:480px){#byteBits{gap:3px}#byteBits div{font-size:11px;padding:5px 0}#weightRows>div{grid-template-columns:59px repeat(4,1fr);gap:3px}#fields button{padding:7px}#lookup{font-size:12px}.axis{font-size:11px}.parts h3 small{font-size:12px}.binary .row{gap:5px}#mixTrace{gap:6px;font-size:13px}}
+#endpoints{margin-top:26px;padding:24px 28px;scroll-margin-top:12px}
+#endpoints h2{font-size:25px;margin:12px 0 6px}
+#endpoints h3{font-size:18px;margin:0}
+#endpoints p,#endpoints a{font-size:14px;color:var(--muted);margin:6px 0 10px}
+#endpoints a{color:var(--accent)}
+#epColors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+#epColors>div{display:flex;align-items:center;gap:7px;border:1px solid #dae5e4;border-radius:12px;padding:10px}
+#epColors i{width:40px;height:44px;flex-shrink:0;border-radius:7px}
+#epColors b{font-size:14px;white-space:nowrap}
+#epColors button,#epOrder button{flex:1;padding:6px 0;line-height:1.5;border:1px solid transparent;background:#eff4f3;font-size:14px}
+#epColors button strong,#epOrder button strong{display:block;font:600 17px/1.5 ui-monospace,monospace}
+#epOrder{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0 16px}
+#epOrder button{border-top:4px solid var(--t);font-size:12px}
+#epOrder button span{display:block;font:13px/1.7 ui-monospace,monospace}
+#epColors button[aria-pressed=true],#epOrder button[aria-pressed=true]{background:#d7f7ee;color:#104b45;box-shadow:inset 0 0 0 2px #007567}
+#epColors button:hover,#epOrder button:hover{border-color:#007567}
+#epPanel{border-radius:14px;padding:18px 22px;margin-bottom:14px}
+#epPanel p,#epCount{color:var(--muted);font-size:14px}
+#epBytes>div,.epJoinRow{display:grid;grid-template-columns:128px repeat(8,minmax(0,1fr));gap:5px;align-items:center;text-align:center;margin:6px 0}
+#epBytes b,.epJoinRow b{text-align:left;font-size:14px;font-weight:500}
+#epBytes b span,.epJoinRow b span{font:600 17px/1.5 ui-monospace,monospace;display:block}
+#epBytes .epHead{color:var(--muted);font:12px ui-monospace,monospace}
+#epPanel .epBit{color:var(--muted);background:var(--cell);border-radius:6px;font:600 18px/1.45 ui-monospace,monospace;padding:4px 0}
+#epPanel .epBit small{display:block;font:12px/1.5 ui-monospace,monospace}
+#epPanel .lo,.epLegend span:first-child:before{color:#103b37;background:#79e1ca}
+#epPanel .hi,.epLegend span:last-child:before{color:#46320f;background:#ffce83}
+.epLegend{display:flex;gap:5px 18px;flex-wrap:wrap;font-size:13px;margin:14px 0}
+.epLegend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#epJoin{border-top:1px solid #3d5e6b;padding-top:8px}
+#epPanel #epNote{color:var(--ink);margin:12px 0 0}
+#epPanel .epJoinRow .epBit{position:relative;z-index:2}
+#bitbar .epMarked{background:#95ffeb;opacity:1;border-bottom:5px solid #16b994}
+#hex .epMarked{box-shadow:inset 0 -4px #79e1ca}
+#hex .epMarked.focusByte{box-shadow:inset 0 0 0 2px #c7a6ff,inset 0 -6px #79e1ca}
+@media(max-width:850px){#epColors{grid-template-columns:1fr}#epOrder{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){#endpoints{padding:14px}#endpoints h2{font-size:21px}#epColors>div{gap:3px;padding:6px}#epColors b{font-size:12px}#epColors i{width:20px}#epColors button{font-size:11px}#epColors button strong{font-size:14px}#epOrder button span{font-size:11px}#epOrder button{font-size:11px}#epPanel{padding:12px 8px}#epBytes>div,.epJoinRow{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}#epBytes b,.epJoinRow b{grid-column:1/-1}#epBytes b span,.epJoinRow b span{display:inline;margin-left:8px}#epPanel .epBit{font-size:16px}#epPanel .epBit small{font-size:10px}.epLegend{font-size:12px}#epBytes .epHead b{display:none}}
+#fit{margin-top:26px;padding:24px 28px;scroll-margin-top:12px}
+#fit h2{font-size:24px;margin:12px 0 6px}
+#fit h3{font-size:18px;margin:0}
+#fit p,#fit a,#fit small{font-size:14px;color:var(--muted);margin:6px 0}
+#fit a,#fit summary{color:var(--cool);font-size:14px}
+#fitSteps,#fitErrors,#fitModel,#fitCodes{display:grid;gap:6px}
+#fitSteps{grid-template-columns:repeat(6,1fr);margin:16px 0 10px}
+#fitSteps button{padding:8px 0}
+.fitLesson{background:#f8f5ec;padding:13px 18px;border-left:4px solid var(--cool);min-height:105px}
+.fitMain{display:grid;grid-template-columns:214px 1fr;align-items:center;gap:24px;margin:18px 0}
+.fitSource{text-align:center;font-size:14px}
+#fitPixels{margin:10px auto}
+#fitPixels [aria-pressed=true]:after{display:none}
+#fitPixels [aria-pressed=true]{outline-color:#c44e1b;outline-width:3px}
+#fitPoint{font-size:13px;font-variant-numeric:tabular-nums}
+.fitView{border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0}
+#fitPlot{width:100%;display:block;overflow:visible;max-height:258px}
+#fitPlot text{text-anchor:middle;font:600 14px ui-monospace,monospace}
+#fitPlot .fitDot{transition:transform .9s cubic-bezier(.23,.7,.33,1);cursor:pointer}
+#fitPlot .fitDot text{pointer-events:none;font-size:12px}
+#fitPlot .fitDot:hover circle{stroke:#d76023;stroke-width:3}
+#fitLine{stroke-dasharray:536;transition:stroke-dashoffset 1s}
+#fitAnnotation{font-size:13px;color:var(--muted)}
+#fitModel{grid-template-columns:repeat(3,1fr);font-size:14px;margin-bottom:16px}
+#fitModel>div{border:1px solid var(--line);padding:10px;border-radius:5px}
+#fitModel i,#fitErrors i,#fitPoint i{display:inline-block;vertical-align:middle;width:22px;height:22px;margin-right:6px;border-radius:5px}
+#fitModel span{display:block;font-size:13px;margin-top:4px}
+.fitCalc{border-radius:13px;padding:18px 22px}
+#fitResult{margin-top:10px;font-size:15px;color:var(--muted)}
+#fitResult b,#fitCalc b{color:var(--cool)}
+#fit .fitCalc p{color:var(--muted)}
+#fitSweep{background:white;color:var(--ink);border-color:var(--line)}
+.fitRail{height:14px;background:linear-gradient(to right,#104470,#d0e4b0);border-radius:12px;margin:48px 16px 42px;position:relative}
+#fitStops span,#fitNeedle{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:13px}
+#fitStops span{top:20px;color:var(--muted)}
+#fitStops span:before{content:"";position:absolute;left:50%;height:17px;width:2px;background:white;top:-21px}
+#fitStops .winner{color:var(--ochre);font-weight:700}
+#fitStops .winner:before{width:5px;background:#ffbd58}
+#fitNeedle{top:-35px;color:var(--ink);background:white;border-radius:5px;padding:1px 6px;transition:left .55s;font-weight:600}
+#fitNeedle:after{content:"";position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top-color:var(--ink)}
+#fitErrors{grid-template-columns:repeat(4,1fr)}
+#fitErrors>div{padding:10px;background:var(--cell);border-radius:8px;font-size:13px;border:1px solid transparent}
+#fitErrors .best{border-color:#ffd285;color:var(--ochre)}
+#fitErrors strong{display:block;font-size:16px;margin-top:4px}
+#fitErrors span{font:13px/1.8 ui-monospace,monospace;display:block}
+#fitCodes{grid-template-columns:repeat(16,1fr);gap:4px;margin-top:12px}
+#fitCodes button{padding:5px 0;background:var(--cell);color:var(--ink);border:0;border-radius:4px;font:14px/1.6 ui-monospace,monospace}
+#fitCodes button span{display:block;font-size:11px;color:var(--muted)}
+#fitCodes [aria-pressed=true],#fitCodes [aria-pressed=true] span{background:#ffdc98;color:var(--ink)}
+#fit details{padding:15px 0 6px}
+#fit summary{cursor:pointer;font-weight:600}
+#fitFormula{overflow-wrap:anywhere}
+#fit .fitScope{font-size:13px}
+@media(max-width:820px){.fitMain{grid-template-columns:1fr;gap:10px}.fitSource{display:grid;grid-template-columns:1fr 1fr;align-items:center}.fitSource b{align-self:end}#fitPixels{grid-column:2;grid-row:1/3;width:100%;max-width:158px}#fitPoint{align-self:start;margin-top:10px}#fitCodes{grid-template-columns:repeat(8,1fr)}#fitSteps{grid-template-columns:repeat(3,1fr)}#fitErrors{grid-template-columns:1fr 1fr}}
+@media(max-width:610px){#fit{padding:14px}#fit h2{font-size:21px}#fitSteps button{font-size:13px}#fitModel{grid-template-columns:1fr}#fitModel>div{padding:6px}#fitModel span{display:inline;margin-left:6px}.fitView,.fitCalc{padding:10px}.fitLesson{min-height:150px;padding:10px}.fitView .row{gap:0}#fit .fitView small{font-size:12px}#fitPlot text{font-size:20px}#fitPlot .fitDot text{font-size:16px}#fitErrors>div{padding:6px}#fitErrors span{font-size:11px}#fitCodes{gap:3px}#fitPixels button{font-size:11px}#fit h3{font-size:16px}.fitRail{margin-left:20px;margin-right:20px}}
+#block-mode{padding:24px 28px;margin-top:26px;scroll-margin-top:12px;--ctrl:#bda6f6;--ep:#56cbb5;--pad:#ced8da;--sel:#6e9fed;--wt:#f19a65}
+#block-mode h2{font-size:24px;margin:12px 0 6px}
+#block-mode h3{font-size:18px;margin:0}
+#block-mode p,#block-mode summary,#block-mode small{font-size:14px;line-height:1.65;margin:6px 0;color:var(--muted)}
+#block-mode summary{color:var(--cool);cursor:pointer;font-weight:600}
+#block-mode details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+#modeInputs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+#modeInputs label{font-size:13px;color:var(--muted)}
+#modeInputs select{display:block;width:100%;margin-top:4px;font-weight:600;color:var(--ink)}
+#modeInputs select:disabled{opacity:.45;cursor:default}
+#modeStory{font-size:15px;padding:12px 15px;margin:12px 0}
+.modeBoard{padding:18px 20px;border-radius:14px}
+#block-mode .modeBoard p,#block-mode .modeBoard small{color:var(--muted);font-size:13px}
+#modeBits{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin:12px 0}
+#modeBits button{padding:6px 0;border-radius:6px;color:#182e38;border:0;background:var(--shade);font:13px/1.4 ui-monospace,monospace}
+#modeBits b{display:block;font-size:24px}
+#modeBits [aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+#modeBits .flip b{animation:bitFlip .55s}
+@keyframes bitFlip{from{transform:rotateX(100deg);opacity:.1}}
+#modeHelp{font-size:14px;color:var(--ochre);min-height:44px}
+.modeExplain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.modeExplain>div{background:white;border-radius:10px;padding:12px}
+.modeExplain h4{font-size:14px;margin:0 0 8px;color:var(--cool)}
+.modeExplain div:nth-child(2) h4{color:var(--ochre)}
+.modeExplain div:nth-child(3) h4{color:var(--violet)}
+#modeMesh{display:flex;justify-content:center;gap:10px}
+#modeMesh svg{width:84px;height:84px}
+#modePlanes{display:flex;gap:4px}
+#modePlanes span{flex:1;text-align:center;color:#142d38;background:#9de4d4;font:600 14px/1.7 ui-monospace,monospace;border-radius:5px;padding:3px}
+#modePlanes span.second{background:#b4ceff}
+#modeValues{overflow-wrap:anywhere}
+.modeSpace{margin:20px 0}
+#modeStatus{font-size:14px;color:var(--cool)}
+#modeStatus.bad{color:#af3913}
+#modeBar,.miniBudget{display:flex;overflow:hidden;background:#e6ebeb;border-radius:5px}
+#modeBar{height:40px;margin:14px 0 8px;position:relative}
+#modeBar i,.miniBudget i{background:var(--c);display:block;flex-shrink:0;transition:width .65s ease}
+#modeBar i{background-image:linear-gradient(90deg,#ffffff66 1px,transparent 1px);background-size:calc(100% / var(--count)) 100%}
+#modeBar.invalid{background:repeating-linear-gradient(120deg,#eee 0 6px,#f8f8f8 6px 12px)}
+#modeLegend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:13px}
+#modeLegend span:before{content:"";display:inline-block;width:11px;height:11px;background:var(--c);margin-right:4px;border-radius:2px}
+#modeBudget{background:#f1f6f5;padding:12px 14px;font-size:14px;margin-top:12px;border-radius:5px}
+#modeBudget strong{color:var(--cool)}
+#modeCompare>div,#modeCompare button{width:100%;padding:7px 9px;display:grid;grid-template-columns:58px 1fr 62px 62px 60px 84px;gap:6px;align-items:center;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+#modeCompare>div{color:var(--muted)}
+#modeCompare button{border:1px solid transparent;border-radius:7px}
+#modeCompare button:nth-child(even){background:#f5f8f8}
+#modeCompare button[aria-pressed=true],#modeCompare button:hover{border-color:var(--cool);background:#e7f7f3}
+#modeCompare button.bad{color:#925334}
+.miniBudget{height:16px}
+#modeCompare .why{font-size:12px;text-align:left}
+@media(max-width:800px){.modeExplain{grid-template-columns:1fr;gap:8px}#modeInputs{grid-template-columns:1fr 1fr}#modeMesh{float:right;margin-left:9px}#modeMesh svg{width:62px;height:62px}#modeCompare>div,#modeCompare button{grid-template-columns:40px 1fr 40px 40px 40px 56px;gap:2px;padding:7px 2px;font-size:12px}}
+@media(max-width:600px){#block-mode{padding:14px}#block-mode h2{font-size:21px}.modeBoard{padding:14px 8px}#modeBits{gap:3px}#modeBits button{font-size:10px}#modeBits b{font-size:18px}#modeCompare>div,#modeCompare button{grid-template-columns:32px 1fr 34px 34px 34px 41px;font-size:11px}#modeCompare .why{font-size:10px}#modeInputs select{padding:7px 4px}.modeExplain>div{padding:9px}#modeMesh svg{width:50px;height:50px}}
+#modeTable{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;align-items:center;font:13px/1.6 ui-monospace,monospace}
+#modeTable span{color:var(--ochre)}
+#modeTable button{font-size:13px;padding:4px 0;border:1px solid transparent;background:var(--cell);color:var(--ink);border-radius:5px}
+#modeTable button:hover{border-color:#f7c48a}
+#modeTable button[aria-pressed=true]{background:#ffca96;color:#163141;font-weight:700}
+@media(max-width:520px){#modeTable,#modeTable button{font-size:11px}#modeTable{gap:2px}}
+h1{font-size:clamp(30px,4.3vw,52px);font-weight:780;letter-spacing:-.035em}
+h1 em{font-style:normal;color:#007567;white-space:nowrap}
+.intro strong{display:block;margin:10px 0;color:var(--ink)}
+.intro b{color:var(--ink);white-space:nowrap}
+#exact{font-size:13px;color:var(--muted);margin:10px 4px}
+#history{padding:25px 28px;margin-top:24px;scroll-margin-top:12px}
+#history h2{margin:9px 0;font-size:24px}
+#history h3{font-size:18px;margin:18px 0 8px}
+#history p{color:var(--muted);margin:8px 0;font-size:15px;line-height:1.8}
+#history p b{color:var(--ink)}
+.origins,.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.origins>div{border-top:3px solid #80c8b7;padding-top:12px}
+.origins b,.rates b{color:var(--cool)}
+#history .origins p{font-size:14px}
+.rates{grid-template-columns:repeat(4,1fr);gap:8px}
+.rates span{padding:10px;background:#f8f5ec;text-align:center;border-radius:5px;font-size:14px}
+.rates b{display:block;font-size:18px}
+@media(max-width:740px){.origins{grid-template-columns:1fr;gap:8px}.rates{grid-template-columns:1fr 1fr}#history{padding:16px}#history h2{font-size:20px}}
+main>h1{margin-top:0}
+nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
+.toc h2{font-size:17px;margin-bottom:4px}
+.toc ol{margin:0;padding-left:1.7em}
+.toc li{padding-left:4px}
+.toc li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.toc a{display:inline-block;padding:3px 0;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.toc a:hover,.toc a:focus-visible{text-decoration-color:currentColor;color:#004d45}
+@media(max-width:690px){.toc a{padding:7px 0}}
+#intro{scroll-margin-top:12px}#intro-title{margin:0 0 10px;font-size:24px}
+.intro, #fit>p, .lab>p, #endpoints>p, #block-mode>p {color:#36454e}
+#fitErrors>div {background:#fff;border-color:var(--line)}
+#fitErrors .best, #fitCodes [aria-pressed=true], #modeTable button[aria-pressed=true] {
+  background:var(--chosen-bg);color:var(--ochre);border-color:var(--chosen-line);
+  box-shadow:inset 0 0 0 1px var(--chosen-line);
+}
+#fitCodes [aria-pressed=true] span {background:transparent;color:var(--ochre)}
+#fitErrors .best strong:before {content:'✓ ';font-weight:700}
+#epColors button[aria-pressed=true],#epOrder button[aria-pressed=true]{
+  background:var(--active-bg);color:var(--active-ink);box-shadow:inset 0 0 0 2px var(--action);
+}
+#fields button[aria-pressed=true]{border-color:var(--violet)}
+#fitPixels [aria-pressed=true]{outline-color:var(--accent)}
+</style>
+<link rel="stylesheet" href="/css/palette.css">
+<link rel="stylesheet" href="/css/lab.css">
+<main>
+<a href="/post/2026/2026-12-21-astc-memory/">← 返回技术日志</a>
+
+<h1>ASTC 如何省下约 <em>75%</em> 的纹理内存？</h1>
+<nav class="toc" aria-labelledby="toc-title">
+<h2 id="toc-title">目录</h2>
+<ol>
+<li><a href="#intro">简介</a></li>
+<li><a href="#history">技术背景</a></li>
+<li><a href="#fit">选端点与量化</a></li>
+<li><a href="#block-lab">4×4 块内动画</a></li>
+<li><a href="#endpoints">颜色端点动画</a></li>
+<li><a href="#block-mode">11 位块模式</a></li>
+</ol>
+</nav>
+<section id="intro" aria-labelledby="intro-title">
+<h2 id="intro-title">简介</h2>
+<p class="intro">ASTC（Adaptive Scalable Texture Compression，自适应可伸缩纹理压缩）是一种 GPU 可以直接采样的有损压缩格式。<strong>ASTC 的核心思路是让一小块纹理中的像素共享一块“调色板”，用少量基准色（颜色端点）和混合比例（权重），通过插值还原丰富的颜色。</strong></p>
+<p class="intro">就像画家用深蓝和白色调出从藏蓝到天蓝的各种蓝色，ASTC 也可以只记下两种颜料和一组配比编号。在下文的四档权重示例中，GPU 采样时先根据编号查表得到混合比例，再按比例“调出”所需的颜色。</p>
+<p class="intro">以 4×4 个像素为例，RGBA8 需要 <b>64 字节</b>，ASTC 只用 <b>16 字节</b>。省下的 48 字节，正好占原来的 75%。</p>
+<article class="card" id="demo" aria-label="纹理加载分步动画">
+<nav aria-label="播放控制"><div class="lab-steps" id="steps"></div><div class="controls"><button id="prev" aria-label="上一步">←</button><button class="lab-primary" id="play">播放</button><button id="next" aria-label="下一步">→</button><button id="reset">重播</button></div></nav>
+<div class="track"><div id="progress"></div></div>
+<div class="explain" aria-live="polite"><h2 id="heading"></h2><p id="caption"></p></div>
+<div class="board">
+<div class="lane" id="png"></div><div class="lane" id="astc"></div>
+<div class="legend">每排 16 格，浅色格预示下一步。两条路径使用相同比例，CPU 和 GPU 两列展示先后阶段。</div>
+</div>
+<div class="result lab-panel">
+<div><small id="scope"></small><div id="equation"></div></div>
+<div class="settings"><label>纹理尺寸<select id="size" aria-label="纹理边长"><option>512</option><option>1024</option><option selected>2048</option><option>4096</option></select></label><label><input id="mips" type="checkbox">含全部 mip 层</label></div>
+</div>
+</article>
+<p id="exact"></p>
+</section>
+<section id="history" class="card">
+<div class="kicker">技术背景　/　为什么 GPU 需要专门的压缩格式？</div>
+<h2>画一个像素，为什么不必解开整张图？</h2>
+<p>绘制三维场景时，屏幕上相邻的像素可能要读取纹理中相距很远的颜色。PNG 适合保存图像，但普通 GPU 纹理单元不能按坐标直接读取 PNG 数据。常见做法是先把 PNG 解码为像素，再上传到 GPU。这样一来，文件即使很小，展开后的纹理仍可能占用大量内存。</p>
+<p>ASTC 把纹理分成可独立解码的块，每块固定 128 位，也就是 16 字节。GPU 知道纹理宽度和块尺寸，就能从采样坐标算出目标块的位置，按需取色。压缩块可以一直保留在纹理内存中，读取时也能减少数据传输。</p>
+<div class="origins">
+<div><b>技术起源</b><p>Arm 和 AMD 共同开发 ASTC，让不同类型的纹理可以在画质、内存占用和读取带宽之间取舍。<a href="https://www.arm.com/technologies/graphics-technologies/adaptive-scalable-texture-compression">Arm 技术简介</a></p></div>
+<div><b>2012 年 8 月</b><p>Khronos 在 SIGGRAPH 发布了面向 OpenGL 和 OpenGL ES 的 ASTC 低动态范围（LDR）扩展规范。<a href="https://www.khronos.org/news/press/khronos-releases-atsc-next-generation-texture-compression-specification">发布公告</a></p></div>
+<div><b>2015 年 8 月</b><p>OpenGL ES 3.2 把 ASTC LDR 纳入核心规范。较早的 OpenGL ES 版本也可以通过扩展支持它。<a href="https://registry.khronos.org/OpenGL/specs/es/3.2/es_spec_3.2.pdf#page=554">规范修订记录</a></p></div>
+</div>
+<h3>“自适应”和“可伸缩”分别指什么？</h3>
+<p><b>自适应</b>　同一张纹理里，编码器能按每块的颜色分布选择分区、颜色端点和权重精度。例如，平滑的天空和边缘清晰的图标可以使用不同的编码模式。</p>
+<p><b>可伸缩</b>　编码纹理时可以选择每块覆盖的像素数。二维 ASTC 提供从 4×4 到 12×12 的多种尺寸。同样的 128 位覆盖越多像素，平均每个像素分到的位数越少，细节也越容易损失。<a href="https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md">Arm 格式说明</a></p>
+<div class="rates"><span><b>4×4</b> 8 位 / 像素</span><span><b>6×6</b> 约 3.56 位 / 像素</span><span><b>8×8</b> 2 位 / 像素</span><span><b>12×12</b> 约 0.89 位 / 像素</span></div>
+<p>下面固定使用 4×4 的像素块，从选取颜色端点开始，一步步拆解这 128 位。</p>
+</section>
+<section class="card detail">
+<div><h2>放大看一块，16 个像素如何存储？</h2>
+<p>RGBA8 给每个像素存红、绿、蓝和透明度，各 1 字节。ASTC 4×4 用固定的 16 字节描述整块，主要记录代表颜色和插值权重。GPU 根据采样位置还原需要的颜色。</p>
+<p>这是有损压缩。示意图用简单渐变示意颜色插值，实际编码会根据图案选择分区、端点和权重。</p>
+<div id="calc"></div><p><a href="#fit">播放颜色拟合与权重量化动画 ↓</a></p></div>
+<div id="zoom" aria-label="四乘四像素原始占六十四字节，离线编码成十六字节，采样时按需还原颜色"></div>
+</section>
+<section class="card" id="fit" aria-labelledby="fitTitle">
+<div class="row"><div class="kicker">编码放大镜　/　16 个像素 → 两个端点 + 16 个编号</div>
+<div class="controls"><button id="fitPrev" aria-label="编码上一步">←</button><button class="lab-primary" id="fitPlay">▶ 播放</button><button id="fitNext" aria-label="编码下一步">→</button><button id="fitReset">重播</button></div></div>
+<h2 id="fitTitle">颜色端点从哪里来？每个像素该分到多少权重？</h2>
+<p>把每种颜色想成空间里的一个点。编码器先找一条能代表整组颜色的渐变线，再用每个点沿线的位置表示颜色。本例所有像素的 Alpha 都是 255，只需要拟合 RGB。</p>
+<div class="lab-steps" id="fitSteps" role="group" aria-label="编码演示步骤"></div>
+<div class="fitLesson lab-note" aria-live="polite"><h3 id="fitH"></h3><p id="fitP"></p></div>
+<div class="fitMain">
+<div class="fitSource"><b>原图 · 点选任意像素</b><div class="pixels" id="fitPixels"></div><div id="fitPoint"></div></div>
+<div class="fitView">
+<div class="row"><b id="plotName">颜色分布</b><small>圆点编号对应原图</small></div>
+<svg id="fitPlot" viewBox="0 0 620 246" role="img" aria-label="颜色沿拟合直线的位置、投影与量化结果">
+<defs><linearGradient id="fitGradient" gradientUnits="userSpaceOnUse" x1="42" x2="578" y1="114" y2="114"><stop stop-color="#104470"/><stop offset="100%" stop-color="#d0e4b0"/></linearGradient></defs>
+<g id="fitAxis"><path d="M18 114H602" stroke="#78949c" stroke-dasharray="5 5"/><path id="fitLine" d="M42 114H578" stroke="url(#fitGradient)" stroke-width="10" stroke-linecap="round"/></g>
+<g id="fitMean"></g><g id="fitTicks"></g><g id="fitDrops"></g><g id="fitDots"></g><g id="fitPick"></g>
+</svg>
+<div id="fitAnnotation"></div>
+</div></div>
+<div id="fitModel"></div>
+<div class="fitCalc lab-panel">
+<div class="row"><h3 id="fitWhich"></h3><button id="fitSweep">逐个演算 16 格</button></div>
+<div id="fitResult"></div>
+<div class="fitRail"><div id="fitStops"></div><div id="fitNeedle"></div></div>
+<div id="fitErrors"></div>
+<p id="fitLoss"></p>
+<div id="fitCodes"></div>
+</div>
+<details><summary>展开计算过程，查看拟合方向、投影公式和误差</summary><div id="fitFormula"></div></details>
+<p class="fitScope">本例演示单分区、单平面、4×4 权重网格的一个候选块。初始拟合参考 Arm astcenc 5.2.0 的 RGB 路径，随后固定直接 RGBA 端点和四档权重，用解码误差选编号。实际编码器还会比较其他模式、调整权重范围、重新拟合端点及微调权重。这里不保证复现它最终选出的最优候选。</p>
+<a href="#block-lab">继续看编号如何写入 128 位块，GPU 如何读出颜色 ↓</a>
+</section>
+<section class="card lab" id="block-lab" aria-labelledby="lab-title">
+<div class="labtop">
+<div class="row"><div class="kicker">02　/　放大一个 4 × 4 块</div><div class="controls"><button id="labPrev" aria-label="块动画上一步">←</button><button class="lab-primary" id="labPlay">▶ 播放</button><button id="labNext" aria-label="块动画下一步">→</button><button id="labReset">重播</button></div></div>
+<h2 id="lab-title">64 字节如何装进 16 字节？</h2>
+<p>这里选用一种真实的 ASTC 模式，让 16 个像素共用两种代表色。每个像素只记录一个小编号，表示它更接近哪一种颜色。点击任一格，跟踪它从编码到采样的过程。</p>
+<div class="lab-steps" id="labSteps" role="group" aria-label="块编码与解码步骤"></div>
+</div>
+<div class="lesson lab-note" aria-live="polite"><h3 id="labHeading"></h3><p id="labText"></p></div>
+<div class="labstage">
+<div class="pane original"><b>① 原始 RGBA8</b><div class="pixels" id="sourceGrid"></div><small>16 × 4 字节 = 64 字节</small></div>
+<div class="bridge" aria-hidden="true">→</div>
+<div class="pane middle"><b>② 两个端点与四档权重</b>
+<div class="ends"><span>端点 A</span><span>端点 B</span></div>
+<div class="ramp"><div id="marker"></div></div>
+<div id="choices"></div>
+<small>编号 → 权重 w（最大 64）</small>
+<div id="weightGrid" class="pixels"></div>
+</div>
+<div class="bridge" aria-hidden="true">→</div>
+<div class="pane decoded"><b>③ GPU 还原的颜色</b><div class="pixels" id="destGrid"></div><small>点选像素查看计算</small></div>
+</div>
+<div class="binary lab-panel" id="bit-layout">
+<div class="row"><b>拆开看这 128 位</b><span>17 + 64 + 15 + 32 = 128 bit = 16 B</span></div>
+<p class="brief">先读紫色的规则，确定绿色的两种颜色和橙色的混合比例该怎么用。规则对整个块生效，比例则随像素变化。</p>
+<div class="axis"><span>位 0　控制信息 →</span><span>← 权重从位 127 开始</span></div>
+<div id="bitbar" aria-label="控制信息17位、端点64位、未用15位、权重32位"></div>
+<div class="key"><span>控制信息 · 位 0–16</span><span><a style="color:var(--cool)" href="#endpoints">颜色端点 · 位 17–80 ↓</a></span><span>未用 · 位 81–95</span><span>权重编号 · 位 96–127</span></div>
+<div class="hex" id="hex"></div>
+<p class="bytehint">上图每小格是 1 位，下方编号 1～16 对应文件里的 16 个字节，每个字节用两位十六进制表示。字段可以跨字节。绿色下划线标出下方端点动画所选的通道。</p>
+<div class="parts">
+<section><h3>控制信息 <small>17 位 · 全块共用</small></h3>
+<p>点击字段，查看它占用的位和字节。字段值按通常的二进制写法显示，高位在左。</p>
+<div id="fields"></div>
+<p id="fieldNote" aria-live="polite"></p><a style="color:var(--violet)" href="#block-mode">拆解 Block Mode 的 11 位，切换权重档位 ↓</a></section>
+<section><h3>权重区 <small>32 位 · 每格 2 位</small></h3>
+<p>按原图的行列点选像素。每行 4 个编号，正好占 1 字节。格内显示解码后的编号和权重。</p>
+<div id="weightRows"></div>
+<div id="lookup"></div>
+</section></div>
+<section class="trace"><div class="row"><h3 id="traceTitle"></h3><button id="traceNext">下一个像素 →</button></div>
+<div id="byteBits"></div>
+<p id="bitsInfo" aria-live="polite"></p>
+<div id="mixTrace"></div></section>
+</div>
+<div class="math">
+<div class="row"><h3 id="coord"></h3><div id="pair"></div></div>
+<p id="errors"></p><div id="expression"></div>
+<div id="channels"></div>
+<p id="loss"></p>
+<details><summary>查看这 16 字节的精确解码规则</summary>
+<p>本例采用线性 LDR、单分区、单权重平面。块模式 0x042 占 11 位，分区数减一占 2 位，直接 RGBA 端点模式 12 占 4 位。端点依次写入 R₀、R₁、G₀、G₁、B₀、B₁、A₀、A₁，每项 8 位。位 81～95 未用。权重从块的高位端反向写，首个编号的最低位放在位 127。上方十六进制行按文件字节顺序显示，不含文件头。</p>
+<p>每个通道的两个 8 位端点先乘 257，扩展到 16 位。按下面的整数公式插值，最后取高 8 位显示。这里模拟 UNORM8 输出，其他采样精度可能有细微差别。</p>
+<code>C16 = floor((257 × (A × (64 − w) + B × w) + 32) / 64)<br>C8 = floor(C16 / 256)</code>
+<p>本例的 4×4 权重网格与像素一一对应。其他块可能有多个分区、更稀疏的权重网格或第二套权重。GPU 会按模式解出端点、还原网格并在需要时插值得到像素权重。图中按单个纹素演示，双线性过滤会再混合相邻纹素，可能跨块。硬件的解码及缓存粒度由实现决定。</p>
+</details>
+</div>
+</section>
+<section id="endpoints" class="card">
+<div class="row"><div class="kicker">03　/　颜色端点 · 位 17～80</div>
+<div class="controls"><button id="epPrev" aria-label="上一个颜色通道">←</button><button class="lab-primary" id="epPlay">▶ 播放</button><button id="epNext" aria-label="下一个颜色通道">→</button><button id="epReplay">重播</button></div></div>
+<h2>64 位如何存下两种 RGBA 颜色？</h2>
+<p>本例的两个端点各有红、绿、蓝、Alpha 四个通道。每个通道占 8 位，所以共用 2 × 4 × 8 = 64 位。下标 ₀ 代表端点 A，₁ 代表端点 B，通道名 A 代表 Alpha。</p>
+<div id="epColors"></div>
+<h3>写入时，同一个通道的两个值相邻</h3>
+<p>从左到右按 R、G、B、Alpha 分组，每组先存端点 A，再存端点 B。点选任意一格，查看它的 8 位落在哪两个字节。</p>
+<div id="epOrder"></div>
+<div id="epPanel" class="lab-panel">
+<div class="row"><h3 id="epTitle"></h3><span id="epCount"></span></div>
+<p>控制信息占了位 0～16。第一个通道从第 3 字节的 b1 开始，所以每个通道都要跨字节。每行按高位 b7 到低位 b0 显示，小号数字是块内位号。</p>
+<div id="epBytes"></div>
+<div class="epLegend"><span>低 7 位 · 取前一字节的 b7～b1</span><span>最高位 · 取后一字节的 b0</span></div>
+<div id="epJoin" aria-live="polite"></div>
+<p id="epNote"></p>
+</div>
+<p>位 17～80 刚好是 64 位。它们分布在第 3～11 字节，其中第 3 字节的 b0 属于控制信息，第 11 字节的 b7～b1 是未用位。首尾只占部分字节，合计仍为 8 字节。</p>
+<p>这个布局适用于上面展示的直接 RGBA 模式和本例的位数分配。其他 ASTC 块可以用不同的通道精度或端点编码方式。</p>
+<a href="#bit-layout">↑ 回看整个 128 位块</a>
+</section>
+<section class="card" id="block-mode" aria-labelledby="modeTitle">
+<div class="row"><div class="kicker">04　/　Block Mode · 位 0～10</div><div class="controls">
+<button class="lab-primary" id="modePlay">▶ 播放对比</button><button id="modeStep">下一例 →</button><button id="modeReset">回到 0x042</button></div></div>
+<h2 id="modeTitle">只用 11 位，GPU 怎样知道该读多少个权重？</h2>
+<p>本演示固定每块覆盖 4×4 个像素，大小始终是 128 位。试着改变权重网格、量化档位和权重平面，观察哪些位翻转、端点还能分到多少空间。上面的原始样例保持不变。</p>
+<div id="modeInputs">
+<label>权重网格<select id="modeGrid"></select></label>
+<label>量化档位<select id="modeQ"></select></label>
+<label>权重平面<select id="modePlane"><option value="1">单平面</option><option value="2">双平面</option></select></label>
+<label>第二平面负责<select id="modeCh"><option>R</option><option>G</option><option>B</option><option selected>Alpha</option></select></label>
+</div>
+<div class="lab-note" id="modeStory" aria-live="polite"></div>
+<div class="modeBoard lab-panel">
+<div class="row"><h3 id="modeHex"></h3><small>从高位 b10 到低位 b0 · 点击位格查看含义</small></div>
+<div id="modeBits"></div>
+<div id="modeHelp"></div>
+<div id="modeTable" aria-label="按 R 和 H 选择量化档位"></div>
+<div class="modeExplain">
+<div><h4>① 网格 · 存几个位置？</h4><div id="modeMesh"></div><p id="modeXY"></p></div>
+<div><h4>② 量化 · 每个位置几档？</h4><p id="modeIndex"></p><p id="modeValues"></p></div>
+<div><h4>③ 平面 · 哪些通道共用？</h4><div id="modePlanes"></div><p id="modeRouting"></p></div>
+</div>
+</div>
+<div class="modeSpace">
+<div class="row"><h3>这 128 位怎么分？</h3><b id="modeStatus"></b></div>
+<p>固定一个分区，使用直接 RGBA 端点模式 12。先扣掉 11 位块模式、2 位分区数和 4 位端点模式。双平面还要在权重前面留 2 位选择通道。</p>
+<div id="modeBar" aria-hidden="true"></div>
+<div id="modeLegend"></div>
+<div id="modeBudget"></div>
+</div>
+<h3>固定网格和平面，对比全部 12 种权重量化档位</h3>
+<p>点选任一行可更新上方演示。每条彩带的总长都是 128 位。绿色表示两个端点实际使用的位数，橙色表示权重。最右列是每个端点分量能表示的档数。</p>
+<div id="modeCompare"></div>
+<details><summary>为什么有时不是每个权重占整数位？</summary>
+<p>ASTC 使用有界整数序列编码（BISE）。2、4、8、16、32 档分别用 1、2、3、4、5 个二进制位。其他档位把二进制低位与三进制或五进制数字组合起来，多个权重共同占用一组位。</p>
+<p>例如 6 档 = 2 × 3。16 个权重各存 1 个低位，再把 16 个三进制数字按每 5 个占 8 位打包，共 16 + ⌈16 × 8/5⌉ = 42 位。5 档时每 3 个五进制数字占 7 位，16 个权重共 ⌈16 × 7/3⌉ = 38 位。双平面按两套权重交错组成的整条序列计算位数。</p>
+<p>端点也用这种方式打包。模式 12 要存 8 个分量，解码器按剩余位数推导能容纳的最高端点精度，最低 6 档，最高 256 档。不能把所有余位平均切成 8 个整数位字段。只有每分量 256 档时，前一节逐通道 8 位的图才适用。</p>
+</details>
+<details><summary>11 位的其他布局，以及哪些组合无效</summary>
+<p>这里可切换 4×4 像素块能容纳的 2～4 列、2～4 行网格。b1:b0 非 00 时，b3:b2 选布局。00 对应宽 4+B、高 2+A。01 对应宽 8+B、高 2+A。10 对应宽 2+A、高 8+B。11 再看 b8，若为 1 则宽 2+b7、高 2+A，若为 0 则宽 2+A、高 6+b7。A 取 b6:b5，B 取 b8:b7。这里的 A、B 只是尺寸字段。</p>
+<p>b1:b0 为 00 的另一组普通二维布局用于更大的网格，位的含义会变化，不能一律把 b10 当作双平面标志。常色块等特殊编码也不按本例解析。</p>
+<p>权重数不能超过 64，权重区须为 24～96 位。即使块模式本身合法，剩余空间仍可能无法编码指定的端点模式。双平面不能配四个分区。本页只检查所选单分区 RGBA 方案，不代表其他端点模式也不可用。</p>
+</details>
+<p class="modeRefs">实现对照 · Arm astcenc 5.2.0　
+<a href="https://github.com/ARM-software/astc-encoder/blob/5.2.0/Source/astcenc_block_sizes.cpp">块模式</a>　<a href="https://github.com/ARM-software/astc-encoder/blob/5.2.0/Source/astcenc_integer_sequence.cpp">位数计算</a>　<a href="https://github.com/ARM-software/astc-encoder/blob/5.2.0/Source/astcenc_symbolic_physical.cpp">端点与权重布局</a></p>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const svg=(view,body)=>'<svg aria-hidden="true" viewBox="'+view+'">'+body+'</svg>'
+const texturePreview=svg('0 0 112 64',`<rect width="112" height="64" rx="7" fill="#c6e7e7"/>
+<circle cx="83" cy="17" r="10" fill="#ffb55b"/>
+<path d="M0 46L29 12L54 41L69 24L112 54V58H0Z" fill="#518d98"/>
+<path d="M0 56L38 33L64 51L93 36L112 49V57Q112 64 105 64H7Q0 64 0 57Z" fill="#155569"/>
+<path d="M19 24L29 12L40 25L29 21Z" fill="#fff"/>`)
+function grid(count){
+let body='<rect x="0" y="0" width="161" height="41" rx="4" fill="#fff" stroke="#9bb1ad" stroke-dasharray="2 2"/>'
+for(let i=0;i<count;i++)body+=`<rect class="cell" x="${2+i%16*10}" y="${2+Math.floor(i/16)*10}" width="7" height="7" rx="1.2" style="--d:${i*15}ms"/>`
+body+=`<g class="probe"><rect x="31" y="1" width="${count===16?9:39}" height="9" rx="2" fill="#153746"/><path d="M35 10L65 29H91" fill="none" stroke="#153746" stroke-width="1.5"/><rect x="90" y="19" width="69" height="20" rx="4" fill="#153746"/><text x="124" y="32.5" text-anchor="middle" fill="white" font-size="10">${count===16?'块内解码':'读取像素'}</text></g>`
+return svg('-2 -5 165 51',body)
+}
+function lane(id,compressed){
+const g=grid(compressed?16:64)
+$(id).innerHTML=`<div class="labelCol"><h3>${compressed?'ASTC 4×4':'PNG → RGBA8'}</h3><small>${compressed?'保持块压缩':'先展开像素'}</small></div>
+<div class="unit"><b>资源文件</b>${texturePreview}<span>${compressed?'离线压缩为块':'PNG 大小不定'}</span></div>
+<div class="arrow"></div><div class="unit"><b>CPU · 上传前</b>${g}<span>${compressed?'读入压缩块':'解码为像素'}</span><strong></strong></div>
+<div class="arrow"></div><div class="unit"><b>GPU · 纹理</b>${g}<span>${compressed?'保留压缩块':'存储 RGBA8'}</span><strong></strong></div>`
+}
+lane('png',false);lane('astc',true)
+const stages=[
+['资源','同一张图，准备两种文件','构建机预先生成 ASTC。设备按能力选择一种格式。PNG 和 ASTC 在磁盘上都经过压缩，真正拉开纹理内存差距的是下一步。'],
+['读取','PNG 在 CPU 上展开，ASTC 仍是压缩块','PNG 解码后每个像素要 4 字节。ASTC 路径只需校验文件、去掉文件头并整理压缩块，平均每个像素约 1 字节。'],
+['上传','GPU 收到的数据只剩约四分之一','上方把完整像素交给 GPU，下方用 glCompressedTexImage2D 直接上传压缩块。上传完成后，CPU 的临时缓冲可以释放。'],
+['采样','只解码正在采样的块','渲染时，GPU 从压缩块中取出所需颜色。即使频繁缩放，也无需先把整张 ASTC 纹理展开为常驻内存的 RGBA8 像素。']
+]
+const steps=stages.map(([name],i)=>{const b=document.createElement('button');b.innerHTML='<i>'+(i+1)+'</i>'+name;b.onclick=()=>jump(i);$('steps').append(b);return b})
+let index=0,elapsed=0,last=0,playing=false,frame=0
+const duration=6000
+function draw(){
+steps.forEach((b,i)=>{if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
+$('heading').textContent=stages[index][1];$('caption').textContent=stages[index][2]
+document.querySelectorAll('.lane').forEach(l=>{
+l.querySelectorAll('.unit').forEach((u,i)=>{u.classList.toggle('future',i>index);u.classList.toggle('released',index===3&&i===1);u.classList.toggle('active',i===Math.min(index,2));u.classList.toggle('sampling',index===3&&i===2)})
+l.querySelectorAll('.arrow').forEach((a,i)=>a.classList.toggle('flow',index===i+1))
+})
+$('progress').style.transform='scaleX('+((index+elapsed/duration)/4)+')'
+}
+function tick(t){
+if(!playing)return
+if(last)elapsed+=Math.min(t-last,150)
+last=t
+if(elapsed>=duration){
+ if(index===3){elapsed=duration;draw();setPlay(false);return}
+ elapsed=0;index++;draw()
+}
+$('progress').style.transform='scaleX('+((index+elapsed/duration)/4)+')'
+frame=requestAnimationFrame(tick)
+}
+function setPlay(on){
+cancelAnimationFrame(frame);last=0;playing=on
+$('demo').classList.toggle('paused',!on)
+$('play').textContent=on?'Ⅱ 暂停':elapsed===duration?'↻ 重播':'▶ 播放'
+if(on)frame=requestAnimationFrame(tick)
+}
+function jump(i,run=false){index=(i+4)%4;elapsed=0;draw();setPlay(run)}
+$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1)
+$('play').onclick=()=>elapsed===duration?jump(0,true):setPlay(!playing)
+$('reset').onclick=()=>jump(0,true)
+const mib=x=>Number((x/1048576).toFixed(3))+' MiB'
+function update(){
+let n=Number($('size').value),a=0,b=0,levels=0
+for(let w=n;w>=1;w/=2){a+=4*w*w;b+=16*Math.ceil(w/4)**2;levels++;if(!$('mips').checked)break}
+for(const [id,bytes] of [['png',a],['astc',b]])$(id).querySelectorAll('strong').forEach(s=>s.textContent=mib(bytes))
+$('scope').textContent=n+' × '+n+' · '+(levels===1?'仅基础层':'含基础层共 '+levels+' 级')+' · GPU 纹理有效数据'
+$('equation').innerHTML=mib(a)+' → <em>'+mib(b)+'</em>　<small>省 '+mib(a-b)+'</small>'
+$('calc').textContent='基础层有 '+(n/4).toLocaleString()+' × '+(n/4).toLocaleString()+' 个块，每块省 48 字节，共省 '+mib(n*n*3)+'。'
+$('exact').textContent='精确值　RGBA8 '+a.toLocaleString()+' B　·　ASTC '+b.toLocaleString()+' B。'+(levels>1?'每级宽高减半直到 1×1，2×2 和 1×1 各占一个完整的 16 B 块。':'勾选 mip 层可查看缩小版本带来的额外开销。')+' 1 MiB = 1,048,576 B。'
+}
+$('size').onchange=$('mips').onchange=update
+function block(mode){
+if(mode===1)return svg('0 0 101 101','<rect x="1" y="22" width="99" height="57" rx="6" fill="#153746"/>'+Array.from({length:16},(_,i)=>`<rect x="${7+i%8*11}" y="${28+Math.floor(i/8)*15}" width="9" height="12" rx="1" fill="#78e4c5"/>`).join('')+'<text x="50" y="70" text-anchor="middle" font-size="10" fill="white">16 × 1 B</text>')
+let s=''
+for(let i=0;i<16;i++){
+const x=i%4,y=Math.floor(i/4),v=mode===0?x+y+(i%3)*.24:x+y
+s+=`<rect x="${x*25+2}" y="${y*25+2}" width="22" height="22" rx="3" fill="hsl(${180+v*5} 53% ${76-v*7}%)"/>`
+}
+if(mode===2)s+='<rect x="26" y="26" width="24" height="24" rx="3" stroke="#152e39" stroke-width="3" fill="none"/>'
+return svg('0 0 101 101',s)
+}
+$('zoom').innerHTML=['原始像素|16 × 4 B','压缩数据|共 16 B','采样示意|按需取色'].map((s,i)=>'<div>'+block(i)+'<b>'+s.split('|')[0]+'</b>'+s.split('|')[1]+'</div>').join('<div class="mini">→</div>')
+update();jump(0,!matchMedia('(prefers-reduced-motion: reduce)').matches)
+;
+;(()=>{
+const lab=$('block-lab'),weights=[0,21,43,64]
+const original=[[16,68,112],[40,87,120],[82,123,134],[124,159,148],
+ [34,85,118],[73,114,131],[121,155,147],[154,183,158],
+ [58,104,126],[100,140,140],[148,176,156],[181,205,167],
+ [94,133,138],[133,167,151],[187,213,169],[208,228,176]].map(p=>[...p,255])
+const dot=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0)
+const sub=(x,y)=>x.map((v,i)=>v-y[i])
+const points=original.map(c=>c.slice(0,3))
+const mean=[0,1,2].map(k=>points.reduce((s,p)=>s+p[k],0)/points.length)
+const offsets=points.map(p=>sub(p,mean))
+const directions=mean.map((_,k)=>mean.map((_,j)=>offsets.reduce((s,d)=>s+(d[k]>0?d[j]:0),0)))
+const bestDir=directions.reduce((x,y)=>dot(y,y)>dot(x,x)?y:x)
+const unit=bestDir.map(v=>v*(bestDir.reduce((s,x)=>s+x,0)<0?-1:1)/Math.hypot(...bestDir))
+const positions=offsets.map(d=>dot(d,unit))
+const minPos=Math.min(...positions),maxPos=Math.max(...positions)
+const onAxis=s=>mean.map((v,k)=>v+unit[k]*s)
+const ends=[onAxis(minPos),onAxis(maxPos)]
+const [A,B]=ends.map(color=>[...color.map(v=>Math.min(255,Math.max(0,Math.round(v)))),255])
+const ideals=positions.map(s=>(s-minPos)/(maxPos-minPos))
+const blend=(a,b,w)=>a.map((v,k)=>Math.floor((257*(v*(64-w)+b[k]*w)+32)/16384))
+const palette=weights.map(w=>blend(A,B,w))
+const distance=(a,b)=>a.reduce((s,v,k)=>s+(v-b[k])**2,0)
+const codes=original.map(p=>palette.reduce((best,c,i)=>distance(c,p)<distance(palette[best],p)?i:best,0))
+const bytes=new Uint8Array(16)
+function put(pos,n,v,step=1){for(let k=0;k<n;k++,pos+=step)bytes[pos>>3]|=((v>>k)&1)<<(pos&7)}
+function get(pos,n,step=1){let v=0;for(let k=0;k<n;k++,pos+=step)v|=((bytes[pos>>3]>>(pos&7))&1)<<k;return v}
+put(0,11,0x42);put(11,2,0);put(13,4,12)
+A.forEach((a,k)=>{put(17+16*k,8,a);put(25+16*k,8,B[k])})
+codes.forEach((q,i)=>put(127-2*i,2,q,-1))
+const a=A.map((_,k)=>get(17+k*16,8)),b=B.map((_,k)=>get(25+k*16,8))
+const readCode=i=>get(127-2*i,2,-1)
+const restored=original.map((_,i)=>blend(a,b,weights[readCode(i)]))
+const rgb=c=>'rgb('+c.slice(0,3).join(',')+')'
+const bits=q=>q.toString(2).padStart(2,'0')
+const steps=[
+['原始像素','每个像素用 4 个字节','原图有 16 个像素，每个都分别保存红、绿、蓝、透明度四个数。每个数占 8 位，合计 16 × 4 × 8 = 512 位。'],
+['选端点','把一组相似的颜色放在同一条渐变线上','本例将 16 个颜色投影到拟合线上，两端的投影取整后恰好与左上角和右下角的原色一致。两个端点各占 4 字节。真实编码器会尝试多种模式，寻找误差较小的组合。'],
+['量化','每个像素选一种最接近的颜色','沿渐变线取四档。对每个原始像素，比较它与四种候选颜色的通道误差平方和，选最小的一档。只需 00、01、10、11 四个编号，每像素 2 位。'],
+['打包','把端点和 16 个编号装进一个块','17 位控制信息告诉 GPU 如何读这个块。它指定 4×4 权重网格、一个分区和两个 RGBA 端点。端点占 64 位，16 个权重编号占 32 位，余下 15 位未用。'],
+['读权重','GPU 先定位块，再读取像素编号','按纹理坐标找到 4×4 块和块内位置。读取模式和端点后，从权重区取出对应的 2 位编号，查表得到 0、21、43 或 64。黄色标出这两位及所在字节。'],
+['还原','用同一个权重混合四个通道','权重越大，颜色越接近 B。下方展开了选中像素的四个通道。为比较误差，这里展示整块的还原结果，采样时无需保存完整的解压纹理。']
+]
+let picked=5,phase=0,playing=false,timer,seen=false
+const groups=['sourceGrid','weightGrid','destGrid']
+const grids=groups.map((id,g)=>original.map((p,i)=>{
+const btn=document.createElement('button'),c=g?restored[i]:p
+btn.style.setProperty('--swatch',rgb(c));btn.style.setProperty('--fg',c[1]<130?'white':'#152e39')
+btn.style.setProperty('--delay',i*85+'ms')
+btn.textContent=g===1?bits(codes[i]):''
+btn.title='第 '+(1+(i>>2))+' 行，第 '+(1+i%4)+' 列 · '+(g===1?'编号 '+bits(codes[i]):'RGBA '+c.join(', '))
+btn.setAttribute('aria-label',btn.title)
+btn.onclick=()=>tracePixel(i)
+$(id).append(btn);return btn
+}))
+const options=weights.map((w,q)=>{
+const btn=document.createElement('button');btn.innerHTML=bits(q)+'<span>'+w+'</span>'
+btn.title='查看使用此编号的一个像素'
+btn.onclick=()=>{picked=codes.indexOf(q);go(5,false)}
+$('choices').append(btn);return btn
+})
+const tabs=steps.map(([label],i)=>{
+const btn=document.createElement('button');btn.textContent=(i+1)+' '+label;btn.onclick=()=>go(i,false);$('labSteps').append(btn);return btn
+})
+const bar=Array.from({length:128},(_,i)=>{
+const e=document.createElement('i')
+e.style.setProperty('--color',i<17?'#ba9ff6':i<81?'#65ddc5':i<96?'#788e98':'#f8a97e')
+e.style.setProperty('--delay',i*10+'ms')
+$('bitbar').append(e);return e
+})
+const hex=Array.from(bytes,(v,i)=>{
+const e=document.createElement('span');e.textContent=v.toString(16).padStart(2,'0').toUpperCase()
+e.style.setProperty('--delay',i*86+'ms')
+e.dataset.byte=i+1;$('hex').append(e);return e
+})
+const specs=[
+[0,11,'块模式','0x042 指定 4×4 网格、单平面、每个编号 2 位。','所以权重区有 16 个编号。R、G、B、A 共用所选像素的同一个权重。'],
+[11,2,'分区数减一','存的是 0，加 1 得到一个分区。','所以整块 16 个像素共用同一对端点 A 和 B，无需另存分区图案。'],
+[13,4,'端点模式','值 12 表示直接记录两个 RGBA 端点。','本例有空间给每个通道 8 位。绿色区域依次保存 R₀、R₁、G₀、G₁、B₀、B₁、A₀、A₁。']
+]
+const fields=specs.map(([start,n,label,meaning],j)=>{
+const button=document.createElement('button')
+button.innerHTML='<b>'+label+' · 位 '+start+'–'+(start+n-1)+'<code>'+get(start,n).toString(2).padStart(n,'0')+'</code></b>'+meaning
+button.onclick=()=>selectField(j)
+$('fields').append(button);return button
+})
+function selectField(j){
+const [start,n,,,note]=specs[j]
+fields.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===j))
+bar.forEach((el,i)=>el.classList.toggle('focusBit',i>=start&&i<start+n))
+hex.forEach((el,i)=>el.classList.toggle('focusByte',i*8<start+n&&i*8+8>start))
+$('fieldNote').textContent=note
+}
+selectField(0)
+const mapButtons=[]
+const byteHex=v=>v.toString(16).padStart(2,'0').toUpperCase()
+function tracePixel(i){picked=i;go(5,false)}
+for(let r=0;r<4;r++){
+ const line=document.createElement('div')
+ line.innerHTML='<label>第 '+(r+1)+' 行<b>字节 '+(16-r)+'</b>0x'+byteHex(bytes[15-r])+'</label>'
+ for(let col=0;col<4;col++){
+  const k=r*4+col,btn=document.createElement('button'),code=readCode(k)
+  btn.innerHTML='<b>'+bits(code)+'</b>w='+weights[code]
+  btn.setAttribute('aria-label','第 '+(r+1)+' 行第 '+(col+1)+' 列，编号 '+bits(code)+'，权重 '+weights[code])
+  btn.onclick=()=>tracePixel(k);line.append(btn);mapButtons.push(btn)
+ }
+ $('weightRows').append(line)
+}
+$('traceNext').onclick=()=>tracePixel((picked+1)%16)
+function showTrace(pos,q,w,c){
+ const row=1+(picked>>2),col=1+picked%4,idx=pos>>3
+ mapButtons.forEach((el,i)=>el.setAttribute('aria-pressed',i===picked))
+ $('lookup').innerHTML=weights.map((v,i)=>'<span class="'+(i===q?'on':'')+'">'+bits(i)+' → '+v+'</span>').join('')
+ $('traceTitle').textContent='第 '+row+' 行第 '+col+' 列 · 字节 '+(idx+1)+' = 0x'+byteHex(bytes[idx])
+ const raw=bytes[idx].toString(2).padStart(8,'0')
+ $('byteBits').innerHTML=Array.from({length:4},(_,i)=>{
+  const bit=idx*8+7-2*i
+  return '<div class="'+(col===i+1?'on':'')+'">第 '+(i+1)+' 列<b>'+raw.slice(i*2,i*2+2)+'</b>位 '+bit+' → '+(bit-1)+'</div>'
+ }).join('')
+ const pair=raw.slice((col-1)*2,col*2)
+ $('bitsInfo').textContent='上面按位号从高到低显示原始字节。第 '+col+' 列的两位是 '+pair+'。先读到的 '+pair[0]+' 放在编号的低位，后读到的 '+pair[1]+' 放在高位，所以编号写成 '+bits(q)+'。查表得到 w = '+w+'。'
+ const chip=(color,text)=>'<span><i style="background:'+rgb(color)+'"></i>'+text+'</span>'
+ $('mixTrace').innerHTML=chip(a,'A × '+(64-w)+'/64')+' ＋ '+chip(b,'B × '+w+'/64')+' → '+chip(c,'还原色')+'<strong>RGBA ('+c.join(', ')+')</strong>'
+}
+function render(){
+const q=readCode(picked),w=weights[q],p=original[picked],c=restored[picked],pos=127-2*picked
+lab.dataset.phase=phase;lab.classList.toggle('running',playing)
+tabs.forEach((t,i)=>i===phase?t.setAttribute('aria-current','step'):t.removeAttribute('aria-current'))
+$('labHeading').textContent=steps[phase][1];$('labText').textContent=steps[phase][2]
+$('labPlay').textContent=playing?'Ⅱ 暂停':'▶ 播放'
+grids.forEach((grid,g)=>grid.forEach((e,i)=>{
+e.setAttribute('aria-pressed',i===picked)
+e.classList.toggle('fly',phase===[0,2,5][g]||(phase===4&&g===2&&i===picked))
+}))
+options.forEach((e,i)=>e.classList.toggle('chosen',i===q))
+$('marker').style.left=(phase===1?100:phase===0?0:100*w/64)+'%'
+bar.forEach((e,i)=>{e.classList.toggle('hit',i===pos||i===pos-1);e.classList.toggle('fly',phase===3)})
+hex.forEach((e,i)=>{e.classList.toggle('hit',i===(pos>>3));e.classList.toggle('fly',phase===3)})
+showTrace(pos,q,w,c)
+$('coord').textContent='第 '+(1+(picked>>2))+' 行，第 '+(1+picked%4)+' 列　·　'+bits(q)+' → w = '+w
+$('pair').innerHTML='<span><i style="background:'+rgb(p)+'"></i>原色</span>→<span><i style="background:'+rgb(c)+'"></i>还原色</span>'
+$('errors').textContent='编码时比较四档的误差平方和，数值越小越接近原色。'+palette.map((color,i)=>bits(i)+' 档 '+distance(color,p)).join('　')+'。因此选 '+bits(q)+'。'
+$('expression').textContent='端点 A ('+a.join(', ')+') × '+(64-w)+'/64 ＋ 端点 B ('+b.join(', ')+') × '+w+'/64'
+$('channels').innerHTML=['R 红','G 绿','B 蓝','A 透明度'].map((k,i)=>'<div><b>'+k+'　'+p[i]+' → '+c[i]+'</b>('+a[i]+' × '+(64-w)+' + '+b[i]+' × '+w+') ÷ 64</div>').join('')
+$('loss').textContent='还原值减去原值为 ('+c.map((v,i)=>v-p[i]).join(', ')+')。'+(distance(p,c)?'多个原色共用同一档，省下了空间，也丢失了部分色彩细节。':'这个像素刚好可以精确表示。选择其他像素看看量化误差。')+' 通道结果按下方整数规则计算。'
+}
+function go(n,run){
+seen=true;clearTimeout(timer);phase=(n+6)%6;playing=run;render()
+if(run)timer=setTimeout(()=>{if(phase===5){playing=false;render()}else go(phase+1,true)},6500)
+}
+$('labPrev').onclick=()=>go(phase-1,false)
+$('labNext').onclick=()=>go(phase+1,false)
+$('labPlay').onclick=()=>go(!playing&&phase===5?0:phase,!playing)
+$('labReset').onclick=()=>go(0,true)
+render()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+const io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!seen){go(0,true);io.disconnect()}},{threshold:.6})
+io.observe($('labSteps'))
+}
+const fitSteps=[
+ ['求平均色','把 16 个像素看成 16 个颜色点','分别对 16 个 R、G、B 求平均，得到色群的中心 M。圆点的颜色与原图一致，编号保留了它在原图中的位置。'],
+ ['找方向','找出颜色变化最明显的方向','分别挑出 R、G、B 高于各自平均值的像素。对每组，把像素相对中心的 RGB 偏移向量加起来，选最长的向量作为方向。本例三组恰好相同。'],
+ ['定端点','所有点落到线上，两头就是初始端点','沿垂直方向把各颜色投影到直线上。取最左和最右的投影点，得到 A、B，再将各通道取整。端点由投影计算得到，未必等于某个原始像素。'],
+ ['算权重','看投影点从 A 走向 B 走了多远','把 A 记作 0，B 记作 1。沿线距离除以线段总长，得到连续权重 t。乘 64 后就能和 GPU 的四档权重放在同一把尺上比较。'],
+ ['量化','用 2 位编号代替连续权重','本例只能选 00、01、10、11，分别对应 0、21、43、64。用取整后的 A、B 解码四种候选颜色，再比较它们与原色的 RGB 误差平方和，选误差最小的一档。'],
+ ['逐格编码','多个原色可以共用一个编号','每列圆点使用同一档权重。16 个像素各用 2 位，总共占 32 位。切换下方像素查看误差，或者逐个播放整块的选择过程。']
+]
+let fi=5,fs=0,autoFit=false,sweep=false,fitTimer,fitSeen=false
+const num=(v,d=2)=>Number(v.toFixed(d))
+const vec=(p,d=2)=>'('+p.map(v=>num(v,d)).join(', ')+')'
+const swatch=c=>'<i style="background:'+rgb(c.map(Math.round))+'"></i>'
+const fx=t=>42+536*t
+const projectY=(d,i)=>114-36*(d[1]-unit[1]*positions[i])
+const fitButton=(parent,html,click)=>{
+ const el=document.createElement('button');el.innerHTML=html;el.onclick=click;$(parent).append(el);return el
+}
+const fTabs=fitSteps.map(([title],i)=>fitButton('fitSteps',(i+1)+' '+title,()=>fitGo(i,false)))
+function chooseFit(i){fi=i;fitGo(fs<3?3:fs,false)}
+// Choose the higher-contrast label without changing the sample color.
+function labelColor(rgb) {
+ const linear = rgb.slice(0,3).map(n => n / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+ const luminance = .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2]
+ return luminance > Math.sqrt(.0525) - .05 ? 'black' : 'white'
+}
+const fCells=original.map((c,i)=>{
+ const btn=fitButton('fitPixels',i+1,()=>chooseFit(i))
+ btn.title='像素 '+(i+1)+' · RGB '+vec(points[i])
+ btn.style.setProperty('--swatch',rgb(c));btn.style.setProperty('--fg',labelColor(c))
+ return btn
+})
+const fCodes=codes.map((q,i)=>fitButton('fitCodes','<span>#'+(i+1)+'</span>'+bits(q),()=>chooseFit(i)))
+const fDots=points.map((p,i)=>{
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g')
+ g.setAttribute('class','fitDot')
+ g.innerHTML='<circle r="12" fill="'+rgb(p)+'" stroke="white" stroke-width="1.5"/><text y="4.5" fill="'+labelColor(p)+'">'+(i+1)+'</text>'
+ g.onclick=()=>chooseFit(i);$('fitDots').append(g);return g
+})
+const mx=fx(-minPos/(maxPos-minPos))
+$('fitMean').innerHTML='<path d="M'+mx+' 33V182" stroke="#396372" stroke-dasharray="3 4"/><circle cx="'+mx+'" cy="114" r="7" fill="#fff" stroke="#122d38" stroke-width="2"/><text x="'+mx+'" y="21" fill="#25505b">M</text>'
+const fTag=(x,y,label)=>'<text x="'+x+'" y="'+y+'" fill="#244853">'+label+'</text>'
+function renderFit(){
+ const p=points[fi],q=codes[fi],w=weights[q],t=ideals[fi],u=t*64
+ const errors=palette.map(c=>distance(original[fi],c)),x=fx(t),snap=fx(w/64)
+ const projections=fs>=2,quant=fs>=4
+ fTabs.forEach((el,i)=>i===fs?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'))
+ $('fitPlay').textContent=autoFit?'Ⅱ 暂停':'▶ 播放'
+ $('fitSweep').textContent=sweep?'Ⅱ 暂停逐格':'逐个演算 16 格'
+ $('fitH').textContent=fitSteps[fs][1];$('fitP').textContent=fitSteps[fs][2]
+ $('fitPoint').innerHTML=swatch(p)+'#'+(fi+1)+' RGB '+vec(p)
+ $('plotName').textContent=['16 个原色与平均色','经过平均色的拟合线','从最小到最大投影','连续权重 t','投影位置 → 量化档位','四档权重分组'][fs]
+ $('fitAnnotation').textContent=fs<2?'横向表示沿拟合方向的位置，纵向放大了偏离直线的一个分量。计算使用完整 RGB。':fs<4?'为避免重叠，编号圆点上下错开。虚线与渐变线相交的位置才是投影点。':fs===4?'橙色线段表示从连续位置移动到所选档位的距离。':'按权重分列，列内按原像素编号排列。'
+ $('fitAxis').style.opacity=fs?1:0
+ $('fitMean').style.opacity=fs<2?1:0
+ if(fs===1){
+  $('fitAnnotation').textContent='三组都选中相同的 8 个点，偏移之和为 '+vec(bestDir)+'。以 M 为起点，沿这个方向画出渐变线。'
+ }
+ $('fitLine').style.strokeDashoffset=fs?0:536
+ $('fitTicks').innerHTML=fs<2?'':(quant?weights:[0,64]).map(v=>{
+ const xx=fx(v/64)
+ return '<path d="M'+xx+' 101V129" stroke="#173a47" stroke-width="2"/>'+fTag(xx,235,quant?bits(weights.indexOf(v))+'·'+v:v?'B · 1':'A · 0')
+ }).join('')
+ let drops=''
+ const stack=[0,0,0,0]
+ fDots.forEach((g,i)=>{
+  const sel=i===fi,dx=fx(ideals[i]),dy=projectY(offsets[i],i),n=codes[i]
+  const order=ideals.filter(v=>v<ideals[i]).length
+  let left=dx,top=dy
+  if(projections){
+   top=fs===4&&sel?19:[52,170,81,198][order%4]
+   if(fs===5){
+    left=fx(weights[n]/64)
+    top=[84,144,55,173,26,202][stack[n]++]
+   }else if(fs===4&&sel)left=snap
+   drops+='<path d="M'+left+' '+top+'V114" stroke="'+(sel?'#c34e20':'#b6c9c9')+'" stroke-dasharray="3 3"/><circle cx="'+left+'" cy="114" r="'+(sel?5:3)+'" fill="'+(sel?'#c34e20':'#fff')+'" stroke="#365864"/>'
+  }
+  g.style.transform='translate('+left+'px,'+top+'px)'
+  const circle=g.firstElementChild
+  circle.setAttribute('stroke',sel?'#d54c12':'white')
+  circle.setAttribute('stroke-width',sel?3:1.5)
+  fCells[i].style.opacity=fs===1&&offsets[i][0]<0?'.35':'1'
+  fCells[i].setAttribute('aria-pressed',sel);fCodes[i].setAttribute('aria-pressed',sel)
+ })
+
+ $('fitDrops').innerHTML=drops
+ $('fitPick').innerHTML=fs===3?'<path d="M42 17H'+x+'" stroke="#c34e20" stroke-width="2"/>'+fTag(Math.max(88,Math.min(530,x+55)),22,'t='+num(t,3)):fs===4?'<path d="M'+x+' 114H'+snap+'" stroke="#ea5920" stroke-width="5"/><circle cx="'+x+'" cy="114" r="5" fill="white" stroke="#c34e20" stroke-width="2"/>':''
+ $('fitModel').innerHTML=[['平均色 M',mean,mean],['端点 A',ends[0],A],['端点 B',ends[1],B]].map(([title,raw,rounded],i)=>'<div>'+swatch(rounded)+'<b>'+title+'</b><span>'+vec(raw)+(i?' → '+vec(rounded.slice(0,3)):'')+'</span></div>').join('')
+ $('fitWhich').textContent='像素 #'+(fi+1)+' · 第 '+(1+(fi>>2))+' 行第 '+(1+fi%4)+' 列'
+ $('fitResult').innerHTML='沿线距离 '+num(positions[fi]-minPos)+' ÷ 全长 '+num(maxPos-minPos)+' ≈ <b>'+num(t,4)+'</b>　× 64 ≈ <b>'+num(u)+'</b>　→ 选权重 <b>'+w+'</b>　→ 编号 <b>'+bits(q)+'</b>'
+ $('fitNeedle').textContent=num(u);$('fitNeedle').style.left=(100*t)+'%'
+ $('fitStops').innerHTML=weights.map((v,k)=>'<span class="'+(k===q?'winner':'')+'" style="left:'+v/64*100+'%">'+v+'</span>').join('')
+ $('fitErrors').innerHTML=palette.map((c,k)=>'<div class="'+(k===q?'best':'')+'">'+swatch(c)+bits(k)+' · w='+weights[k]+'<span>'+vec(c.slice(0,3))+'</span><strong>误差 '+errors[k]+'</strong></div>').join('')
+ const delta=sub(p,restored[fi])
+ $('fitLoss').textContent='选中 '+bits(q)+'，因为 '+delta.map(v=>'('+v+')²').join(' + ')+' = '+errors[q]+'，是四档中的最小误差。下方按原图行序列出 16 个编号。'
+ $('fitFormula').innerHTML='<p>① 平均色 M = Σ RGB ÷ 16 = '+vec(mean,4)+'。像素 P = '+vec(p)+'，相对中心的偏移 P − M = '+vec(offsets[fi],4)+'。</p><p>② 按 R、G、B 分别大于各自均值分组，同一个点可进入多组。三组偏移之和分别为 '+directions.map(d=>vec(d)).join('、')+'。取最长向量，除以其长度，得到单位方向 d ≈ '+vec(unit,5)+'。</p><p>③ 投影坐标 s = (P − M) · d ≈ '+num(positions[fi],4)+'。16 个 s 中最小为 '+num(minPos,4)+'，最大为 '+num(maxPos,4)+'。初始端点分别是 M + sₘᵢₙ × d 和 M + sₘₐₓ × d，取整后得到图中的两个 RGB 值。</p><p>④ 连续权重 t = (s − sₘᵢₙ) ÷ (sₘₐₓ − sₘᵢₙ) ≈ '+num(t,5)+'。用未取整的投影位置求 t，再以取整后的端点比较各档的实际还原色。每档误差为 (R − R′)² + (G − G′)² + (B − B′)²。Alpha 恒定，误差为 0。</p>'
+}
+function fitGo(stage,run,scan=false){
+ clearTimeout(fitTimer);fitSeen=true;fs=(stage+6)%6;autoFit=run;sweep=scan;renderFit()
+ if(scan)fitTimer=setTimeout(()=>{if(fi<15){fi++;fitGo(5,false,true)}else fitGo(5,false)},1500)
+ else if(run)fitTimer=setTimeout(()=>{if(fs===5)fitGo(5,false);else fitGo(fs+1,true)},6200)
+}
+$('fitPrev').onclick=()=>fitGo(fs-1,false)
+$('fitNext').onclick=()=>fitGo(fs+1,false)
+$('fitPlay').onclick=()=>fitGo(fs===5&&!autoFit?0:fs,!autoFit)
+$('fitReset').onclick=()=>{fi=5;fitGo(0,true)}
+$('fitSweep').onclick=()=>{if(!sweep)fi=0;fitGo(5,false,!sweep)}
+renderFit()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const watch=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!fitSeen){fitGo(0,true);watch.disconnect()}},{threshold:.65})
+ watch.observe($('fitSteps'))
+}
+const epNames=['红','绿','蓝','Alpha'],epChannels=['R','G','B','A']
+const epData=Array.from({length:8},(_,i)=>{
+ const start=17+i*8,channel=i>>1,which=i%2,value=get(start,8)
+ return {start,channel,which,value,name:epChannels[channel]+(which?'₁':'₀'),binary:value.toString(2).padStart(8,'0')}
+})
+let epIndex=1,epRun=false,epTimer,epSeen=false
+const epOptions=[[],[]],epOrder=[]
+function epButton(i,content,parent){
+ const button=document.createElement('button')
+ button.innerHTML=content
+ button.onclick=()=>epShow(i,false)
+ parent.append(button);return button
+}
+;[a,b].forEach((color,which)=>{
+ const box=document.createElement('div')
+ box.innerHTML='<i style="background:'+rgb(color)+'"></i><b>端点 '+(which?'B':'A')+'</b>'
+ color.forEach((value,k)=>epOptions[which].push(epButton(k*2+which,epNames[k]+'<strong>'+value+'</strong>',box)))
+ $('epColors').append(box)
+})
+epData.forEach(({start,name,value,binary,channel},i)=>{
+ const button=epButton(i,'<strong>'+name+' · '+value+'</strong><span>'+binary+'</span>位 '+start+'–'+(start+7),$('epOrder'))
+ button.style.setProperty('--t',['#da7860','#24ab85','#639acd','#a28dc6'][channel])
+ epOrder.push(button)
+})
+function epShow(index,run,animate=true){
+ clearTimeout(epTimer)
+ epIndex=(index+8)%8;epRun=run
+ const {start,name,channel,which,value,binary}=epData[epIndex],j=start>>3
+ $('epPlay').textContent=run?'Ⅱ 暂停':'▶ 播放'
+ epOrder.forEach((btn,i)=>{
+  btn.setAttribute('aria-pressed',i===epIndex)
+  epOptions[i%2][i>>1].setAttribute('aria-pressed',i===epIndex)
+ })
+ bar.forEach((el,i)=>el.classList.toggle('epMarked',i>=start&&i<start+8))
+ hex.forEach((el,i)=>el.classList.toggle('epMarked',i===j||i===j+1))
+ $('epCount').textContent='通道 '+(epIndex+1)+' / 8'
+ $('epTitle').textContent=name+' · 端点 '+(which?'B':'A')+' 的'+epNames[channel]+'通道 · 位 '+start+'–'+(start+7)
+ const order=[7,6,5,4,3,2,1,0]
+ const cell=(digit,sub,cls)=>'<div class="epBit '+cls+'">'+digit+'<small>'+sub+'</small></div>'
+ $('epBytes').innerHTML='<div class="epHead"><b></b>'+order.map(k=>'<span>b'+k+'</span>').join('')+'</div>'+[j,j+1].map(n=>
+ '<div><b>第 '+(n+1)+' 字节<span>0x'+byteHex(bytes[n])+'</span></b>'+order.map(k=>{
+ const pos=n*8+k
+ return cell(get(pos,1),pos,pos===start+7?'hi':pos>=start&&pos<start+7?'lo':'')
+ }).join('')+'</div>').join('')
+ $('epJoin').innerHTML='<div class="epJoinRow"><b>拼回 '+name+'<span>0x'+byteHex(value)+' = '+value+'</span></b>'+order.map(k=>cell(binary[7-k],'2'+['⁰','¹','²','³','⁴','⁵','⁶','⁷'][k],k===7?'hi':'lo')).join('')+'</div>'
+ $('epNote').textContent='把位 '+(start+7)+' 的 '+binary[0]+' 放到最左边，再接上位 '+(start+6)+'～'+start+' 的 '+binary.slice(1)+'，得到 '+binary+'。十进制值为 '+(128*Number(binary[0]))+' + '+(value&127)+' = '+value+'。'
+ if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const sources=[$('epBytes').querySelector('.hi'),...$('epBytes').querySelectorAll('.lo')]
+  $('epJoin').querySelectorAll('.epBit').forEach((dest,i)=>{
+   const src=sources[i].getBoundingClientRect(),end=dest.getBoundingClientRect()
+   dest.animate([{transform:'translate('+(src.x-end.x)+'px,'+(src.y-end.y)+'px)',opacity:0},{opacity:1,offset:.15},{transform:'translate(0,0)',opacity:1}],{duration:720,delay:i?100+i*75:900,easing:'ease-in-out',fill:'backwards'})
+  })
+ }
+ if(run)epTimer=setTimeout(()=>{if(epIndex===7){epRun=false;$('epPlay').textContent='▶ 播放'}else epShow(epIndex+1,true)},3600)
+}
+$('epPlay').onclick=()=>epShow(!epRun&&epIndex===7?0:epIndex,!epRun,!epRun)
+$('epPrev').onclick=()=>epShow(epIndex-1,false)
+$('epNext').onclick=()=>epShow(epIndex+1,false)
+$('epReplay').onclick=()=>epShow(0,true)
+$('endpoints').addEventListener('click',()=>{epSeen=true})
+epShow(1,false,false)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+ if(entries[0].isIntersecting&&!epSeen){epSeen=true;epShow(0,true);observer.disconnect()}
+ },{threshold:.55})
+ observer.observe($('epPanel'))
+}
+})()
+;(()=>{
+const levels=[2,3,4,5,6,8,10,12,16,20,24,32,40,48,64,80,96,128,160,192,256]
+const scales=[1,8,2,7,13,3,10,18,4,13,23,5,16,28,6,19,33,7,22,38,8]
+const ise=(count,q)=>Math.ceil(count*scales[q]/[1,5,1,3,5,1,3,5,1,3,5,1,3,5,1,3,5,1,3,5,1][q])
+const weightSets=[[0, 64], [0, 32, 64], [0, 21, 43, 64], [0, 16, 32, 48, 64], [0, 12, 25, 39, 52, 64], [0, 9, 18, 27, 37, 46, 55, 64], [0, 7, 14, 21, 28, 36, 43, 50, 57, 64], [0, 5, 11, 17, 23, 28, 36, 41, 47, 53, 59, 64], [0, 4, 8, 12, 17, 21, 25, 29, 35, 39, 43, 47, 52, 56, 60, 64], [0, 3, 6, 9, 13, 16, 19, 23, 26, 29, 35, 38, 41, 45, 48, 51, 55, 58, 61, 64], [0, 2, 5, 8, 11, 13, 16, 19, 22, 24, 27, 30, 34, 37, 40, 42, 45, 48, 51, 53, 56, 59, 62, 64], [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64]]
+const ui=['modeGrid','modeQ','modePlane','modeCh'].map($)
+const [grid,quant,planes,channel]=ui
+const digits=(v,n)=>v.toString(2).padStart(n,'0')
+for(let x=4;x>=2;x--)for(let y=4;y>=2;y--)grid.add(new Option(x+' × '+y,''+x+y))
+weightSets.forEach((s,q)=>quant.add(new Option(s.length+' 档',q)))
+const sections=['控制','端点','未用','选择','权重'],colors=['ctrl','ep','pad','sel','wt']
+const makeStrip=(node,arr)=>arr.forEach((n,i)=>{
+ const el=node.children[i]||node.appendChild(document.createElement('i'))
+ el.style.setProperty('--c','var(--'+colors[i]+')')
+ el.style.setProperty('--count',Math.max(1,n))
+ el.style.width=n/128*100+'%'
+})
+function budget(count,q,dual){
+ const w=ise(count,q),selector=dual*2,room=111-selector-w
+ let ep=20
+ while(ep>=4&&ise(8,ep)>room)ep--
+ const issue=w<24?'权重不足 24 位':w>96?'权重超过 96 位':ep<4?'端点不足 21 位':''
+ const e=issue?0:ise(8,ep),pad=room-e
+ return {w,ep,e,pad,room,issue,arr:issue?[0,0,0,0,0]:[17,e,pad,selector,w]}
+}
+const examples=[
+ ['44',2,1,'从前面的 0x042 开始。16 个位置各用 2 位，权重只占 32 位，两个 RGBA 端点可以保留完整的 8 位通道。'],
+ ['44',5,1,'改成 8 档，权重增加 16 位。原先 15 位空余已经不够，端点可用空间只剩 63 位，需要降低端点精度。'],
+ ['44',11,1,'改成 32 档，权重占去 80 位。端点只剩 31 位预算，每个分量最多 12 档。更细的权重不保证更好的画质。'],
+ ['34',5,1,'缩到 3×4 个权重点，仍覆盖 4×4 个像素。GPU 按位置插值出缺少的权重，节省的空间可以留给端点。'],
+ ['44',2,2,'双平面让一个通道使用独立权重。4 档时两套权重共 64 位，另用 2 位指定通道。'],
+ ['44',0,1,'试试单平面 2 档。16 个权重只占 16 位，低于格式下限。这种组合不能编码。'],
+ ['44',0,2,'保持 2 档，换成双平面。32 个权重正好占 32 位，符合范围。档位是否合法与网格、平面数有关。']
+]
+let step=0,run=false,timeout,focus='Q',lastMode=-1
+const cells=Array.from({length:11},(_,k)=>{
+ const el=document.createElement('button')
+ el.onclick=()=>{stop();focus=el.dataset.group;paint()}
+ $('modeBits').append(el);return el
+})
+const table=$('modeTable')
+table.innerHTML='<span>H / R</span>'+[2,3,4,5,6,7].map(v=>'<span>'+digits(v,3)+'</span>').join('')
+const choicesQ=weightSets.map((set,q)=>{
+ if(q%6===0){const label=document.createElement('span');label.textContent='H='+Math.floor(q/6);table.append(label)}
+ const btn=document.createElement('button')
+ btn.textContent=set.length+' 档';btn.onclick=()=>{quant.value=q;manual('Q')};table.append(btn);return btn
+})
+const compare=$('modeCompare')
+compare.innerHTML='<div><span>档位</span><span>完整 128 位</span><span>权重</span><span>端点</span><span>未用</span><span>分量档数</span></div>'
+const rows=weightSets.map((set,q)=>{
+ const el=document.createElement('button')
+ el.onclick=()=>{quant.value=q;manual('Q')}
+ compare.append(el);return el
+})
+function paint(story){
+ const [x,y]=[...grid.value].map(Number),q=+quant.value,dual=+planes.value-1,count=x*y*(dual+1)
+ const r=q%6+2,h=Math.floor(q/6),aa=y-2,short=x!==4
+ const mode=(dual<<10)|(h<<9)|(short?(256|((x-2)<<7)|12):0)|(aa<<5)|((r&1)<<4)|(r>>1)
+ const groups=['P','H','B','B','A','A','Q','L','L','Q','Q']
+ const labels=['D','H',short?'L':'B','B','A','A','R₀','L','L','R₂','R₁']
+ if(short)groups[2]='L'
+ const palette={P:'#dac5ff',H:'#f6a677',Q:'#ffcb98',B:'#9fe4d9',A:'#66c8b5',L:'#abd3eb'}
+ const help={
+ P:'D = '+dual+'，决定有 '+(dual+1)+' 套权重。双平面具体分给哪个通道由权重区前的 2 位决定。',
+ H:'H = '+h+'，选择'+(h?'高档组 10、12、16、20、24、32':'低档组 2、3、4、5、6、8')+'。只切换 H，档位索引就相差 6。',
+ Q:'把 b1、b0、b4 依次拼成 R₂R₁R₀ = '+digits(r,3)+'，即 '+r+'。减 2 后得到组内索引，再按 H 选择高低档组。',
+ A:'尺寸字段 A = b6:b5 = '+digits(aa,2)+'，即 '+aa+'。网格高度为 2 + '+aa+' = '+y+'。',
+ B:short?'此布局只用 b7 作为 B。网格宽度为 2 + '+(x-2)+' = '+x+'。':'尺寸字段 B = b8:b7 = 00。网格宽度为 4 + 0 = 4。',
+ L:short?'b3:b2 = 11 且 b8 = 1，采用窄网格布局。宽度为 2 + b7，高度为 2 + A。':'b3:b2 = 00，采用宽度为 4 + B、高度为 2 + A 的布局。'
+ }
+ cells.forEach((el,k)=>{
+  const bit=(mode>>(10-k))&1
+  el.innerHTML='b'+(10-k)+'<b>'+bit+'</b>'+labels[k]
+  el.dataset.group=groups[k];el.style.setProperty('--shade',palette[groups[k]])
+  el.setAttribute('aria-pressed',groups[k]===focus)
+  el.classList.remove('flip')
+  if(lastMode>=0&&((lastMode^mode)>>(10-k)&1)){void el.offsetWidth;el.classList.add('flip')}
+ })
+ lastMode=mode
+ choicesQ.forEach((el,i)=>el.setAttribute("aria-pressed",i===q))
+ $('modeHex').textContent='0x'+mode.toString(16).toUpperCase().padStart(3,'0')+' · '+digits(mode,11)
+ $('modeHelp').textContent=help[focus]
+ channel.disabled=!dual
+ const b=budget(count,q,dual)
+ $('modeStory').textContent=story||('当前尝试用 '+x+'×'+y+' 网格、'+levels[q]+' 档、'+(dual?'双':'单')+'平面。'+(b.issue?b.issue+'，请调整设置。':'共 '+count+' 个权重，两个端点实际占 '+b.e+' 位。'))
+ let mesh=''
+ for(let i=0;i<16;i++)mesh+='<rect x="'+(i%4*20+1)+'" y="'+((i>>2)*20+1)+'" width="18" height="18" rx="2" fill="#3d6170"/>'
+ for(let j=0;j<y;j++)for(let i=0;i<x;i++)mesh+='<circle cx="'+(10+i*60/(x-1))+'" cy="'+(10+j*60/(y-1))+'" r="4.3" fill="currentColor"/>'
+ $('modeMesh').innerHTML=Array.from({length:1+dual},(_,i)=>'<svg viewBox="0 0 80 80" aria-hidden="true" style="color:'+(i?'#45639a':'#236960')+'">'+mesh+'</svg>').join('')
+ $('modeXY').textContent=(short?'L = 11 且 b8 = 1，宽 2 + '+(x-2):'L = 00，宽 4 + 0')+'，高 2 + '+aa+'。每个平面 '+x*y+' 个圆点，底下的 16 格是像素。'+(x*y<16?'网格较稀时，GPU 插值求出各像素权重。':'每个像素对应一个权重点。')
+ $('modeIndex').textContent='R = '+digits(r,3)+'₂ = '+r+'，H = '+h+'。索引 = R − 2 + 6H = '+q+'。从 0 开始查表，得到 '+levels[q]+' 档。'
+ $('modeValues').textContent='可用权重（由小到大）为 '+weightSets[q].join('、')+'。这些值由格式规定，无需逐块写入。'
+ $('modePlanes').innerHTML=['R','G','B','α'].map((v,i)=>'<span class="'+(dual&&i===channel.selectedIndex?'second':'')+'">'+v+'<br>P'+(dual&&i===channel.selectedIndex?2:1)+'</span>').join('')
+ $('modeRouting').textContent=dual?'D = 1。选择码 '+digits(channel.selectedIndex,2)+' 让 '+channel.value+' 用 P2，其他三个通道用 P1。00、01、10、11 依次选 R、G、B、Alpha。两套权重交错存放。':'D = 0。四个通道共用 P1，无需通道选择位。双平面仍共用同一对 RGBA 端点。'
+ $('modeStatus').classList.toggle('bad',!!b.issue)
+ $('modeStatus').textContent=b.issue?'不可用 · '+b.issue:'有效 · 共 128 位'
+ makeStrip($('modeBar'),b.arr)
+ $('modeBar').classList.toggle('invalid',!!b.issue)
+ $('modeLegend').innerHTML=b.issue?'此组合没有合法的 128 位布局。':b.arr.map((n,i)=>'<span style="--c:var(--'+colors[i]+')">'+sections[i]+' '+n+' 位'+(n?' · '+b.arr.slice(0,i).reduce((s,v)=>s+v,0)+'–'+(b.arr.slice(0,i+1).reduce((s,v)=>s+v,0)-1):'')+'</span>').join('')
+ const div=[1,5,1,3,5,1,3,5,1,3,5,1][q]
+ $('modeBudget').innerHTML='权重数 = '+x+' × '+y+' × '+(dual+1)+' = '+count+'。权重位数 = '+(div===1?count+' × '+scales[q]:'⌈'+count+' × '+scales[q]+' / '+div+'⌉')+' = '+b.w+'。<br>'+(b.issue?(b.w<24||b.w>96?'权重区必须占 24～96 位。尝试改变网格大小、档位或平面数。':'扣除控制信息和权重后只剩 '+b.room+' 位。8 个端点分量最低需 6 档，共 21 位。'):'端点预算 = 128 − 17 − '+b.w+(dual?' − 2':'')+' = '+b.room+' 位。8 个分量各有 <strong>'+levels[b.ep]+' 档</strong>，共用 <strong>'+b.e+' 位</strong>，余下 '+b.pad+' 位未用。')
+ rows.forEach((el,i)=>{
+ const t=budget(count,i,dual)
+ el.classList.toggle('bad',!!t.issue);el.setAttribute('aria-pressed',i===q)
+ el.innerHTML='<b>'+levels[i]+'</b>'+(t.issue?'<span class="why">'+t.issue+'</span>':'<span class="miniBudget"></span>')+'<span>'+t.w+'</span>'+(t.issue?'<span>—</span>'.repeat(3):'<span>'+t.e+'</span><span>'+t.pad+'</span><span>'+levels[t.ep]+'</span>')
+ if(!t.issue)makeStrip(el.children[1],t.arr)
+ })
+}
+function stop(){run=false;clearTimeout(timeout);$('modePlay').textContent='▶ 播放对比'}
+function manual(group){stop();focus=group;paint()}
+ui.forEach((el,i)=>el.onchange=()=>manual(['L','Q','P','P'][i]))
+function demo(n,play){
+ stop();step=n%examples.length
+ const [g,q,p,story]=examples[step]
+ grid.value=g;quant.value=q;planes.value=p;channel.selectedIndex=3
+ focus=['Q','Q','H','L','P','Q','P'][step];paint(story)
+ if(play){run=true;$('modePlay').textContent='Ⅱ 暂停';timeout=setTimeout(()=>step===examples.length-1?stop():demo(step+1,true),5600)}
+}
+$('modePlay').onclick=()=>run?stop():demo(step===examples.length-1?0:step,true)
+$('modeStep').onclick=()=>demo(step+1,false)
+$('modeReset').onclick=()=>demo(0,false)
+demo(0,false)
+})()
+</script>
+</html>
