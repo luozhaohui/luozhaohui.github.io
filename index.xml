@@ -49,7 +49,9 @@
         <description>&lt;h2 id=&#34;简介&#34;&gt;简介&lt;/h2&gt;
 &lt;p&gt;ASTC（Adaptive Scalable Texture Compression，自适应可伸缩纹理压缩）是一种 GPU 可以直接采样的有损压缩格式。&lt;strong&gt;ASTC 的核心思路是让一小块纹理中的像素共享一块“调色板”，用少量基准色（颜色端点）和混合比例（权重），通过插值还原丰富的颜色。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;就像画家用深蓝和白色调出从藏蓝到天蓝的各种蓝色，ASTC 也可以只记下两种颜料和一组配比编号。在下文的四档权重示例中，GPU 采样时先根据编号查表得到混合比例，再按比例“调出”所需的颜色。&lt;/p&gt;
-&lt;div id=&#34;lab&#34; data-lab=&#34;astc-memory&#34; data-src=&#34;https://luozhaohui.github.io/labs/astc-memory/&#34;&gt;&lt;/div&gt;</description>
+&lt;div id=&#34;lab&#34; data-lab=&#34;astc-memory&#34; data-src=&#34;https://luozhaohui.github.io/labs/astc-memory/&#34;&gt;
+      &lt;a href=&#34;https://luozhaohui.github.io/labs/astc-memory/&#34;&gt;打开独立演示 →&lt;/a&gt;
+    &lt;/div&gt;</description>
       
     </item>
     

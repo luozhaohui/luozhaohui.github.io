@@ -81,7 +81,7 @@
   <meta itemprop="description" content="从一张 2048 × 2048 的纹理算到一个像素，看看 ASTC 怎样用 16 字节记录一块颜色，以及这样做损失了什么。">
   <meta itemprop="datePublished" content="2026-12-21T21:00:00+08:00">
   <meta itemprop="dateModified" content="2026-12-21T21:00:00+08:00">
-  <meta itemprop="wordCount" content="214">
+  <meta itemprop="wordCount" content="221">
   <meta itemprop="keywords" content="计算机图形学,纹理压缩">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="ASTC 如何省下 75% 的纹理内存？">
@@ -97,7 +97,7 @@
 <![endif]-->
 
 
-<link rel="stylesheet" href="/css/palette.css"><link rel="stylesheet" href="/css/jane.min.a1f41b180bce3c441ade4703580f8f851bdf4ce10185b3cf84791f6ea52f3791.css"><script defer src="/js/lab.min.772618e8967c5458dba48fe1d5bb4ed76d0a1f1b0e8da7d40f37dda1b972a3f2.js"></script>
+<link rel="stylesheet" href="/css/palette.css"><link rel="stylesheet" href="/css/jane.min.a1f41b180bce3c441ade4703580f8f851bdf4ce10185b3cf84791f6ea52f3791.css"><script defer src="/js/lab.min.35ed7cd13fd627db41835e0e46556a311b65caf10e314388c3ac1247a4209256.js"></script>
   <style>
     #lab { scroll-margin-top: 72px; }
     #lab iframe { display: block; width: 100%; margin: 0; border: 0; }
@@ -296,7 +296,9 @@
           <h2 id="简介">简介</h2>
 <p>ASTC（Adaptive Scalable Texture Compression，自适应可伸缩纹理压缩）是一种 GPU 可以直接采样的有损压缩格式。<strong>ASTC 的核心思路是让一小块纹理中的像素共享一块“调色板”，用少量基准色（颜色端点）和混合比例（权重），通过插值还原丰富的颜色。</strong></p>
 <p>就像画家用深蓝和白色调出从藏蓝到天蓝的各种蓝色，ASTC 也可以只记下两种颜料和一组配比编号。在下文的四档权重示例中，GPU 采样时先根据编号查表得到混合比例，再按比例“调出”所需的颜色。</p>
-<div id="lab" data-lab="astc-memory" data-src="/labs/astc-memory/"></div>
+<div id="lab" data-lab="astc-memory" data-src="/labs/astc-memory/">
+      <a href="/labs/astc-memory/">打开独立演示 →</a>
+    </div>
         </div>
 
         
