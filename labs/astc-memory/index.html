@@ -336,7 +336,6 @@ nav{padding:10px 24px}.lane{padding:8px 18px}.unit svg{height:52px;margin:1px au
 @media(max-width:520px){#modeTable,#modeTable button{font-size:11px}#modeTable{gap:2px}}
 h1{font-size:clamp(30px,4.3vw,52px);font-weight:780;letter-spacing:-.035em}
 h1 em{font-style:normal;color:#007567;white-space:nowrap}
-.intro strong{display:block;margin:10px 0;color:var(--ink)}
 .intro b{color:var(--ink);white-space:nowrap}
 #exact{font-size:13px;color:var(--muted);margin:10px 4px}
 #history{padding:25px 28px;margin-top:24px;scroll-margin-top:12px}
@@ -361,7 +360,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 .toc a{display:inline-block;padding:3px 0;text-underline-offset:4px;text-decoration-color:var(--accent)}
 .toc a:hover,.toc a:focus-visible{text-decoration-color:currentColor;color:#004d45}
 @media(max-width:690px){.toc a{padding:7px 0}}
-#intro{scroll-margin-top:12px}#intro-title{margin:0 0 10px;font-size:24px}
+#intro{scroll-margin-top:12px}
 .intro, #fit>p, .lab>p, #endpoints>p, #block-mode>p {color:#36454e}
 #fitErrors>div {background:#fff;border-color:var(--line)}
 #fitErrors .best, #fitCodes [aria-pressed=true], #modeTable button[aria-pressed=true] {
@@ -385,7 +384,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 <nav class="toc" aria-labelledby="toc-title">
 <h2 id="toc-title">目录</h2>
 <ol>
-<li><a href="#intro">简介</a></li>
+<li><a href="#intro">纹理内存对比</a></li>
 <li><a href="#history">技术背景</a></li>
 <li><a href="#fit">选端点与量化</a></li>
 <li><a href="#block-lab">4×4 块内动画</a></li>
@@ -393,10 +392,8 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 <li><a href="#block-mode">11 位块模式</a></li>
 </ol>
 </nav>
-<section id="intro" aria-labelledby="intro-title">
-<h2 id="intro-title">简介</h2>
-<p class="intro">ASTC（Adaptive Scalable Texture Compression，自适应可伸缩纹理压缩）是一种 GPU 可以直接采样的有损压缩格式。<strong>ASTC 的核心思路是让一小块纹理中的像素共享一块“调色板”，用少量基准色（颜色端点）和混合比例（权重），通过插值还原丰富的颜色。</strong></p>
-<p class="intro">就像画家用深蓝和白色调出从藏蓝到天蓝的各种蓝色，ASTC 也可以只记下两种颜料和一组配比编号。在下文的四档权重示例中，GPU 采样时先根据编号查表得到混合比例，再按比例“调出”所需的颜色。</p>
+<section id="intro" aria-label="纹理内存对比">
+<div class="kicker">纹理内存对比</div>
 <p class="intro">以 4×4 个像素为例，RGBA8 需要 <b>64 字节</b>，ASTC 只用 <b>16 字节</b>。省下的 48 字节，正好占原来的 75%。</p>
 <article class="card" id="demo" aria-label="纹理加载分步动画">
 <nav aria-label="播放控制"><div class="lab-steps" id="steps"></div><div class="controls"><button id="prev" aria-label="上一步">←</button><button class="lab-primary" id="play">播放</button><button id="next" aria-label="下一步">→</button><button id="reset">重播</button></div></nav>
@@ -469,7 +466,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 </section>
 <section class="card lab" id="block-lab" aria-labelledby="lab-title">
 <div class="labtop">
-<div class="row"><div class="kicker">02　/　放大一个 4 × 4 块</div><div class="controls"><button id="labPrev" aria-label="块动画上一步">←</button><button class="lab-primary" id="labPlay">▶ 播放</button><button id="labNext" aria-label="块动画下一步">→</button><button id="labReset">重播</button></div></div>
+<div class="row"><div class="kicker">放大一个 4 × 4 块</div><div class="controls"><button id="labPrev" aria-label="块动画上一步">←</button><button class="lab-primary" id="labPlay">▶ 播放</button><button id="labNext" aria-label="块动画下一步">→</button><button id="labReset">重播</button></div></div>
 <h2 id="lab-title">64 字节如何装进 16 字节？</h2>
 <p>这里选用一种真实的 ASTC 模式，让 16 个像素共用两种代表色。每个像素只记录一个小编号，表示它更接近哪一种颜色。点击任一格，跟踪它从编码到采样的过程。</p>
 <div class="lab-steps" id="labSteps" role="group" aria-label="块编码与解码步骤"></div>
@@ -525,7 +522,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 </div>
 </section>
 <section id="endpoints" class="card">
-<div class="row"><div class="kicker">03　/　颜色端点 · 位 17～80</div>
+<div class="row"><div class="kicker">颜色端点 · 位 17～80</div>
 <div class="controls"><button id="epPrev" aria-label="上一个颜色通道">←</button><button class="lab-primary" id="epPlay">▶ 播放</button><button id="epNext" aria-label="下一个颜色通道">→</button><button id="epReplay">重播</button></div></div>
 <h2>64 位如何存下两种 RGBA 颜色？</h2>
 <p>本例的两个端点各有红、绿、蓝、Alpha 四个通道。每个通道占 8 位，所以共用 2 × 4 × 8 = 64 位。下标 ₀ 代表端点 A，₁ 代表端点 B，通道名 A 代表 Alpha。</p>
@@ -546,7 +543,7 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 <a href="#bit-layout">↑ 回看整个 128 位块</a>
 </section>
 <section class="card" id="block-mode" aria-labelledby="modeTitle">
-<div class="row"><div class="kicker">04　/　Block Mode · 位 0～10</div><div class="controls">
+<div class="row"><div class="kicker">Block Mode · 位 0～10</div><div class="controls">
 <button class="lab-primary" id="modePlay">▶ 播放对比</button><button id="modeStep">下一例 →</button><button id="modeReset">回到 0x042</button></div></div>
 <h2 id="modeTitle">只用 11 位，GPU 怎样知道该读多少个权重？</h2>
 <p>本演示固定每块覆盖 4×4 个像素，大小始终是 128 位。试着改变权重网格、量化档位和权重平面，观察哪些位翻转、端点还能分到多少空间。上面的原始样例保持不变。</p>
@@ -595,6 +592,10 @@ nav.toc{display:block;margin:0 0 22px;padding:12px 18px}
 </main>
 <script>
 const $=id=>document.getElementById(id)
+document.querySelectorAll('nav.toc ol a').forEach((link,index)=>{
+ const label=$(link.hash.slice(1)).querySelector('.kicker')
+ if(label) label.prepend(String(index+1).padStart(2,'0')+'　/　')
+})
 const svg=(view,body)=>'<svg aria-hidden="true" viewBox="'+view+'">'+body+'</svg>'
 const texturePreview=svg('0 0 112 64',`<rect width="112" height="64" rx="7" fill="#c6e7e7"/>
 <circle cx="83" cy="17" r="10" fill="#ffb55b"/>
