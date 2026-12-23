@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 322" fill="none" stroke="#285754" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <clipPath id="window"><circle cx="244" cy="143" r="125"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f9efda"/><stop offset=".5" stop-color="#fffdf7"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#ebf5f1"/><stop offset="1" stop-color="#c6dfd9"/>
+    </linearGradient>
+    <pattern id="pages" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 2h4" stroke="#b89968" stroke-width=".7"/>
+    </pattern>
+    <g id="book">
+      <rect x="0" y="2" width="126" height="20" rx="3" fill="#fff3d6"/>
+      <rect x="38" y="3" width="88" height="18" fill="url(#pages)" stroke="none"/>
+      <path d="M130 1H8q-8 0-8 8v6q0 8 8 8h122v-3H39V4h91Z" fill="currentColor"/>
+      <path d="M7 5v14m4-14v14m21-14v14m-4-14v14m-13-7h9" stroke="#eed2a2" stroke-width="1"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0Q-10-24 5-48 16-18 0 0Z" fill="currentColor" stroke-width="1.1"/>
+      <path d="M0 0 4-35" stroke="#cee1c4" stroke-width="1"/>
+    </g>
+  </defs>
+  <!-- Lake, mountains and the last light through a round window. -->
+  <g clip-path="url(#window)" stroke="none">
+    <rect x="105" y="12" width="270" height="260" fill="url(#sky)"/>
+    <circle cx="199" cy="91" r="29" fill="#eeb477"/>
+    <path d="M90 92 139 79 162 94 179 91 212 112 232 99 247 107 270 94 279 97 301 85 328 65 340 70 372 54V180H90Z" fill="#d3e5db"/>
+    <path d="M101 122 131 111 150 116 174 109 213 129 241 115 263 119 291 101 307 103 353 84 387 99V168H90Z" fill="#a2c8bb"/>
+    <path d="M107 110q21 1 44 15t48 14l12 8H99Zm140 37q28-11 51-15t66-30h14v54Z" fill="#669b8e"/>
+    <path d="M106 147h282v131H106z" fill="url(#lake)"/>
+    <path d="M100 153h75m-52 5h83m62-5h104m-121 7h53m-65 17h35m17 9h63m-229 2h81m52 14h56m-66 12h29" stroke="#95bdb4" stroke-width="1"/>
+    <path d="M165 154h58m-47 6h34m-28 8h42m-51 8h33m-22 9h32" stroke="#e8bc7c" stroke-width="2"/>
+    <path d="M148 79h40m-18-5h27m19 18h34m-41 4h29" stroke="white" stroke-width="2"/>
+    <path d="M259 60q6-1 10 4 3-8 12-9m5 16q4-1 7 3 2-6 8-6m-63 6q4-1 7 3 2-6 7-6" stroke="#416e63"/>
+    <g stroke="#446e61" stroke-width="1.2">
+      <path d="M238 184h47l-9 5h-32Z" fill="#446e61"/>
+      <path d="M259 150v34m-1-30-13 26h13Z" fill="#fffdf3"/>
+      <path d="M262 157v23h13q-3-16-13-23Z" fill="#fff5dc"/>
+    </g>
+  </g>
+  <circle cx="244" cy="143" r="125" stroke="#759d8e"/>
+  <circle cx="244" cy="143" r="130" stroke="#b7cfc4" stroke-width="1.3"/>
+  <path d="M29 267h421M10 273h52m336 0h67M71 288h52m240 2h65M168 304h58m12 0h11" stroke="#a5bcb6"/>
+  <!-- Branches and a celadon vase. -->
+  <g>
+    <path d="M363 211q-11-84 40-137m-39 104q-8-40-56-64m32 22-7-31m40 46 28-19m-40 68q15-32 60-35" stroke="#476954" stroke-width="2"/>
+    <use href="#leaf" transform="translate(391 89) rotate(33)" color="#578d78"/>
+    <use href="#leaf" transform="translate(375 119) rotate(-18)" color="#97bca1"/>
+    <use href="#leaf" transform="translate(382 105) rotate(71)" color="#286b5e"/>
+    <use href="#leaf" transform="translate(397 135) rotate(51) scale(.84)" color="#9cba8c"/>
+    <use href="#leaf" transform="translate(341 136) rotate(-17)" color="#719f89"/>
+    <use href="#leaf" transform="translate(328 127) rotate(-58)" color="#427a64"/>
+    <use href="#leaf" transform="translate(354 153) rotate(-79) scale(.84)" color="#8ab59c"/>
+    <use href="#leaf" transform="translate(384 177) rotate(15) scale(.77)" color="#6a9a7e"/>
+    <use href="#leaf" transform="translate(406 167) rotate(74) scale(.9)" color="#467c64"/>
+    <use href="#leaf" transform="translate(396 171) rotate(112) scale(.65)" color="#9bbd91"/>
+    <path d="M346 201h34l-3 13c2 9 22 13 22 32q0 14-13 21h-46q-14-7-14-21c0-19 21-23 23-32Z" fill="#e1ecde"/>
+    <path d="M379 221c5 15 15 27-2 45h9c23-16 9-35-7-45Z" fill="#a5cabb" stroke="none"/>
+    <path d="M347 206h32m-47 30q34 12 62 0m-64 5q34 12 66 0m-58 21h50" stroke="#559889"/>
+    <path d="M352 217q-15 11-16 16" stroke="white" stroke-width="4"/>
+  </g>
+  <!-- Bound volumes, manuscript, ribbon and fountain pen. -->
+  <use href="#book" transform="translate(52 244)" color="#29645e"/>
+  <use href="#book" transform="translate(63 222) scale(.94 1)" color="#bc7852"/>
+  <use href="#book" transform="translate(47 200)" color="#51767c"/>
+  <path d="M128 204h12v24l-6-6-6 6Z" fill="#d29b55" stroke="none"/>
+  <path d="M128 285l35-47 77 5 78-5 29 47-97 5-5 4h-16l-5-4Z" fill="#285854"/>
+  <path d="M134 280l30-43 75 5 78-7 24 45-92 6-11 4-15-5Z" fill="#f2ddb6"/>
+  <path d="M141 276l30-48q43-6 68 13 31-20 72-15l24 49q-55-6-97 11-36-15-97-10Z" fill="#fffdf4"/>
+  <path d="M239 241l-1 45m-4-42-1 37" stroke="#a99475"/>
+  <path d="M174 237q28-3 54 9m-58-2q28-4 57 9m-61-2q34-3 55 7m-59 0q26-2 38 2m49-15q29-13 55-10m-54 16q26-11 54-9m-53 16q24-10 43-8m-42 14q34-11 58-8" stroke="#b8b19b" stroke-width="1.15"/>
+  <path d="m208 278 9 2-7 21-4-6-7 3z" fill="#bb5938" stroke="none"/>
+  <g transform="translate(264 275) rotate(-28)">
+    <path d="M0 0l12-4v8Z" fill="#eac78c"/>
+    <rect x="12" y="-3.5" width="75" height="7" rx="2" fill="#1f5350"/>
+    <path d="M15-3v6m46-6v6m4-6v6m4-4h14" stroke="#efd698"/>
+  </g>
+</svg>

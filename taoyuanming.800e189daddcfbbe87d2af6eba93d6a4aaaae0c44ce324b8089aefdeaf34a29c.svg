@@ -1,0 +1,24 @@
+<svg aria-hidden="true" viewBox="0 0 800 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fade"><stop stop-color="white"/><stop offset=".38" stop-color="white" stop-opacity="0"/></linearGradient>
+<linearGradient id="hue" x2="0" y2="1"><stop stop-color="#508881"/><stop offset="1" stop-color="#f6faf9"/></linearGradient>
+<linearGradient id="deep" x2="0" y2="1"><stop stop-color="#245c59"/><stop offset="1" stop-color="#a5c9be"/></linearGradient>
+<filter id="edge" x="-10%" y="-20%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".039 .07" numOctaves="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="12"/></filter>
+<g id="p"><path d="M0 0l1 -44" stroke="#255550" stroke-width="1.4"/><path d="M1 -46l-5 12 3 -1 -8 8 6 -1 -9 10 10 -3 -11 11 13 -4 12 3 -8 -10 8 3 -9 -12 6 4 -7 -11 3 2Z" fill="#275b54"/></g>
+</defs>
+<circle cx="432" cy="75" r="25" fill="#dc9473" opacity=".85"/>
+<g filter="url(#edge)">
+<path d="M0 178L112 144 168 149 249 114 291 123 347 100 377 110 446 93 474 96 526 69 542 74 601 48 650 87 740 44 821 72V190H0Z" fill="url(#hue)" opacity=".26"/>
+<path d="M40 176L186 161 229 139 260 145 295 122 320 121 367 138 403 125 441 135 493 114 502 119 564 91 576 95 611 73 641 79 707 43 776 88 820 68V177H40Z" fill="url(#hue)" opacity=".52"/>
+<path d="M222 177L353 146 393 156 498 126 531 132 580 112 605 117 694 86 738 56 816 20V178Z" fill="url(#hue)" opacity=".8"/>
+<path d="M-20 138L137 158 222 141 273 153 318 148 374 164 432 170H-20Z" fill="#a3c6be"/>
+<path d="M468 181L548 162 586 146 626 147 657 124 673 128 728 99 742 105 813 71V187Z" fill="url(#deep)" opacity=".82"/>
+<path d="M543 217L616 202 659 180 725 172 746 147 818 121V270H555Z" fill="url(#deep)"/>
+</g>
+<path d="M30 177H350M205 182H305M364 176H430M465 187H658M149 212H456M340 221H485M491 198H590M253 189H360M399 202H475M402 206H448" stroke="#97bdb5" opacity=".7"/>
+<g fill="#264b47"><path d="M390 194q31 4 62 -2l-11 6h-43Z"/><path d="M410 195q8 -15 20 -1Z"/><circle cx="438" cy="184" r="2.2"/><path d="M437 185l-4 11h8l-1 -10Z"/><path d="M433 184l10 -1 -6 -3Z"/><path d="M438 190l19 12" stroke="#264b47"/></g>
+<path d="M316 73q7 -1 10 6q4 -7 13 -9M353 60q5 0 8 4q3 -6 8 -6M363 85q6 -1 9 4q2 -5 8 -6M292 95q5 0 7 4q3 -6 7 -5" stroke="#416361" stroke-width="1.7" stroke-linecap="round"/>
+<g><use href="#p" transform="translate(690 189) scale(.65)"/><use href="#p" transform="translate(704 190) scale(.93)"/><use href="#p" transform="translate(725 184) scale(.65)"/><use href="#p" transform="translate(750 176) scale(1.2)"/><use href="#p" transform="translate(774 175) scale(1.6)"/><use href="#p" transform="translate(795 161) scale(.9)"/></g>
+<path d="M476 240L587 221 650 217 705 193 739 191 812 149V260H476Z" fill="#275852" filter="url(#edge)"/>
+<path fill="url(#fade)" d="M0 0h800v240H0z"/>
+</svg>

@@ -18,23 +18,10 @@
       
       <guid>https://luozhaohui.github.io/about/</guid>
       
-        <description>&lt;h3 id=&#34;information_source基本信息&#34;&gt;基本信息&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;中文网名：飘飘白云&lt;/li&gt;
-&lt;li&gt;英文网名：kesalin&lt;/li&gt;
-&lt;li&gt;真实姓名：罗朝辉（Luo Zhaohui）&lt;/li&gt;
-&lt;li&gt;毕业院校：江南大学&lt;/li&gt;
-&lt;li&gt;兴趣爱好：好跨界阅读，不求甚解；每有会意，便手舞足蹈&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&#34;footprints其它足迹&#34;&gt;其它足迹&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.douban.com/people/kesalin/&#34;&gt;豆瓣&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;http://blog.csdn.net/kesalin&#34;&gt;CSDN&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&#34;email与我联系&#34;&gt;与我联系&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;电子邮箱：&lt;code&gt;kesalin@gmail.com&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
+        <description>&lt;p&gt;罗朝辉（&lt;code&gt;Luo Zhaohui&lt;/code&gt;），毕业于江南大学。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;好跨界阅读，不求甚解；&lt;br&gt;
+每有会意，便手舞足蹈。&lt;/p&gt;&lt;/blockquote&gt;
 </description>
       
     </item>
@@ -2501,8 +2488,19 @@
 &lt;h2 id=&#34;作品&#34;&gt;作品&lt;/h2&gt;
 &lt;h3 id=&#34;诗文集&#34;&gt;诗文集&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-poetries/&#34;&gt;陶渊明诗集文本&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-prose/&#34;&gt;陶渊明文集文本&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-poetries/&#34;&gt;陶渊明诗集&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-poetries/#%e5%bd%92%e5%9b%ad%e7%94%b0%e5%b1%85%e4%ba%94%e9%a6%96&#34;&gt;《归园田居五首》&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-poetries/#%e9%a5%ae%e9%85%92%e5%85%b6%e4%ba%94&#34;&gt;《饮酒·其五》&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-prose/&#34;&gt;陶渊明文集&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-prose/#%e4%ba%94%e6%9f%b3%e5%85%88%e7%94%9f%e4%bc%a0&#34;&gt;《五柳先生传》&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-prose/#%e5%bd%92%e5%8e%bb%e6%9d%a5%e5%85%ae%e8%be%9e&#34;&gt;《归去来兮辞》&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-prose/#%e6%a1%83%e8%8a%b1%e6%ba%90%e8%ae%b0&#34;&gt;《桃花源记》&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;统计与分析&#34;&gt;统计与分析&lt;/h3&gt;
 &lt;ul&gt;
