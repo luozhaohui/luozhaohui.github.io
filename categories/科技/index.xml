@@ -173,7 +173,8 @@
 &lt;p&gt;这些代码不仅包括业务代码，还包括测试、&lt;code&gt;CI/CD&lt;/code&gt;、文档、监控系统和内部开发工具。该项目后来扩展到七名工程师，并拥有数百名内部用户。&lt;/p&gt;
 &lt;h4 id=&#34;工程师不写代码那么工程师做什么&#34;&gt;工程师不写代码，那么工程师做什么？&lt;/h4&gt;
 &lt;p&gt;&lt;code&gt;OpenAI&lt;/code&gt; 把这种工作称为 &lt;strong&gt;&lt;code&gt;Harness Engineering&lt;/code&gt;&lt;/strong&gt;。工程师给 &lt;code&gt;Agent&lt;/code&gt; 配好可运行的环境，把技术约束写成可执行的规则，让每次改动都可以通过测试、日志等手段核验。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp&#34; alt=&#34;基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp&#34; alt=&#34;基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式&#34; width=&#34;1440&#34; height=&#34;1160&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440_hu_7df0c23d50a09395.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440_hu_e0f95eaa5a06bbe3.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;基于 &lt;code&gt;OpenAI&lt;/code&gt; 公开实践归纳的工程组织模式。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;在这个实验中，&lt;code&gt;AI&lt;/code&gt; 可以自主完成一系列工作：&lt;/p&gt;
@@ -252,7 +253,8 @@
 &lt;h2 id=&#34;二ai-将从根本上改变软件公司的组织结构&#34;&gt;二、执行提速后，团队该怎样分工？&lt;/h2&gt;
 &lt;h3 id=&#34;1-从金字塔型组织走向网络型组织&#34;&gt;&lt;code&gt;1&lt;/code&gt;. 从金字塔型组织走向网络型组织&lt;/h3&gt;
 &lt;p&gt;传统软件公司的组织结构，本质上是为了组织大量专业人员共同完成复杂任务。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440.webp&#34; alt=&#34;传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440.webp&#34; alt=&#34;传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织&#34; width=&#34;1440&#34; height=&#34;1160&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440_hu_f4b77ddd9223a848.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440_hu_515a8db25c8ac06.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;未来更有可能出现的是由若干小型、高自主性的团队组成的网络型组织。&lt;/p&gt;
 &lt;p&gt;每个团队都能够相对独立地完成需求发现、决策、执行和反馈，减少日常工作中的跨部门交接。&lt;/p&gt;
@@ -403,7 +405,8 @@
 &lt;h2 id=&#34;三执行提速后人类决策为何容易成为瓶颈&#34;&gt;三、执行提速后，人类决策为何容易成为瓶颈？&lt;/h2&gt;
 &lt;p&gt;假设一家软件公司的执行能力在引入 &lt;code&gt;AI&lt;/code&gt; 后达到原来的五倍，需求发现、决策和反馈处理能力保持不变。&lt;/p&gt;
 &lt;p&gt;下面是一个简化的组织吞吐量模型。假设每项任务都经过四个环节，各环节的积压量长期保持稳定。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp&#34; alt=&#34;AI 时代的组织瓶颈模型，需求发现、决策、执行和反馈处理能力分别为每周 12、10、50 和 15 项。模型交付上限为每周 10 项，达到上限时的执行能力利用率为 20%&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp&#34; alt=&#34;AI 时代的组织瓶颈模型，需求发现、决策、执行和反馈处理能力分别为每周 12、10、50 和 15 项。模型交付上限为每周 10 项，达到上限时的执行能力利用率为 20%&#34; width=&#34;1440&#34; height=&#34;1010&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_39efc6f23aaffaf9.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_9c144355e04d9eb1.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_f419428aa038895f.webp 1080w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;图中数值用于演示瓶颈效应。假设任务规模相近，各环节的处理能力以每周能完成多少项来衡量。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;按图中的设定，执行能力从每周 &lt;code&gt;10&lt;/code&gt; 项增至 &lt;code&gt;50&lt;/code&gt; 项，交付上限前后都是每周 &lt;code&gt;10&lt;/code&gt; 项。提速前，执行和决策并列为瓶颈。提速后，决策成为唯一的瓶颈。达到交付上限时，执行能力利用率为 &lt;code&gt;10 / 50 × 100% = 20%&lt;/code&gt;。&lt;/p&gt;
@@ -467,10 +470,12 @@
 &lt;hr&gt;
 &lt;h2 id=&#34;四软件研发流程将如何改变&#34;&gt;四、软件研发流程将如何改变？&lt;/h2&gt;
 &lt;p&gt;传统的软件研发流程：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp&#34; alt=&#34;传统软件研发流程：以人工交接和串行流程为主&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp&#34; alt=&#34;传统软件研发流程：以人工交接和串行流程为主&#34; width=&#34;1440&#34; height=&#34;1280&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440_hu_9912b52cad38278f.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440_hu_8e72b410681f3ee9.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;AI&lt;/code&gt; 原生的软件研发流程：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp&#34; alt=&#34;AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp&#34; alt=&#34;AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环&#34; width=&#34;1440&#34; height=&#34;1370&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440_hu_38552d4f57980267.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440_hu_2bc2f817161e0320.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;原来靠人工交接的工作，可以通过共同维护的规格说明、自动化测试和上线反馈衔接起来。比如先做出能交给用户试用的最小原型，观察他们怎么用，再决定下一轮改什么。&lt;code&gt;AI&lt;/code&gt; 可以缩短做出原型的时间，试用和判断仍需要时间。&lt;/p&gt;
 &lt;p&gt;执行提速后，团队可以重新评估排期和估算方式，例如 &lt;code&gt;Sprint&lt;/code&gt; 的周期和 &lt;code&gt;Story Point&lt;/code&gt; 的用法。&lt;/p&gt;
@@ -619,7 +624,8 @@
 &lt;p&gt;如果绩效机制依然奖励工作量、管理人数、代码数量和流程复杂度，那么员工就缺乏真正推动自动化和组织精简的动力。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;七每个产品团队都要具备的四种能力&#34;&gt;七、每个产品团队都要具备的四种能力&lt;/h2&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp&#34; alt=&#34;产品团队的四种能力：需求发现、决策、执行与反馈&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp&#34; alt=&#34;产品团队的四种能力：需求发现、决策、执行与反馈&#34; width=&#34;1440&#34; height=&#34;1190&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_782fc514b215fe43.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_3c950ee51f53abb3.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_7c5b19decb2adb99.webp 1080w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;一个产品团队应能在自己的职责范围内发现需求、作出取舍、完成交付，并用上线反馈修正下一轮判断。四个环节连起来，就形成了团队的反馈闭环。公司可以提供统一的质量标准和共享工程环境，协助团队处理跨部门的依赖和风险。&lt;/p&gt;
 &lt;h2 id=&#34;八组织调整后的三个问题&#34;&gt;八、组织调整后的三个问题&lt;/h2&gt;
@@ -1272,7 +1278,8 @@
 &lt;p&gt;展开说说经验与推理，西方经典哲学分两派：英国经验主义与大陆唯理主义。这可以用来类比大模型的两种实现思路：经验概率和逻辑推理，经验概率不是绝对可靠的，需要逻辑推理来引导和试错，两相结合就完美了。&lt;/p&gt;
 &lt;p&gt;因此&lt;strong&gt;智能可以简化理解为从环境中自主学习、调整和应用经验的能力（反思过去、改变现在、规划未来）&lt;/strong&gt;。如果说 Scaling Law 解决大模型之“大”的问题（大才可能有足够多的相关性概率参数来突破涌现所需的阈值），那么 Transformer 就是要解决基于贝叶斯定理的概率问题，通俗地说就是解决经验问题（表现为智能，表征为模型参数）：参数从哪来？参数怎么调整？参数怎么评估？参数怎么应用？参数怎么存储？Transformer 中的对这些问题的解决机制非常巧妙与精细，也非常专业，在此不展开细述（遇事不决，问 AI 啊）。&lt;/p&gt;
 &lt;h3 id=&#34;通俗解读-transformer-架构&#34;&gt;通俗解读 Transformer 架构&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://opensource.niutrans.com/niutensor/Transformer/1.png&#34; alt=&#34;Transformer 架构图&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://opensource.niutrans.com/niutensor/Transformer/1.png&#34; alt=&#34;Transformer 架构图&#34; width=&#34;1147&#34; height=&#34;1077&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;上图是 Transformer 架构图，下面我以一群红学爱好者研读和续写《红楼梦》为类比对这个架构图进行通俗的解读。&lt;/p&gt;
 &lt;h4 id=&#34;1-自注意力机制--大观园诗社品评会&#34;&gt;1. 自注意力机制 → 大观园诗社品评会&lt;/h4&gt;
@@ -1519,20 +1526,23 @@
       <guid>https://luozhaohui.github.io/post/2014/2014-10-21-bayes-rule/</guid>
       
         <description>&lt;h2 id=&#34;简介&#34;&gt;简介&lt;/h2&gt;
-&lt;p&gt;贝叶斯定理是18世纪英国数学家~~&lt;a href=&#34;http://en.wikipedia.org/wiki/Thomas_Bayes&#34;&gt;托马斯·贝叶斯（Thomas Bayes）&lt;/a&gt;~~提出的重要概率论理论。以下摘一段 &lt;code&gt;Wikipedia&lt;/code&gt; 上的简介：&lt;/p&gt;
+&lt;p&gt;贝叶斯定理是18世纪英国数学家&lt;a href=&#34;http://en.wikipedia.org/wiki/Thomas_Bayes&#34;&gt;托马斯·贝叶斯（Thomas Bayes）&lt;/a&gt;提出的重要概率论理论。以下摘一段 &lt;code&gt;Wikipedia&lt;/code&gt; 上的简介：&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;所谓的贝叶斯定理源于他生前为解决一个~~“逆向概率”~~问题写的一篇文章，而这篇文章是在他死后才由他的一位朋友发表出来的。在贝叶斯写这篇文章之前，人们已经能够计算“正向概率”，如“假设袋子里面有 &lt;code&gt;N&lt;/code&gt; 个白球，&lt;code&gt;M&lt;/code&gt; 个黑球，你伸手进去摸一把，摸出黑球的概率是多大”。而一个自然而然的问题是反过来：“如果我们事先并不知道袋子里面黑白球的比例，而是闭着眼睛摸出一个（或好几个）球，观察这些取出来的球的颜色之后，那么我们可以就此对袋子里面的黑白球的比例作出什么样的推测”。这个问题，就是所谓的逆向概率问题。&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;所谓的贝叶斯定理源于他生前为解决一个“逆向概率”问题写的一篇文章，而这篇文章是在他死后才由他的一位朋友发表出来的。在贝叶斯写这篇文章之前，人们已经能够计算“正向概率”，如“假设袋子里面有 &lt;code&gt;N&lt;/code&gt; 个白球，&lt;code&gt;M&lt;/code&gt; 个黑球，你伸手进去摸一把，摸出黑球的概率是多大”。而一个自然而然的问题是反过来：“如果我们事先并不知道袋子里面黑白球的比例，而是闭着眼睛摸出一个（或好几个）球，观察这些取出来的球的颜色之后，那么我们可以就此对袋子里面的黑白球的比例作出什么样的推测”。这个问题，就是所谓的逆向概率问题。&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;贝叶斯定理的思想出现在18世纪，但真正大规模派上用途还得等到计算机的出现。因为这个定理需要大规模的数据计算推理才能凸显效果，它在很多计算机应用领域中都大有作为，如自然语言拼写检查、机器学习、推荐系统、图像识别、博弈论等等。&lt;/p&gt;
 &lt;h2 id=&#34;定义&#34;&gt;定义&lt;/h2&gt;
-&lt;p&gt;~~&lt;a href=&#34;http://zh.wikipedia.org/zh/%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86&#34;&gt;贝叶斯定理&lt;/a&gt;~~是关于随机事件 &lt;code&gt;A&lt;/code&gt; 和 &lt;code&gt;B&lt;/code&gt; 的&lt;a href=&#34;http://zh.wikipedia.org/wiki/%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87&#34;&gt;条件概率&lt;/a&gt;：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/4/6/b/46b680c10ac90b0782843f4bbd0b4a95.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;http://zh.wikipedia.org/zh/%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86&#34;&gt;贝叶斯定理&lt;/a&gt;是关于随机事件 &lt;code&gt;A&lt;/code&gt; 和 &lt;code&gt;B&lt;/code&gt; 的&lt;a href=&#34;http://zh.wikipedia.org/wiki/%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87&#34;&gt;条件概率&lt;/a&gt;：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/bayes.svg&#34; alt=&#34;P(A|B) = P(B|A) P(A) / P(B)&#34; width=&#34;209&#34; height=&#34;48&#34;
+  loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;其中&lt;code&gt;P(A|B)&lt;/code&gt;是在 &lt;code&gt;B&lt;/code&gt; 发生的情况下 &lt;code&gt;A&lt;/code&gt; 发生的可能性。&lt;/p&gt;
 &lt;p&gt;在贝叶斯定理中，每个名词都有约定俗成的名称：&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;P(A) 是 A 的先验概率，之所以称为“先验”是因为它不考虑任何 B 方面的因素。
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;P(A|B) 是已知 B 发生后 A 的条件概率，也由于得自 B 的取值而被称作 A 的后验概率。
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;P(B|A) 是已知 A 发生后 B 的条件概率。在由 B 推测 A 时，它称为似然。
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;P(B) 是 B 的先验概率，在这个公式里也作归一化常量（normalizing constant）。
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;按这些术语，贝叶斯定理可表述为：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;P(A)&lt;/code&gt; 是 A 的先验概率，之所以称为“先验”是因为它不考虑任何 B 方面的因素。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;P(A|B)&lt;/code&gt; 是已知 B 发生后 A 的条件概率，也由于得自 B 的取值而被称作 A 的后验概率。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;P(B|A)&lt;/code&gt; 是已知 A 发生后 B 的条件概率。在由 B 推测 A 时，它称为似然。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;P(B)&lt;/code&gt; 是 B 的先验概率，在这个公式里也作归一化常量（normalizing constant）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;按这些术语，贝叶斯定理可表述为：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;后验概率 = (似然 * 先验概率)/归一化常量&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;也就是说，后验概率与先验概率和似然的乘积成正比。&lt;/p&gt;
@@ -1544,19 +1554,24 @@
 &lt;p&gt;&lt;strong&gt;条件概率&lt;/strong&gt; 就是事件 A 在另外一个事件 B 已经发生条件下的发生概率。条件概率表示为P(A|B)，读作“在 B 发生的条件下 A 发生的概率”。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;联合概率&lt;/strong&gt; 表示两个事件共同发生（数学概念上的交集）的概率。A 与 B 的联合概率表示为&lt;img src=&#34;http://upload.wikimedia.org/math/6/d/e/6de3a4670340b7be5303b63574cb3113.png&#34; alt=&#34;联合概率&#34;&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;联合概率&lt;/strong&gt; 表示两个事件共同发生（数学概念上的交集）的概率。A 与 B 的联合概率表示为&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/joint.svg&#34; alt=&#34;P(A ∩ B)&#34; width=&#34;81&#34; height=&#34;21&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;。&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;推导&#34;&gt;推导&lt;/h2&gt;
 &lt;p&gt;我们可以从条件概率的定义推导出贝叶斯定理。&lt;/p&gt;
 &lt;p&gt;根据条件概率的定义，在事件 B 发生的条件下事件 A 发生的概率为：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/8/6/9/8694e4193ba45b55403595096b7d23c5.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/a-given-b.svg&#34; alt=&#34;P(A|B) = P(A ∩ B) / P(B)&#34; width=&#34;178&#34; height=&#34;48&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;同样地，在事件 A 发生的条件下事件 B 发生的概率为：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/8/b/6/8b6c81124815aad54c91c42b3261165d.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/b-given-a.svg&#34; alt=&#34;P(B|A) = P(A ∩ B) / P(A)&#34; width=&#34;183&#34; height=&#34;48&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;结合这两个方程式，我们可以得到：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/e/f/a/efaf8fda8a92eeb2d8cf70468c20ed5a.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/product.svg&#34; alt=&#34;P(A|B) P(B) = P(A ∩ B) = P(B|A) P(A)&#34; width=&#34;372&#34; height=&#34;21&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;这个引理有时称作概率乘法规则。上式两边同除以 P(A)，若P(A)是非零的，我们可以得到贝叶斯定理:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/f/1/3/f13abde4811844c29b556a35ca4f55a5.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/bayes-reversed.svg&#34; alt=&#34;P(B|A) = P(A|B) P(B) / P(A)&#34; width=&#34;217&#34; height=&#34;48&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;解释&#34;&gt;解释&lt;/h2&gt;
 &lt;p&gt;通常，事件 &lt;code&gt;A&lt;/code&gt; 在事件 &lt;code&gt;B&lt;/code&gt; 发生的条件下的概率，与事件 &lt;code&gt;B&lt;/code&gt; 在事件 &lt;code&gt;A&lt;/code&gt; 发生的条件下的概率是不一样的；然而，这两者是有确定关系的，贝叶斯定理就是这种关系的陈述。&lt;/p&gt;
 &lt;p&gt;贝叶斯公式的用途在于通过已知的三个概率来推测第四个概率。它的内容是：在 &lt;code&gt;B&lt;/code&gt; 出现的前提下，&lt;code&gt;A&lt;/code&gt; 出现的概率等于 &lt;code&gt;A&lt;/code&gt; 出现的前提下 &lt;code&gt;B&lt;/code&gt; 出现的概率乘以 &lt;code&gt;A&lt;/code&gt; 出现的概率再除以 &lt;code&gt;B&lt;/code&gt; 出现的概率。通过联系 &lt;code&gt;A&lt;/code&gt; 与 &lt;code&gt;B&lt;/code&gt;，计算从一个事件发生的情况下另一事件发生的概率，即从结果上溯到源头（也即逆向概率）。&lt;/p&gt;

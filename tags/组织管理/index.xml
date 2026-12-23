@@ -157,7 +157,8 @@
 &lt;p&gt;这些代码不仅包括业务代码，还包括测试、&lt;code&gt;CI/CD&lt;/code&gt;、文档、监控系统和内部开发工具。该项目后来扩展到七名工程师，并拥有数百名内部用户。&lt;/p&gt;
 &lt;h4 id=&#34;工程师不写代码那么工程师做什么&#34;&gt;工程师不写代码，那么工程师做什么？&lt;/h4&gt;
 &lt;p&gt;&lt;code&gt;OpenAI&lt;/code&gt; 把这种工作称为 &lt;strong&gt;&lt;code&gt;Harness Engineering&lt;/code&gt;&lt;/strong&gt;。工程师给 &lt;code&gt;Agent&lt;/code&gt; 配好可运行的环境，把技术约束写成可执行的规则，让每次改动都可以通过测试、日志等手段核验。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp&#34; alt=&#34;基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp&#34; alt=&#34;基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式&#34; width=&#34;1440&#34; height=&#34;1160&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440_hu_7df0c23d50a09395.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440_hu_e0f95eaa5a06bbe3.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;基于 &lt;code&gt;OpenAI&lt;/code&gt; 公开实践归纳的工程组织模式。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;在这个实验中，&lt;code&gt;AI&lt;/code&gt; 可以自主完成一系列工作：&lt;/p&gt;
@@ -236,7 +237,8 @@
 &lt;h2 id=&#34;二ai-将从根本上改变软件公司的组织结构&#34;&gt;二、执行提速后，团队该怎样分工？&lt;/h2&gt;
 &lt;h3 id=&#34;1-从金字塔型组织走向网络型组织&#34;&gt;&lt;code&gt;1&lt;/code&gt;. 从金字塔型组织走向网络型组织&lt;/h3&gt;
 &lt;p&gt;传统软件公司的组织结构，本质上是为了组织大量专业人员共同完成复杂任务。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440.webp&#34; alt=&#34;传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440.webp&#34; alt=&#34;传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织&#34; width=&#34;1440&#34; height=&#34;1160&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440_hu_f4b77ddd9223a848.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440_hu_515a8db25c8ac06.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;未来更有可能出现的是由若干小型、高自主性的团队组成的网络型组织。&lt;/p&gt;
 &lt;p&gt;每个团队都能够相对独立地完成需求发现、决策、执行和反馈，减少日常工作中的跨部门交接。&lt;/p&gt;
@@ -387,7 +389,8 @@
 &lt;h2 id=&#34;三执行提速后人类决策为何容易成为瓶颈&#34;&gt;三、执行提速后，人类决策为何容易成为瓶颈？&lt;/h2&gt;
 &lt;p&gt;假设一家软件公司的执行能力在引入 &lt;code&gt;AI&lt;/code&gt; 后达到原来的五倍，需求发现、决策和反馈处理能力保持不变。&lt;/p&gt;
 &lt;p&gt;下面是一个简化的组织吞吐量模型。假设每项任务都经过四个环节，各环节的积压量长期保持稳定。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp&#34; alt=&#34;AI 时代的组织瓶颈模型，需求发现、决策、执行和反馈处理能力分别为每周 12、10、50 和 15 项。模型交付上限为每周 10 项，达到上限时的执行能力利用率为 20%&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp&#34; alt=&#34;AI 时代的组织瓶颈模型，需求发现、决策、执行和反馈处理能力分别为每周 12、10、50 和 15 项。模型交付上限为每周 10 项，达到上限时的执行能力利用率为 20%&#34; width=&#34;1440&#34; height=&#34;1010&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_39efc6f23aaffaf9.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_9c144355e04d9eb1.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_f419428aa038895f.webp 1080w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;图中数值用于演示瓶颈效应。假设任务规模相近，各环节的处理能力以每周能完成多少项来衡量。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;按图中的设定，执行能力从每周 &lt;code&gt;10&lt;/code&gt; 项增至 &lt;code&gt;50&lt;/code&gt; 项，交付上限前后都是每周 &lt;code&gt;10&lt;/code&gt; 项。提速前，执行和决策并列为瓶颈。提速后，决策成为唯一的瓶颈。达到交付上限时，执行能力利用率为 &lt;code&gt;10 / 50 × 100% = 20%&lt;/code&gt;。&lt;/p&gt;
@@ -451,10 +454,12 @@
 &lt;hr&gt;
 &lt;h2 id=&#34;四软件研发流程将如何改变&#34;&gt;四、软件研发流程将如何改变？&lt;/h2&gt;
 &lt;p&gt;传统的软件研发流程：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp&#34; alt=&#34;传统软件研发流程：以人工交接和串行流程为主&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp&#34; alt=&#34;传统软件研发流程：以人工交接和串行流程为主&#34; width=&#34;1440&#34; height=&#34;1280&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440_hu_9912b52cad38278f.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440_hu_8e72b410681f3ee9.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;AI&lt;/code&gt; 原生的软件研发流程：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp&#34; alt=&#34;AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp&#34; alt=&#34;AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环&#34; width=&#34;1440&#34; height=&#34;1370&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440_hu_38552d4f57980267.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440_hu_2bc2f817161e0320.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;原来靠人工交接的工作，可以通过共同维护的规格说明、自动化测试和上线反馈衔接起来。比如先做出能交给用户试用的最小原型，观察他们怎么用，再决定下一轮改什么。&lt;code&gt;AI&lt;/code&gt; 可以缩短做出原型的时间，试用和判断仍需要时间。&lt;/p&gt;
 &lt;p&gt;执行提速后，团队可以重新评估排期和估算方式，例如 &lt;code&gt;Sprint&lt;/code&gt; 的周期和 &lt;code&gt;Story Point&lt;/code&gt; 的用法。&lt;/p&gt;
@@ -603,7 +608,8 @@
 &lt;p&gt;如果绩效机制依然奖励工作量、管理人数、代码数量和流程复杂度，那么员工就缺乏真正推动自动化和组织精简的动力。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;七每个产品团队都要具备的四种能力&#34;&gt;七、每个产品团队都要具备的四种能力&lt;/h2&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp&#34; alt=&#34;产品团队的四种能力：需求发现、决策、执行与反馈&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp&#34; alt=&#34;产品团队的四种能力：需求发现、决策、执行与反馈&#34; width=&#34;1440&#34; height=&#34;1190&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_782fc514b215fe43.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_3c950ee51f53abb3.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_7c5b19decb2adb99.webp 1080w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;一个产品团队应能在自己的职责范围内发现需求、作出取舍、完成交付，并用上线反馈修正下一轮判断。四个环节连起来，就形成了团队的反馈闭环。公司可以提供统一的质量标准和共享工程环境，协助团队处理跨部门的依赖和风险。&lt;/p&gt;
 &lt;h2 id=&#34;八组织调整后的三个问题&#34;&gt;八、组织调整后的三个问题&lt;/h2&gt;

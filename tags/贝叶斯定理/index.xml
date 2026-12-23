@@ -19,20 +19,23 @@
       <guid>https://luozhaohui.github.io/post/2014/2014-10-21-bayes-rule/</guid>
       
         <description>&lt;h2 id=&#34;简介&#34;&gt;简介&lt;/h2&gt;
-&lt;p&gt;贝叶斯定理是18世纪英国数学家~~&lt;a href=&#34;http://en.wikipedia.org/wiki/Thomas_Bayes&#34;&gt;托马斯·贝叶斯（Thomas Bayes）&lt;/a&gt;~~提出的重要概率论理论。以下摘一段 &lt;code&gt;Wikipedia&lt;/code&gt; 上的简介：&lt;/p&gt;
+&lt;p&gt;贝叶斯定理是18世纪英国数学家&lt;a href=&#34;http://en.wikipedia.org/wiki/Thomas_Bayes&#34;&gt;托马斯·贝叶斯（Thomas Bayes）&lt;/a&gt;提出的重要概率论理论。以下摘一段 &lt;code&gt;Wikipedia&lt;/code&gt; 上的简介：&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;所谓的贝叶斯定理源于他生前为解决一个~~“逆向概率”~~问题写的一篇文章，而这篇文章是在他死后才由他的一位朋友发表出来的。在贝叶斯写这篇文章之前，人们已经能够计算“正向概率”，如“假设袋子里面有 &lt;code&gt;N&lt;/code&gt; 个白球，&lt;code&gt;M&lt;/code&gt; 个黑球，你伸手进去摸一把，摸出黑球的概率是多大”。而一个自然而然的问题是反过来：“如果我们事先并不知道袋子里面黑白球的比例，而是闭着眼睛摸出一个（或好几个）球，观察这些取出来的球的颜色之后，那么我们可以就此对袋子里面的黑白球的比例作出什么样的推测”。这个问题，就是所谓的逆向概率问题。&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;所谓的贝叶斯定理源于他生前为解决一个“逆向概率”问题写的一篇文章，而这篇文章是在他死后才由他的一位朋友发表出来的。在贝叶斯写这篇文章之前，人们已经能够计算“正向概率”，如“假设袋子里面有 &lt;code&gt;N&lt;/code&gt; 个白球，&lt;code&gt;M&lt;/code&gt; 个黑球，你伸手进去摸一把，摸出黑球的概率是多大”。而一个自然而然的问题是反过来：“如果我们事先并不知道袋子里面黑白球的比例，而是闭着眼睛摸出一个（或好几个）球，观察这些取出来的球的颜色之后，那么我们可以就此对袋子里面的黑白球的比例作出什么样的推测”。这个问题，就是所谓的逆向概率问题。&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;贝叶斯定理的思想出现在18世纪，但真正大规模派上用途还得等到计算机的出现。因为这个定理需要大规模的数据计算推理才能凸显效果，它在很多计算机应用领域中都大有作为，如自然语言拼写检查、机器学习、推荐系统、图像识别、博弈论等等。&lt;/p&gt;
 &lt;h2 id=&#34;定义&#34;&gt;定义&lt;/h2&gt;
-&lt;p&gt;~~&lt;a href=&#34;http://zh.wikipedia.org/zh/%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86&#34;&gt;贝叶斯定理&lt;/a&gt;~~是关于随机事件 &lt;code&gt;A&lt;/code&gt; 和 &lt;code&gt;B&lt;/code&gt; 的&lt;a href=&#34;http://zh.wikipedia.org/wiki/%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87&#34;&gt;条件概率&lt;/a&gt;：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/4/6/b/46b680c10ac90b0782843f4bbd0b4a95.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;http://zh.wikipedia.org/zh/%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86&#34;&gt;贝叶斯定理&lt;/a&gt;是关于随机事件 &lt;code&gt;A&lt;/code&gt; 和 &lt;code&gt;B&lt;/code&gt; 的&lt;a href=&#34;http://zh.wikipedia.org/wiki/%E6%9D%A1%E4%BB%B6%E6%A6%82%E7%8E%87&#34;&gt;条件概率&lt;/a&gt;：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/bayes.svg&#34; alt=&#34;P(A|B) = P(B|A) P(A) / P(B)&#34; width=&#34;209&#34; height=&#34;48&#34;
+  loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;其中&lt;code&gt;P(A|B)&lt;/code&gt;是在 &lt;code&gt;B&lt;/code&gt; 发生的情况下 &lt;code&gt;A&lt;/code&gt; 发生的可能性。&lt;/p&gt;
 &lt;p&gt;在贝叶斯定理中，每个名词都有约定俗成的名称：&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;P(A) 是 A 的先验概率，之所以称为“先验”是因为它不考虑任何 B 方面的因素。
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;P(A|B) 是已知 B 发生后 A 的条件概率，也由于得自 B 的取值而被称作 A 的后验概率。
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;P(B|A) 是已知 A 发生后 B 的条件概率。在由 B 推测 A 时，它称为似然。
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;P(B) 是 B 的先验概率，在这个公式里也作归一化常量（normalizing constant）。
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;按这些术语，贝叶斯定理可表述为：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;P(A)&lt;/code&gt; 是 A 的先验概率，之所以称为“先验”是因为它不考虑任何 B 方面的因素。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;P(A|B)&lt;/code&gt; 是已知 B 发生后 A 的条件概率，也由于得自 B 的取值而被称作 A 的后验概率。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;P(B|A)&lt;/code&gt; 是已知 A 发生后 B 的条件概率。在由 B 推测 A 时，它称为似然。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;P(B)&lt;/code&gt; 是 B 的先验概率，在这个公式里也作归一化常量（normalizing constant）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;按这些术语，贝叶斯定理可表述为：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;后验概率 = (似然 * 先验概率)/归一化常量&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;也就是说，后验概率与先验概率和似然的乘积成正比。&lt;/p&gt;
@@ -44,19 +47,24 @@
 &lt;p&gt;&lt;strong&gt;条件概率&lt;/strong&gt; 就是事件 A 在另外一个事件 B 已经发生条件下的发生概率。条件概率表示为P(A|B)，读作“在 B 发生的条件下 A 发生的概率”。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;联合概率&lt;/strong&gt; 表示两个事件共同发生（数学概念上的交集）的概率。A 与 B 的联合概率表示为&lt;img src=&#34;http://upload.wikimedia.org/math/6/d/e/6de3a4670340b7be5303b63574cb3113.png&#34; alt=&#34;联合概率&#34;&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;联合概率&lt;/strong&gt; 表示两个事件共同发生（数学概念上的交集）的概率。A 与 B 的联合概率表示为&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/joint.svg&#34; alt=&#34;P(A ∩ B)&#34; width=&#34;81&#34; height=&#34;21&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;。&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;推导&#34;&gt;推导&lt;/h2&gt;
 &lt;p&gt;我们可以从条件概率的定义推导出贝叶斯定理。&lt;/p&gt;
 &lt;p&gt;根据条件概率的定义，在事件 B 发生的条件下事件 A 发生的概率为：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/8/6/9/8694e4193ba45b55403595096b7d23c5.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/a-given-b.svg&#34; alt=&#34;P(A|B) = P(A ∩ B) / P(B)&#34; width=&#34;178&#34; height=&#34;48&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;同样地，在事件 A 发生的条件下事件 B 发生的概率为：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/8/b/6/8b6c81124815aad54c91c42b3261165d.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/b-given-a.svg&#34; alt=&#34;P(B|A) = P(A ∩ B) / P(A)&#34; width=&#34;183&#34; height=&#34;48&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;结合这两个方程式，我们可以得到：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/e/f/a/efaf8fda8a92eeb2d8cf70468c20ed5a.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/product.svg&#34; alt=&#34;P(A|B) P(B) = P(A ∩ B) = P(B|A) P(A)&#34; width=&#34;372&#34; height=&#34;21&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;这个引理有时称作概率乘法规则。上式两边同除以 P(A)，若P(A)是非零的，我们可以得到贝叶斯定理:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;http://upload.wikimedia.org/math/f/1/3/f13abde4811844c29b556a35ca4f55a5.png&#34; alt=&#34;贝叶斯定理&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/bayes/bayes-reversed.svg&#34; alt=&#34;P(B|A) = P(A|B) P(B) / P(A)&#34; width=&#34;217&#34; height=&#34;48&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;h2 id=&#34;解释&#34;&gt;解释&lt;/h2&gt;
 &lt;p&gt;通常，事件 &lt;code&gt;A&lt;/code&gt; 在事件 &lt;code&gt;B&lt;/code&gt; 发生的条件下的概率，与事件 &lt;code&gt;B&lt;/code&gt; 在事件 &lt;code&gt;A&lt;/code&gt; 发生的条件下的概率是不一样的；然而，这两者是有确定关系的，贝叶斯定理就是这种关系的陈述。&lt;/p&gt;
 &lt;p&gt;贝叶斯公式的用途在于通过已知的三个概率来推测第四个概率。它的内容是：在 &lt;code&gt;B&lt;/code&gt; 出现的前提下，&lt;code&gt;A&lt;/code&gt; 出现的概率等于 &lt;code&gt;A&lt;/code&gt; 出现的前提下 &lt;code&gt;B&lt;/code&gt; 出现的概率乘以 &lt;code&gt;A&lt;/code&gt; 出现的概率再除以 &lt;code&gt;B&lt;/code&gt; 出现的概率。通过联系 &lt;code&gt;A&lt;/code&gt; 与 &lt;code&gt;B&lt;/code&gt;，计算从一个事件发生的情况下另一事件发生的概率，即从结果上溯到源头（也即逆向概率）。&lt;/p&gt;
