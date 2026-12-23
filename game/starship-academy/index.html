@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>星舰学院 · 新星号</title>
+<title>星舰学院·故事航线</title>
 <style>
 #boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#070d1d;color:#edf5ff;font-family:system-ui,"PingFang SC",sans-serif}
 .bootCard{width:min(420px,100%);padding:32px 26px;text-align:center;background:#121f3b;border:1px solid #34496a;border-radius:18px;box-shadow:0 20px 60px #0008}
@@ -16,8 +16,10 @@
 .is-loading main,.is-loading dialog{visibility:hidden}
 .bootCard{box-sizing:border-box}
 </style>
+<link rel="stylesheet" href="blog-toolbar.css">
+<script defer src="blog-toolbar.js"></script>
 </head>
-<body class="is-loading">
+<body class="is-loading" data-destination="" data-launcher="choose.html">
 <div id="boot" role="status" aria-live="polite" aria-label="正在载入星舰学院">
 <div class="bootCard"><div class="bootShip">✦</div><h1>星舰学院</h1><p id="bootStage">正在接通舰桥…</p>
 <progress id="bootProgress" value="0" max="100">0%</progress><span id="bootPercent">0%</span>
@@ -67,7 +69,7 @@
  setTimeout(()=>{if(!complete&&!failed){detail.textContent='舰桥尚未就绪，请检查网络或重新加载。';retry.hidden=false}},22000)
 })()
 </script>
-<script type="application/json" id="academyFiles">{"libraries":["assets/s-HJRhuckcIjl_uV2MpqpkWmFPEdeGBghIln626uzZk/vendor/skulpt.js","assets/_1vMkdIum4k3L3nWtHSVY_8Inls_lq1Xr8tzvGokB64/vendor/codemirror.js"],"styles":["assets/pFcRN6Gj2BJbwBvlmUMAECuGvVnhCUHan3JjCuS276w/styles/core.css"],"navigation1":["assets/LqmWm0rTw7AdvmduhNWmueqo4opPkqsiqnjsnLDIKO4/src/navigation1.js"],"navigation2":["assets/azaLGv2-jt9nPaKStG3PAJQdD7gkyJl9n2h7DiQoyrA/src/navigation2.js"],"remix":["assets/30DmLNVm3LAXs_IkeulS8zUTb4rUlHVCe2rjmSWnWuw/src/remix.js"],"rules":["assets/-bbF9C6fp0vzR5vuZqUNz-cYFcIHF3X4l3mRIoJLexk/src/reactions.js"],"cases":["assets/xFYmQH0i7mrf0n7EtJ9U7VelyRk29Jj1uEW3l2CJFiE/src/casebook.js"],"harbor":["assets/It7tpw80krHWEjLc5RUbZP49pGjHtyQodBcfP6E17tg/styles/harbor.css","assets/ClkjHDfXy-H6PNlHzuDIurQEDzOKaBD-8WFuW9IXeqI/src/harbor-rules.js","assets/npvtH4Tiv_2IFBo2Xc7b_-F832zb90SkC7d_nCQAtNs/src/harbor-code.js","assets/OHvHraFdgfucyg62V6uejMCDUEZ_0k3f_TDtf1tyHvM/src/harbor.js"],"mail":["assets/BgFfXa16S2-4yfVaNdIuiQVKnKRlkOvTbpBKWWNj7vk/src/voyage-mail.js"],"desk":["assets/JNFWtLt_j3rPrReaqNJcoyLDfunpbbFaeWjb43O4UZg/styles/voyage.css","assets/zQIo3W-7uNUp2ulRL2UeHjoi6upeqirpeAJZYCAPYcg/src/voyage-lab.js","assets/eWfZuZMpG_OE88QAh_oVrokfxvybbbewvrUfrLzKzcI/src/voyage-judge.js","assets/jVndCU0ZeX4AYSHNal0mnvmAYNofSaIjosTQGidtXCE/src/voyage-controller.js","assets/pHSgSj388HWfjJcJRfHGnQaodRC1-7LwLPwch3mxe8c/src/voyage-editor.js","assets/YUYa1kYf3vaFnWIDP7tDaZYEA16uCtSq06yU43ur5No/src/voyage-project.js","assets/7njj7TvZ4bIbM1QnjimQRLaaGWtRAEU8Dqf8ztAbxnY/src/voyage-desk.js"],"games":["assets/63EuzzUrz6PWR0Qmv2CdH7htHp5lJ6X-rbOtySs64Ws/styles/voyage-games.css","assets/AuV8_IImHd8YYVdF7ltfLM16s-3-5bo-sp7_Ux2ZCro/src/voyage-games.js"],"voyage3":["assets/j6x5E3YVb3y-nqOOlEwZZvUMJjFpAS6KkguMBORGHV4/src/voyage3.js"],"voyage4":["assets/KgDDPbXddTKDP7QSJjOF_uGjlKjhoBGBT1c6d6F6zVM/src/voyage4.js"],"voyage5":["assets/1eZADSmU4CZOPF0cH-v_hxtZ8EjHYkYGVnUvkpjzXoU/src/voyage5.js"],"voyage6":["assets/CJWXVWD_039HpiuGVPSTeeOR1mubdIe6o6Gd5--tFY0/src/voyage6.js"]}</script>
+<script type="application/json" id="academyFiles">{"libraries":["assets/s-HJRhuckcIjl_uV2MpqpkWmFPEdeGBghIln626uzZk/vendor/skulpt.js","assets/_1vMkdIum4k3L3nWtHSVY_8Inls_lq1Xr8tzvGokB64/vendor/codemirror.js"],"styles":["assets/JjWPo8ntVeaAGkvC9faxah5ldJLWzTN8R9CK7-zoJp8/styles/core.css"],"navigation1":["assets/caikRPzmioOs6nQcIu8OAz1DiXSeclc6zex5j4x0Nbg/src/navigation1.js"],"navigation2":["assets/Foh37KdsIRi3N-cO910vZvbKk0KTeTrxpzFgN-_bENs/src/navigation2.js"],"remix":["assets/fHWQcXSY7Mu7eBs07py-Ljj75Kuyie-x6B8ygTL37zo/src/remix.js"],"rules":["assets/fymsZ4WGO8DY9hfwh8zZrJl21EaiBbJs8crBN4iokvk/src/reactions.js"],"cases":["assets/Rll6W1Fw8TulvRuj6D9zV7qnl7W5ILagfrQOGtggrnk/src/casebook.js"],"harbor":["assets/It7tpw80krHWEjLc5RUbZP49pGjHtyQodBcfP6E17tg/styles/harbor.css","assets/Nn3SuRWHBSF3FwLWE6lfH7zZW6v3BD8BIb-R2IpyA-U/src/harbor-rules.js","assets/V4Eug_iHC4vI4ciZoQGV6ndLZlK1y0Gg38cqtfap3eM/src/harbor-code.js","assets/FjAapLl2AU2HiZhQug5fG6WTkA9zAgAhWhKpukGDGKY/src/harbor.js"],"mail":["assets/BgFfXa16S2-4yfVaNdIuiQVKnKRlkOvTbpBKWWNj7vk/src/voyage-mail.js"],"desk":["assets/JNFWtLt_j3rPrReaqNJcoyLDfunpbbFaeWjb43O4UZg/styles/voyage.css","assets/rCgk49XwItITGlH0x2-6bne7ex0hwG3YLRDRb7cbmUo/src/voyage-lab.js","assets/VYQ6Qfa8tIPXWlfULhvii_mXE0Pl0WMLmyXVY3vLRuw/src/voyage-judge.js","assets/MblZRc3_xXcvDrV8VX8rNCPqwdVnVWBFQcjrOxLTFRc/src/voyage-editor.js","assets/Z50GCMC6-BgNqYCTs2qnmBWN6pjSNIyxxr8-mYjyZds/src/voyage-desk.js"],"games":["assets/63EuzzUrz6PWR0Qmv2CdH7htHp5lJ6X-rbOtySs64Ws/styles/voyage-games.css","assets/TWbanB6qB7rTkEld2rE0GQLQ-5wxG_AO4d0WwF4KJYg/src/voyage-games.js"],"voyage3":["assets/PDE8aamdgzT541QMjYNKG4oceRQ2WQ88ghKuP0grL70/src/voyage3.js"],"voyage4":["assets/KhhNtLZ0CfYRDdbTn82_cBIN65kUdawNeXHYDW17eWI/src/voyage4.js"],"voyage5":["assets/w1bFJ5FznrPndMZX4FkXxrmgCBuGslntYAss3qeDPC0/src/voyage5.js"],"voyage6":["assets/G52boDetFHZywK3PJtuSmg0RV_BeGbtbLfujVqt_CEk/src/voyage6.js"]}</script>
 <script>
 // A successful file is shared by every visit. Only the failed file is retried.
 window.academyAssets=(()=>{
@@ -104,28 +106,22 @@ window.academyAssets=(()=>{
 </script>
 
 <main>
-<a href="/" style="display:inline-flex;align-items:center;min-height:44px;color:#9fe8dc;font-size:14px;text-underline-offset:4px">← 返回博客</a>
 <div id="saveWarning" role="alert" hidden><span id="saveProblem"></span>
 <button id="chooseDraft" hidden>比较两份修改</button><button id="saveCopy">导出本页</button><button id="saveRetry">重试保存</button><button id="saveReload">重新载入</button></div>
 <button id="flightNotice" hidden aria-live="polite"></button>
 <header>
-<div class="row"><svg id="academyIcon" aria-label="星舰学院徽标" width="40" height="44" viewBox="0 0 40 44"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg><strong>星舰学院</strong><small>STARSHIP ACADEMY</small><button id="crewToggle" aria-controls="crewBar" aria-expanded="false">学员与榜单</button><span class="credit"><span>作者：</span><button type="button" id="authorButton" aria-haspopup="dialog" aria-controls="authorDialog">飘飘白云</button></span></div>
-<nav><button id="quests">自定义关卡</button><button id="explore">✦ 自由探索</button><button id="sound" aria-label="切换音效">音效 开</button><button id="fullscreen" type="button" aria-pressed="false" hidden>全屏</button><span id="fullscreenMessage" role="status" hidden></span><button id="log">航行日志</button><button id="saves">存档</button><button id="help" aria-haspopup="dialog">帮助</button></nav>
-</header>
+<div class="row"><svg id="academyIcon" aria-label="星舰学院徽标" width="40" height="44" viewBox="0 0 40 44"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg></div><nav data-tools="自定义关卡|✦ 自由探索"></nav></header>
 <div id="crewBar" class="profileBar">
 <span id="dailyTime" title="每天 60 分钟，切到后台暂停计时"></span>
+<button hidden data-switch-game aria-haspopup="dialog">故事航线 · 切换游戏</button>
 <button id="cadet" aria-haspopup="dialog" title="设置学员名字">✎ 填写学员名字</button>
 <button id="scores">星星榜</button>
 </div>
 <div id="exampleBar" class="row" hidden><span id="exampleNote"></span><button id="returnOriginal">返回原程序</button></div>
 <div id="seasonLoading" hidden></div>
-<div class="row season"><button id="levelToggle" aria-expanded="false" aria-controls="levels">选关</button><select id="season" aria-label="选择赛季"></select><button class="plain" id="rankGuide" aria-label="我的成就" aria-haspopup="dialog"><span id="rank"></span><span id="rankNext"></span></button></div><nav id="levels" aria-label="关卡列表"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="modes" role="group" aria-label="编程模式"><button id="blocks">指令模式</button><button id="py">Python 模式</button></div></div><div id="debugNotice" role="status" hidden></div><div id="missionNotes">
-<div id="noteBar" role="group" aria-label="任务资料">
-<button aria-controls="storyIntro" aria-expanded="false">简报</button>
-<button aria-controls="guide" aria-expanded="false">规则</button>
-<button aria-controls="skillBox" aria-expanded="false">小星实验室</button>
-<button id="tryIt" aria-expanded="false" aria-controls="practice">▷ 试飞</button>
+<div class="row season" id="seasonBar"></div><nav id="levels" aria-label="关卡列表"></nav><div class="intro"><div class="row missionTitle"><h1 id="title"></h1><div id="noteBar" role="group" aria-label="任务资料" data-panels="storyIntro guide skillBox"><button id="tryIt" aria-expanded="false" aria-controls="practice">▷ 试飞</button>
 </div>
+<div id="modes" role="group" aria-label="编程模式" data-modes="blocks py"></div></div><div id="debugNotice" role="status" hidden></div><div id="missionNotes">
 <div id="storyIntro" hidden><b id="storySummary">救援简报</b><p id="story"></p><p id="skill"></p></div>
 <div id="guide" hidden><span id="rule"></span></div>
 <div id="skillBox" hidden></div>
@@ -141,21 +137,11 @@ window.academyAssets=(()=>{
 <svg id="map" viewBox="0 0 720 480" role="img" aria-label="新星号导航星图，横坐标从左到右为 0 到 8，纵坐标从上到下为 0 到 5">
 <defs>
 <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" stroke="#a8ceff" stroke-opacity=".29" fill="none"/><path d="M0 5V0H5" stroke="#bddaff" stroke-opacity=".6" fill="none"/></pattern>
-<radialGradient id="planet" cx=".31" cy=".25" r=".78"><stop stop-color="#ffe0ae"/><stop offset=".35" stop-color="#f69583"/><stop offset=".7" stop-color="#904876"/><stop offset="1" stop-color="#251d54"/></radialGradient>
-<linearGradient id="wing" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#bbd9fb"/><stop offset="1" stop-color="#5773aa"/></linearGradient>
-<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
-<clipPath id="disk"><circle r="62"/></clipPath>
+
 </defs>
 <g id="stars"></g>
 <g id="scenery" transform="translate(589 96) rotate(-21)">
-<circle r="66" fill="#ff9eae" opacity=".34" filter="url(#glow)"/>
-<ellipse rx="110" ry="21" fill="none" stroke="#fac3c5" stroke-width="9" opacity=".6"/>
-<circle r="62" fill="url(#planet)"/>
-<g clip-path="url(#disk)" fill="none" stroke="#fff4cc" opacity=".22">
-<path d="M-65 -44Q0 -24 64 -46M-65 -28Q0 -5 65 -30M-65 18Q0 44 65 18" stroke-width="7"/>
-<path d="M-65 -21Q0 2 65 -23M-65 28Q0 55 65 28" stroke-width="3"/></g>
-<path d="M-110 0a110 21 0 0 0 220 0" stroke="#ffd6bb" stroke-width="8" fill="none"/>
-<ellipse rx="121" ry="29" fill="none" stroke="#ffc9df" stroke-dasharray="260 500" opacity=".7"/>
+
 </g>
 <path d="M-30 490 Q80 365 260 520" stroke="#53acff" stroke-width="15" filter="url(#glow)" fill="none"/>
 <path d="M-30 490 Q80 365 260 520" stroke="#8eeaff" stroke-width="3" fill="#11244d"/>
@@ -169,11 +155,7 @@ window.academyAssets=(()=>{
 <text y="51" text-anchor="middle" stroke="none" fill="#ffdb8b" font-size="16">信标</text></g>
 <g id="objects"></g><g id="prediction" pointer-events="none"></g><g id="ship">
 <g id="fire" fill="#5cfaff"><ellipse cx="-30" rx="19" ry="9" filter="url(#glow)"/><path d="M-18 -5 -45 0 -18 5Z"/></g>
-<path d="M10 0 -28 -29 -21 -5 -21 5 -28 29Z" fill="url(#wing)" stroke="#84ceff"/>
-<path d="M-22 -21 -8 -9 -20 -12ZM-22 21 -8 9 -20 12Z" fill="#3374b8"/>
-<path d="M-23 -8Q4 -19 34 0Q4 19 -23 8Z" fill="url(#wing)"/>
-<path d="M0 -6Q12 -8 20 0Q12 8 0 6Z" fill="#103766" stroke="#4be9ff"/>
-<path d="M-22 -7V7" stroke="#42faf9" stroke-width="4"/></g>
+</g>
 <circle id="wave" fill="none" stroke="#62ffeb" stroke-width="3" r="0"/>
 <g id="axes" aria-hidden="true" pointer-events="none">
 <g id="columns"></g><g id="rows"></g>
@@ -194,7 +176,7 @@ window.academyAssets=(()=>{
 <div id="taskList"></div>
 </div>
 <p>先横后纵，从左上角 <b>[0, 0]</b> 起算。向右 2 格、向下 1 格就是 <b>[2, 1]</b>。</p>
-</details><label class="pace"><span><span class="paceVerb">运行</span>速度</span> <select id="runSpeed" aria-label="运行速度"></select></label><button id="home" title="停止运行，回到起点并保留程序和断点">↺ 重置</button></div><div class="coach"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#223954"/><rect x="5" y="10" width="38" height="29" rx="13" fill="#deedff"/><rect x="9" y="15" width="30" height="19" rx="9" fill="#102342"/><path d="M18 22v5m12 -5v5" stroke="#60ffdf" stroke-width="4" stroke-linecap="round"/></svg><div class="coachBody"><div><em>领航员 · 小星</em> <span id="distance"></span> <strong id="condition" role="status"></strong></div><div id="message" aria-live="polite"></div><details id="coachTips"><summary>操作提示</summary><p id="blockHelp" hidden></p></details></div></div>
+</details><label class="pace"><span><span class="paceVerb">运行</span>速度</span> <select id="runSpeed" aria-label="运行速度"></select></label><button id="resetPace" title="恢复课程默认速度">随课程调整</button><button id="home" title="停止运行，回到起点并保留程序和断点">↺ 重置</button></div><div class="coach" data-feedback="message"></div>
 <div id="labBar"><button id="openLab">✦ 航线实验</button><span id="labPrompt"></span></div>
 <details id="pythonConsolePanel" class="consolePanel" hidden><summary><span>控制台</span><button class="plain" id="clearPythonOutput">清空输出</button></summary><pre id="console" aria-live="polite" aria-label="运行输出"></pre></details>
 <details id="blockConsolePanel" class="consolePanel" hidden><summary><span>指令运行输出</span><button class="plain" id="clearOutput">清空输出</button></summary><pre id="qOutput" aria-label="指令运行输出" aria-live="polite"></pre></details>
@@ -213,7 +195,7 @@ window.academyAssets=(()=>{
 <div class="tools measuring" id="questTools"></div>
 <div class="qNavigation" id="qNavigation" hidden><button id="qUp">↰ 上一层</button><button id="qRoot" title="新指令会添加在整个程序的最后">加到程序末尾</button></div>
 </fieldset>
-<div class="actions qProgramHeading"><h2>我的程序</h2><button class="primary" id="qRun">▶ 运行</button><button id="qBack" class="stepBack" disabled>↶ 回退</button><button id="qStep">▷ 单步</button><button class="plain" id="qClear">清空</button></div>
+<div class="actions qProgramHeading" data-actions="qRun qBack qStep qClear" data-back="↶ 回退"><h2>我的程序</h2></div>
 <div id="blockPythonTools" role="group" aria-label="积木与 Python 对照" hidden>
 <div id="pythonPair" hidden><label><input type="checkbox"> 对照 Python</label><small></small></div>
 <button type="button" class="plain" id="blockCodePreview" aria-haspopup="dialog" hidden>查看完整 Python</button>
@@ -246,7 +228,7 @@ window.academyAssets=(()=>{
 <button id="importPy">导入 .py</button><button id="exportPy">导出 .py</button>
 <input id="pyFile" type="file" accept=".py" hidden>
 </fieldset><small id="blockSave"></small></div></div>
-<div class="actions"><button id="fly" class="primary">▶ 运行</button><button id="pyBack" class="stepBack" disabled>↶ 回退</button><button id="pyStep">▷ 单步</button><button class="plain" id="pyClear" title="清空当前 Python 代码和断点，Ctrl / ⌘ Z 可撤销代码删除">清空</button></div>
+<div class="actions" data-actions="fly pyBack pyStep pyClear" data-back="↶ 回退" data-clear="清空当前 Python 代码和断点，Ctrl / ⌘ Z 可撤销代码删除"></div>
 <div class="editor"><div id="source"></div></div>
 <details id="pythonDebugPanel" class="debugPanel"><summary>调试 · 时间轴<span id="breakTools"><span id="bpStatus">点行号设断点</span><button id="clearPoints" hidden>清除断点</button></span></summary>
 <div class="watch"><div class="row"><b>变量</b><span id="traceLabel" role="status">单步观察每行的变化</span></div><div id="values"></div></div>
@@ -266,12 +248,6 @@ window.academyAssets=(()=>{
 </div>
 <div id="voyDesk" role="region" aria-label="续篇任务" tabindex="-1" hidden></div>
 </main>
-<dialog id="authorDialog" aria-labelledby="authorTitle">
-<h2 id="authorTitle">关于作者</h2>
-<p>一位星际迷的爸爸。如果你对游戏有反馈或建议，欢迎加我微信「kesalin」。</p>
-<p>更多信息请前往：<a href="https://luozhaohui.github.io/" target="_blank" rel="noopener noreferrer">飘飘白云</a></p>
-<form method="dialog"><button autofocus>关闭</button></form>
-</dialog>
 <dialog id="courseLab" aria-labelledby="labTitle">
 <div class="labTop"><div><small>航线实验 · 不计星</small><h2 id="labTitle"></h2></div><button id="labClose">关闭 ×</button></div>
 <div class="labContent">
@@ -291,7 +267,7 @@ window.academyAssets=(()=>{
 <section><h3>已保存的页面</h3><pre id="theirsText"></pre><button id="theirs">保留已保存的版本</button></section></div>
 <p id="choiceMessage" role="status"></p><button id="later">稍后决定</button></dialog>
 <dialog id="creator" aria-labelledby="craftTitle">
-<div class="craftHead"><div><small>创作工坊</small><h2 id="craftTitle"></h2></div><button id="craftClose" aria-label="关闭创作工坊">关闭 ×</button></div>
+<div class="craftHead"><div><small>创作工坊</small><h2 id="craftTitle"></h2></div><button id="craftClose" data-dismiss aria-label="关闭创作工坊">关闭 ×</button></div>
 <div id="craftBody">
 <div id="harborTab" hidden></div>
 <div id="remixTab" hidden>
@@ -353,15 +329,15 @@ window.academyAssets=(()=>{
 <div id="craftStatus" role="status"></div>
 </dialog>
 <dialog id="win" aria-labelledby="result">
-<div id="medal"></div><div id="winStars"></div><h1 id="result"></h1><p id="promotion" hidden></p>
+<div id="medal"></div><p id="promotion" hidden></p>
 <div id="storyReward" hidden></div><p id="winWarning" role="alert" hidden></p><p id="lesson"></p>
 <button class="primary" id="sailOn" hidden>敲窗声 · 前往第三季 →</button><button class="primary" id="next"></button>
 <button class="plain" id="winReviewToggle" aria-controls="winReview" aria-expanded="false" hidden>复盘、实验与进阶挑战</button>
 <div id="winReview"><button id="more"></button><button id="tryAnother"></button><button id="winLab">复制航线做实验</button><button id="winBack" hidden>↶ 回退一步</button></div>
-<button class="plain" id="again">查看航行结果</button>
+<button class="plain" id="again" data-dismiss>查看航行结果</button>
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
-<div class="row"><h2 id="helpTitle">舰桥帮助</h2><form method="dialog"><button aria-label="关闭帮助">关闭 ×</button></form></div>
+<h2 id="helpTitle" data-close="帮助" data-native>舰桥帮助</h2>
 <div id="helpTopics" role="group" aria-label="帮助主题">
 <button aria-controls="howToPlay" aria-pressed="true">游戏玩法</button>
 <button aria-controls="helpCommands" aria-pressed="false">指令说明</button>
@@ -468,7 +444,7 @@ window.academyAssets=(()=>{
 </div>
 <div id="helpDebug" hidden>
 <h3>让程序停在想看的地方</h3>
-<p>第一、二季的默认运行速度是 1，第三、四季是 2，第五、六季是 3。可以在「运行速度」菜单手动调速，选择「随课程调整」可恢复本季默认速度。第三至六季会按选定速度播放开头几条语句。回放速度单独设置。</p>
+<p>第一、二季的默认运行速度是 1，第三、四季是 2，第五、六季是 3。可以在「运行速度」菜单手动调速，点速度旁的「随课程调整」恢复本季默认速度。第三至六季会按选定速度播放开头几条语句。回放速度单独设置。</p>
 <p>展开编程区下方的「调试」面板，可以查看当前行和回放控件。指令模式与 Python 模式都能单步、设置断点和查看输出。</p>
 <ol>
 <li>试试「编程示例」里的第一季第 4 关基础挑战，点「试一试」。点 <code>print(position())</code> 的行号，红点表示设置了断点。指令模式也可以点行号。</li>
@@ -482,12 +458,12 @@ window.academyAssets=(()=>{
 </div>
 </div>
 </dialog>
-<dialog id="info"><h2 id="heading"></h2><div id="records"></div><p id="note"></p><button class="primary" id="close">返回舰桥</button></dialog>
+<dialog id="info"><h2 id="heading"></h2><div id="records"></div><p id="note"></p><button class="primary" id="close" data-dismiss>返回舰桥</button></dialog>
 <dialog id="blockCodeDialog" aria-labelledby="blockCodeHeading" aria-describedby="blockCodeNote">
 <h2 id="blockCodeHeading">积木对应的 Python</h2><pre></pre>
 <p id="blockCodeNote">这里显示你的积木生成的 Python，可以逐行对照。</p>
 <p id="blockCodePass" hidden>没有指令的区域用 pass 占位，运行到这一行时不会执行动作。</p>
-<button type="button" class="primary" id="closeBlockCode" autofocus>返回指令</button>
+<button type="button" class="primary" id="closeBlockCode" data-dismiss autofocus>返回指令</button>
 </dialog>
 <dialog id="programDialog" aria-labelledby="programTitle">
 <form id="programForm">
@@ -495,7 +471,7 @@ window.academyAssets=(()=>{
 <label id="nameLabel">程序名称<input id="programName" maxlength="60" autocomplete="off" required></label>
 <p id="programNote"></p>
 <div id="programError" role="alert"></div>
-<div class="row saveActions"><button type="button" id="cancelProgram">取消</button><button class="primary" id="confirmProgram">确定</button></div>
+<div class="row saveActions"><button type="button" id="cancelProgram" data-dismiss>取消</button><button class="primary" id="confirmProgram">确定</button></div>
 </form>
 </dialog>
 <dialog id="atlasDialog" aria-labelledby="atlasTitle">
@@ -505,7 +481,7 @@ window.academyAssets=(()=>{
 <div class="row saveActions"><button type="button" id="atlasCancel">取消</button><button class="primary" id="atlasConfirm">确定</button></div>
 </form></dialog>
 <dialog id="questLibrary" aria-labelledby="libraryTitle">
-<div class="row"><h2 id="libraryTitle">自定义关卡</h2><button class="plain" id="closeLibrary" aria-label="关闭关卡库">✕</button></div>
+<div class="row"><h2 id="libraryTitle">自定义关卡</h2><button class="plain" id="closeLibrary" data-dismiss aria-label="关闭关卡库">✕</button></div>
 <p>选一张星图，给新星号设计任务。用指令或 Python 试玩，也可以把关卡分享给朋友。</p>
 <div class="row"><button id="newQuest" class="primary">＋ 新建关卡</button><button id="importQuest">导入关卡</button></div>
 <input id="questFile" type="file" accept=".json,application/json" hidden>
@@ -513,7 +489,7 @@ window.academyAssets=(()=>{
 </dialog>
 <dialog id="questEditor" aria-labelledby="questEditorTitle">
 <form id="questForm">
-<div class="row"><h2 id="questEditorTitle">新建关卡</h2><button type="button" id="cancelQuest" class="plain">取消</button></div>
+<div class="row"><h2 id="questEditorTitle">新建关卡</h2><button type="button" id="cancelQuest" data-dismiss class="plain">取消</button></div>
 <div id="questTabs"></div><p id="tierHelp">每档的航线和条件可分别编辑。任选一档通关，完成三档获得三星。</p>
 <div class="questColumns">
 <div>
@@ -537,13 +513,13 @@ window.academyAssets=(()=>{
 <div class="row questFooter"><small>星图会随关卡保存，修改原图不会影响关卡。</small><button type="submit" id="saveQuest" class="primary">保存并试玩</button></div>
 </form>
 </dialog>
-<dialog id="questVictory"><h2 id="questResult">任务完成！</h2><div id="questStars"></div><p id="questScore"></p><button id="nextQuest" class="primary"></button><br><button id="questBack" hidden>↶ 回退一步</button><button id="replayQuest" class="plain">查看航行结果</button><button class="primary" id="returnLibrary">关卡库</button></dialog>
+<dialog id="questVictory"><h2 id="questResult">任务完成！</h2><div id="questStars"></div><p id="questScore"></p><button id="nextQuest" class="primary"></button><br><button id="questBack" hidden>↶ 回退一步</button><button id="replayQuest" data-dismiss class="plain">查看航行结果</button><button class="primary" id="returnLibrary">关卡库</button></dialog>
 <dialog id="scoreDialog" aria-labelledby="scoreTitle">
-<div class="row"><h2 id="scoreTitle">本机星星榜</h2><form method="dialog"><button class="plain" aria-label="关闭星星榜">关闭 ×</button></form></div>
+<h2 id="scoreTitle" data-close="星星榜">本机星星榜</h2>
 <p>每完成一个不同的教学挑战就获得一颗星，六季最多 180 星。星数相同并列排名。重复通关、示例练习和自定义关卡不增加榜单星数。</p>
-<div id="scoreRows"></div>
+
 <p>只显示本浏览器此版本的学员。每人独立保存进度和程序。切换学员会结束当前调试。</p>
-<button id="newCadet" class="primary">＋ 新建学员</button>
+
 </dialog>
 <dialog id="cadetDialog" aria-labelledby="cadetTitle">
 <form id="cadetForm">
@@ -552,12 +528,13 @@ window.academyAssets=(()=>{
 <label for="cadetName">昵称</label>
 <input id="cadetName" placeholder="例如：小星" autocomplete="off" aria-describedby="cadetHint" autofocus>
 <p>留空保存可清除名字。改名不会改变游戏进度。</p>
-<div class="row saveActions"><button type="button" id="cadetCancel">取消</button><button class="primary" type="submit">保存</button></div>
+<div class="row saveActions"><button type="button" id="cadetCancel" data-dismiss>取消</button><button class="primary" type="submit">保存</button></div>
 </form>
 </dialog>
 <div id="timeReminder" role="alert" hidden></div>
 <dialog id="restDialog" aria-labelledby="restTitle" closedby="none">
-<h2 id="restTitle">新星号已返航</h2>
+<h2 id="restTitle">故事航线 · 新星号已返航</h2>
+<button hidden data-switch-game aria-haspopup="dialog">切换游戏</button>
 <p id="restLimit"></p><p>让眼睛休息一下，起身活动活动吧。</p>
 <p id="restSave"></p><button id="restExport" hidden>导出未保存的进度</button>
 <strong><span id="restTomorrow">明天</span>再来吧。</strong>
@@ -568,10 +545,10 @@ window.academyAssets=(()=>{
 <form method="dialog" class="row extendActions"><button value="cancel">继续休息</button><button class="primary" value="extend">增加 30 分钟</button></form>
 </dialog>
 <dialog id="saveDialog" aria-labelledby="saveTitle">
-<div class="row"><h2 id="saveTitle">导入与导出存档</h2><button class="plain" id="saveClose" aria-label="关闭存档">✕</button></div>
+<div class="row"><h2 id="saveTitle">导入与导出存档</h2><button class="plain" id="saveClose" data-dismiss aria-label="关闭存档">✕</button></div>
 <p>不同浏览器和电脑的进度不会自动同步。换设备时，先在原来的浏览器导出 JSON 文件，再到新的浏览器导入。</p>
-<div class="saveCard"><b>当前存档</b><div id="currentStats"></div></div>
-<div class="row saveActions"><button id="exportSave" class="primary">↓ 导出存档</button><button id="importSave">↑ 导入存档</button></div>
+<div class="saveCard" data-current></div>
+<div class="row saveActions" data-transfer="exportSave importSave"></div>
 <input type="file" id="saveFile" accept=".json,application/json" hidden>
 <button id="undoSave" class="plain" hidden>查看导入前的备份</button>
 <div id="savePreview" hidden>
@@ -582,11 +559,6 @@ window.academyAssets=(()=>{
 <div role="status" id="saveStatus"></div>
 </dialog>
 
-<script>
-document.getElementById('authorButton').addEventListener('click',()=>{
- document.getElementById('authorDialog').showModal()
-})
-</script>
 <script>
 window.vendorReady=(function(){
  const local=academyAssets.libraries
@@ -599,6 +571,7 @@ window.vendorReady=(function(){
    const script=document.createElement('script')
    script.onload=resolve
    script.onerror=()=>reject(new Error('无法读取 '+src))
+   if(src.startsWith('../shared/'))script.integrity=hashes[0]
    script.src=src
    document.head.append(script)
   })
@@ -622,18 +595,29 @@ window.vendorReady=(function(){
    return path
   }finally{clearTimeout(timer)}
  }
- return Promise.all(local.map(async(path,i)=>{
-  const src=online?await vendor(path,i):path
+ async function library(path,i){
+  const src=online&&!path.startsWith('../shared/')?await vendor(path,i):path
   if(src===path)await load(path)
   else{
    try{await load(src)}catch{await load(path)}finally{URL.revokeObjectURL(src)}
   }
   if(i?typeof CM==='undefined':typeof skulptSource==='undefined')throw Error('无法启动 '+path)
   window.bootProgress(i?75:42,i?'编程编辑器已就绪…':'Python 引擎已就绪…')
- }))
+ }
+ // Raw checkouts and file previews keep their synchronous editor contract.
+ if(location.protocol!=='file:'&&local[1].startsWith('assets/')){
+  window.loadEditorLibrary=()=>library(local[1],1)
+  return library(local[0],0)
+ }
+ return Promise.all(local.map(library))
 })().catch(error=>bootFailure(error.message))
 </script>
-<script defer src="assets/nk3byDFitJF-vzLgMbuVYtxb7MMgzFr2-ht0WWHwi5E/src/core.js"></script>
+<script defer src="assets/FJKZ3b-NXBFgFXlsJG0Pea8VTf0Iyr638-qjDJL74E4/src/core.js"></script>
+
+
+
+
+
 
 
 
