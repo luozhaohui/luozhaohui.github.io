@@ -11,13 +11,13 @@
 
 
 
-<link rel="stylesheet" href="assets/qg3HZ6d6i-wqfl_TdqsGL44Rxb0KqpVign5W55fTAvo/styles/core.css" integrity="sha256-qg3HZ6d6i+wqfl/TdqsGL44Rxb0KqpVign5W55fTAvo=">
+<link rel="stylesheet" href="assets/gVmDFji4OoxcJwIujDlJQxDHxQrxTLvY_6Aoj0mb_T8/styles/core.css" integrity="sha256-gVmDFji4OoxcJwIujDlJQxDHxQrxTLvY/6Aoj0mb/T8=">
 </head>
 <body data-versioned-packs="1" data-destination="../starship-academy/" data-launcher="../choose.html">
 <main>
 <div id="trial" hidden>
 <header>
-<div class="row" id="brandRow"><button id="insignia" aria-label="舰徽"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg></button></div><nav data-tools="斯科蒂的工坊|✦ 创作舱"></nav></header>
+<div class="row" id="brandRow"><button id="insignia" aria-label="舰徽"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg></button></div><div role="group" aria-label="学院工具" data-tools="斯科蒂的工坊|✦ 创作舱"></div></header>
 <div class="profileBar" id="crewBar">
 <span id="timeLeft" role="timer"></span>
 <button hidden data-switch-game aria-haspopup="dialog">三星航线 · 切换游戏</button>
@@ -41,7 +41,7 @@
 <div id="quickSelect" class="routeActions"><select id="route" aria-label="选择试航关卡"></select><select id="tier" aria-label="选择难度"></select><strong id="stars"></strong></div>
 <div class="intro">
 <div class="row missionTitle"><h1 data-parts="number title concept"></h1>
-<div id="noteBar" role="group" aria-label="任务资料" data-panels="intro rules experiment"><button id="tryIt">▷ 试飞</button></div>
+<div id="noteBar" role="group" aria-label="任务资料" data-panels="intro rules experiment"><button id="tryIt">单图试飞</button></div>
 <div id="modes" role="group" aria-label="编程模式" data-modes="graph python"></div></div>
 <p id="intro" hidden></p><p id="rules" hidden></p>
 <details id="experiment" class="note"><summary>小星实验室</summary>
@@ -51,7 +51,7 @@
 
 <div class="brief"><b id="badge">正式挑战</b><span id="goal"></span></div>
 <div id="difficulty"><div id="challenges"></div><small id="progress">集齐三星 · 解锁下一关</small></div>
-<div id="courseTools" class="row"><button id="toCode" class="taskJump">去编程 ↓</button><button class="plain" id="tip">需要提示？</button></div>
+<div id="courseTools" class="row"><button id="toCode" class="taskJump">去编程 ↓</button><button class="plain" id="tip">给我线索</button></div>
 </div>
 </div>
 <div class="layout">
@@ -60,7 +60,7 @@
 <div id="trials" class="routeActions" hidden><button>东先</button><button>西先</button></div>
 <svg id="starMap" viewBox="0 0 720 408" role="img" hidden></svg>
 
-<div class="flightBar"><button id="viewInput" class="plain" aria-controls="dataPanel" aria-expanded="false">输入详情</button><div id="charts" class="routeActions"></div><label class="pace">速度 <select id="runSpeed" aria-label="运行速度"><option>1</option><option>2</option><option>3</option><option>4</option><option value="auto">随课程调整</option></select></label></div>
+<div class="flightBar"><button id="viewInput" class="plain" aria-controls="dataPanel" aria-expanded="false">输入详情</button><div id="charts" class="routeActions"></div><label class="pace">速度 <select id="runSpeed" aria-label="运行速度"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
 <div id="dataPanel">
 <code id="inputCard"></code>
 <div id="board" aria-label="选择地点、回执或回合"></div>
@@ -74,19 +74,20 @@
 </section>
 <aside id="questCommands">
 <div id="programBody">
+
+<div class="actions qProgramHeading" data-actions="run lookBack step clear" data-back="↶ 回看" data-pause="pause" data-stop="stop"><h2>我的程序</h2></div>
+
+<p id="flight" role="status"></p><button class="plain" id="viewFailure" hidden>↑ 查看星图</button><button id="retryWin" hidden>重试保存成绩</button>
+<p id="hint" role="status"></p>
+<textarea id="code" aria-label="Python 程序" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10" maxlength="32000"></textarea>
+
+<div id="visual" hidden><div id="blocks"></div></div>
 <fieldset id="work" disabled><div id="kit">
 <div class="row" id="library"><h2 id="libraryTitle">指令库</h2>
 <select id="insertCommand" class="commandMenu" aria-label="插入指令"></select>
 <small id="where">添加→程序末尾</small><small id="actionTotal"></small><button class="taskBack" id="backTask">↑ 返回题面</button></div>
 <div class="tools" id="tools"></div>
 </div></fieldset>
-<div class="actions qProgramHeading" data-actions="run lookBack step clear" data-back="↶ 回看" data-pause="pause" data-stop="stop"><h2>我的程序</h2></div>
-
-<p id="flight" role="status"></p><button id="retryWin" hidden>重试保存成绩</button>
-<p id="hint" role="status"></p>
-<textarea id="code" aria-label="Python 程序" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10" maxlength="32000"></textarea>
-
-<div id="visual" hidden><div id="blocks"></div></div>
 <div class="compareRow"><small>指令与 Python 分开保存</small><button class="plain" id="showCode">查看完整 Python</button></div>
 <details id="compare"><summary>查看指令对照</summary><div id="outline"></div></details>
 <details id="debug" class="debugPanel"><summary>调试 · 时间轴 <small id="debugNote"></small></summary>
@@ -137,7 +138,8 @@
 <p>只读对照，不会覆盖 Python 模式的稿件。</p><pre id="preview"></pre></dialog><dialog id="helpDialog" aria-labelledby="helpDialogTitle">
 <h2 id="helpDialogTitle" data-close="">三星航线 · 帮助</h2>
 <h3>怎样得到一颗星？</h3><p>点图 A、图 B 查看不同输入。点「运行」，同一份程序从图 A 开始通过全部图，才能点亮本档的星。集齐基础、进阶、高手三颗星，才会解锁下一关。</p>
-<h3>怎样练习？</h3><p>点「试飞」只练当前图，点「返回正式挑战」再挑战全部图。小星实验室使用另一道题。两种练习都不计星。</p>
+<h3>怎样调速？</h3><p>第一、二季默认 1，第三、四季默认 2，第五、六季默认 3。手动选过速度后，本航线会沿用你的选择，直到下次调速。</p>
+<h3>怎样练习？</h3><p>点「单图试飞」只练当前图，点「返回正式挑战」再挑战全部图。小星实验室使用另一道题。两种练习都不计星。</p>
 <h3>怎样调试？</h3><p>指令模式和 Python 模式的草稿分别保存。用「单步」逐行观察，点积木行号或在调试区设置断点。「回看」只查看已经执行的步骤。</p>
 <details><summary>星星与职称</summary><div id="rankList"></div></details><p>两条航线分别保存。换设备前，请在「存档」里导出当前进度。</p></dialog>
 </div>
@@ -180,6 +182,6 @@
 
 
 
-<script src="assets/XO1KcmHaJdWeBiNGy_rChjwISfKYqErvjzzeyzQRKPE/src/core.js" integrity="sha256-XO1KcmHaJdWeBiNGy/rChjwISfKYqErvjzzeyzQRKPE="></script>
+<script src="assets/CFOP8fuwsJYM337F8H_DnSu-DX2Qp5pONfwFRYRpzQE/src/core.js" integrity="sha256-CFOP8fuwsJYM337F8H/DnSu+DX2Qp5pONfwFRYRpzQE="></script>
 </body>
 </html>
