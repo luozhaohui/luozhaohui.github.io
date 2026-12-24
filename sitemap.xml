@@ -206,14 +206,28 @@
   
   <url>
     <loc>https://luozhaohui.github.io/tags/%E9%87%91%E8%9E%8D%E5%8F%B2/</loc>
-    <lastmod>2026-01-31T20:00:00+08:00</lastmod>
+    <lastmod>2026-02-01T20:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
     <loc>https://luozhaohui.github.io/tags/%E7%BE%8E%E8%81%94%E5%82%A8/</loc>
-    <lastmod>2026-01-31T20:00:00+08:00</lastmod>
+    <lastmod>2026-02-01T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/tags/%E7%BE%8E%E5%85%83/</loc>
+    <lastmod>2026-02-01T20:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/post/2026/2026-02-01-dollar-tides/</loc>
+    <lastmod>2026-02-01T20:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
