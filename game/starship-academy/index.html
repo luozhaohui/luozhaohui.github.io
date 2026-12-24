@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>星舰学院·故事航线</title>
+<script>
+try{if(localStorage.getItem('starship-launcher.theme')==='light')document.documentElement.dataset.theme='light'}catch{}
+</script>
 <style>
+[data-theme=light] #boot{background:#fffaf0;color:#183843}
+[data-theme=light] .bootCard{background:#fffefa;border-color:#e1d8c7;box-shadow:0 10px 40px #70410012}
+[data-theme=light] .bootCard p{color:#536561}
+[data-theme=light] .bootShip,[data-theme=light] #bootPercent{color:#0b7069}
+[data-theme=light] #bootProgress{accent-color:#0b7069}
 #boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#070d1d;color:#edf5ff;font-family:system-ui,"PingFang SC",sans-serif}
 .bootCard{width:min(420px,100%);padding:32px 26px;text-align:center;background:#121f3b;border:1px solid #34496a;border-radius:18px;box-shadow:0 20px 60px #0008}
 .bootShip{font-size:44px;color:#60f4d1;line-height:1}
@@ -19,7 +27,7 @@
 <link rel="stylesheet" href="blog-toolbar.css">
 <script defer src="blog-toolbar.js"></script>
 </head>
-<body class="is-loading" data-destination="" data-launcher="choose.html">
+<body class="is-loading" data-destination="../starship-academy-threestar/" data-launcher="../choose.html">
 <div id="boot" role="status" aria-live="polite" aria-label="正在载入星舰学院">
 <div class="bootCard"><div class="bootShip">✦</div><h1>星舰学院</h1><p id="bootStage">正在接通舰桥…</p>
 <progress id="bootProgress" value="0" max="100">0%</progress><span id="bootPercent">0%</span>
@@ -69,7 +77,7 @@
  setTimeout(()=>{if(!complete&&!failed){detail.textContent='舰桥尚未就绪，请检查网络或重新加载。';retry.hidden=false}},22000)
 })()
 </script>
-<script type="application/json" id="academyFiles">{"libraries":["assets/s-HJRhuckcIjl_uV2MpqpkWmFPEdeGBghIln626uzZk/vendor/skulpt.js","assets/_1vMkdIum4k3L3nWtHSVY_8Inls_lq1Xr8tzvGokB64/vendor/codemirror.js"],"styles":["assets/JjWPo8ntVeaAGkvC9faxah5ldJLWzTN8R9CK7-zoJp8/styles/core.css"],"navigation1":["assets/caikRPzmioOs6nQcIu8OAz1DiXSeclc6zex5j4x0Nbg/src/navigation1.js"],"navigation2":["assets/Foh37KdsIRi3N-cO910vZvbKk0KTeTrxpzFgN-_bENs/src/navigation2.js"],"remix":["assets/fHWQcXSY7Mu7eBs07py-Ljj75Kuyie-x6B8ygTL37zo/src/remix.js"],"rules":["assets/fymsZ4WGO8DY9hfwh8zZrJl21EaiBbJs8crBN4iokvk/src/reactions.js"],"cases":["assets/Rll6W1Fw8TulvRuj6D9zV7qnl7W5ILagfrQOGtggrnk/src/casebook.js"],"harbor":["assets/It7tpw80krHWEjLc5RUbZP49pGjHtyQodBcfP6E17tg/styles/harbor.css","assets/Nn3SuRWHBSF3FwLWE6lfH7zZW6v3BD8BIb-R2IpyA-U/src/harbor-rules.js","assets/V4Eug_iHC4vI4ciZoQGV6ndLZlK1y0Gg38cqtfap3eM/src/harbor-code.js","assets/FjAapLl2AU2HiZhQug5fG6WTkA9zAgAhWhKpukGDGKY/src/harbor.js"],"mail":["assets/BgFfXa16S2-4yfVaNdIuiQVKnKRlkOvTbpBKWWNj7vk/src/voyage-mail.js"],"desk":["assets/JNFWtLt_j3rPrReaqNJcoyLDfunpbbFaeWjb43O4UZg/styles/voyage.css","assets/rCgk49XwItITGlH0x2-6bne7ex0hwG3YLRDRb7cbmUo/src/voyage-lab.js","assets/VYQ6Qfa8tIPXWlfULhvii_mXE0Pl0WMLmyXVY3vLRuw/src/voyage-judge.js","assets/MblZRc3_xXcvDrV8VX8rNCPqwdVnVWBFQcjrOxLTFRc/src/voyage-editor.js","assets/Z50GCMC6-BgNqYCTs2qnmBWN6pjSNIyxxr8-mYjyZds/src/voyage-desk.js"],"games":["assets/63EuzzUrz6PWR0Qmv2CdH7htHp5lJ6X-rbOtySs64Ws/styles/voyage-games.css","assets/TWbanB6qB7rTkEld2rE0GQLQ-5wxG_AO4d0WwF4KJYg/src/voyage-games.js"],"voyage3":["assets/PDE8aamdgzT541QMjYNKG4oceRQ2WQ88ghKuP0grL70/src/voyage3.js"],"voyage4":["assets/KhhNtLZ0CfYRDdbTn82_cBIN65kUdawNeXHYDW17eWI/src/voyage4.js"],"voyage5":["assets/w1bFJ5FznrPndMZX4FkXxrmgCBuGslntYAss3qeDPC0/src/voyage5.js"],"voyage6":["assets/G52boDetFHZywK3PJtuSmg0RV_BeGbtbLfujVqt_CEk/src/voyage6.js"]}</script>
+<script type="application/json" id="academyFiles">{"libraries":["../shared/assets/s-HJRhuckcIjl_uV2MpqpkWmFPEdeGBghIln626uzZk/vendor/skulpt.js","assets/_1vMkdIum4k3L3nWtHSVY_8Inls_lq1Xr8tzvGokB64/vendor/codemirror.js"],"styles":["assets/eKrfLs8aw8IY0KGnrm_TeKw5VYqEKea1xOeqEb8qzPQ/styles/core.css"],"navigation1":["assets/caikRPzmioOs6nQcIu8OAz1DiXSeclc6zex5j4x0Nbg/src/navigation1.js"],"navigation2":["assets/Foh37KdsIRi3N-cO910vZvbKk0KTeTrxpzFgN-_bENs/src/navigation2.js"],"remix":["assets/fHWQcXSY7Mu7eBs07py-Ljj75Kuyie-x6B8ygTL37zo/src/remix.js"],"rules":["assets/fymsZ4WGO8DY9hfwh8zZrJl21EaiBbJs8crBN4iokvk/src/reactions.js"],"cases":["assets/Rll6W1Fw8TulvRuj6D9zV7qnl7W5ILagfrQOGtggrnk/src/casebook.js"],"harbor":["assets/kcurBTBvOeo_dDr9WEKM3l26L8eq9Ll4BJLxrgtiGY8/styles/harbor.css","assets/Nn3SuRWHBSF3FwLWE6lfH7zZW6v3BD8BIb-R2IpyA-U/src/harbor-rules.js","assets/V4Eug_iHC4vI4ciZoQGV6ndLZlK1y0Gg38cqtfap3eM/src/harbor-code.js","assets/FjAapLl2AU2HiZhQug5fG6WTkA9zAgAhWhKpukGDGKY/src/harbor.js"],"mail":["assets/BgFfXa16S2-4yfVaNdIuiQVKnKRlkOvTbpBKWWNj7vk/src/voyage-mail.js"],"desk":["assets/aJgm1RuobKyLpfPfxae_suHIBjjOVi_02GZj3EuvKQc/styles/voyage.css","assets/rCgk49XwItITGlH0x2-6bne7ex0hwG3YLRDRb7cbmUo/src/voyage-lab.js","assets/9vlIqtf86WqIsuu3912n7sf7F9L6NjRvI_mL8QGzRfI/src/voyage-judge.js","assets/MblZRc3_xXcvDrV8VX8rNCPqwdVnVWBFQcjrOxLTFRc/src/voyage-editor.js","assets/oCr_NLa1JzOqBLI7sBFFDQbKZ0E98pmhW3YS2Js4rcQ/src/voyage-desk.js"],"games":["assets/xvbDSGIFyPwrDyFdpvq1wyjJVtWF7479MDQB-Puqm_Q/styles/voyage-games.css","assets/TWbanB6qB7rTkEld2rE0GQLQ-5wxG_AO4d0WwF4KJYg/src/voyage-games.js"],"voyage3":["assets/PDE8aamdgzT541QMjYNKG4oceRQ2WQ88ghKuP0grL70/src/voyage3.js"],"voyage4":["assets/KhhNtLZ0CfYRDdbTn82_cBIN65kUdawNeXHYDW17eWI/src/voyage4.js"],"voyage5":["assets/w1bFJ5FznrPndMZX4FkXxrmgCBuGslntYAss3qeDPC0/src/voyage5.js"],"voyage6":["assets/G52boDetFHZywK3PJtuSmg0RV_BeGbtbLfujVqt_CEk/src/voyage6.js"]}</script>
 <script>
 // A successful file is shared by every visit. Only the failed file is retried.
 window.academyAssets=(()=>{
@@ -612,7 +620,7 @@ window.vendorReady=(function(){
  return Promise.all(local.map(library))
 })().catch(error=>bootFailure(error.message))
 </script>
-<script defer src="assets/FJKZ3b-NXBFgFXlsJG0Pea8VTf0Iyr638-qjDJL74E4/src/core.js"></script>
+<script defer src="assets/LFMuAmgQpmPGtQQH0R0qgA6drGCZ7MBFwvczpLyKGV0/src/core.js"></script>
 
 
 

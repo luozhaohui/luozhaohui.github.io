@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星舰学院·三星航线</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="assets/qg3HZ6d6i-wqfl_TdqsGL44Rxb0KqpVign5W55fTAvo/styles/core.css" integrity="sha256-qg3HZ6d6i+wqfl/TdqsGL44Rxb0KqpVign5W55fTAvo=">
+</head>
+<body data-versioned-packs="1" data-destination="../starship-academy/" data-launcher="../choose.html">
+<main>
+<div id="trial" hidden>
+<header>
+<div class="row" id="brandRow"><button id="insignia" aria-label="舰徽"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1 38 41 20 30 2 41Z" fill="#60f4d1"/><path d="M20 13 26 30 20 26 14 30Z" fill="#0c1831"/><circle cx="33" cy="8" r="3" fill="#ffc568"/></svg></button></div><nav data-tools="斯科蒂的工坊|✦ 创作舱"></nav></header>
+<div class="profileBar" id="crewBar">
+<span id="timeLeft" role="timer"></span>
+<button hidden data-switch-game aria-haspopup="dialog">三星航线 · 切换游戏</button>
+<button id="pilot" hidden></button><button id="scores" hidden>🏆 星星榜</button>
+</div>
+<p id="temporary" hidden>临时航行 · 本机存储不可用。关闭前请导出存档。</p>
+<div id="journey" hidden>
+<div class="row season" id="seasonBar"></div><nav id="levels" aria-label="关卡列表"></nav>
+<dialog id="journal" aria-labelledby="journalTitle">
+<h2 id="journalTitle" data-close="">航行日志</h2>
+<h3 id="mailCount"></h3><div id="mail"></div></dialog>
+<details id="studio"><summary>创作舱 · 改图与交换</summary>
+<p>先选一关，集齐三档就能改编。新学员可以先改第一张小星图。</p>
+<label>作品名 <input id="piece" maxlength="32" value="我的航线"></label>
+<textarea id="design" aria-label="改编图" rows="4"></textarea><button id="undoDesign">撤销题面修改</button>
+<div class="routeActions"><button id="make">进入作品</button><button id="resumeMission" hidden>返回主线</button><button id="share" hidden>导出题卡</button><button id="receive">读取题卡</button><input hidden type="file" id="cardFile" accept=".json"></div>
+<p id="studioNote" role="status"></p></details>
+<details id="workshop"><summary>斯科蒂的工坊</summary><div id="arcade"></div></details>
+</div>
+<div id="choices">
+<div id="quickSelect" class="routeActions"><select id="route" aria-label="选择试航关卡"></select><select id="tier" aria-label="选择难度"></select><strong id="stars"></strong></div>
+<div class="intro">
+<div class="row missionTitle"><h1 data-parts="number title concept"></h1>
+<div id="noteBar" role="group" aria-label="任务资料" data-panels="intro rules experiment"><button id="tryIt">▷ 试飞</button></div>
+<div id="modes" role="group" aria-label="编程模式" data-modes="graph python"></div></div>
+<p id="intro" hidden></p><p id="rules" hidden></p>
+<details id="experiment" class="note"><summary>小星实验室</summary>
+<p id="prediction"></p><div id="bench" class="routeActions"></div><pre id="sample"></pre><div id="sampleResult" class="objects" aria-live="polite"></div>
+<button id="flip">翻下一张</button><p id="observation" role="status"></p></details>
+<details id="review" hidden><summary>复盘我的首次通关程序</summary><pre id="past"></pre></details>
+
+<div class="brief"><b id="badge">正式挑战</b><span id="goal"></span></div>
+<div id="difficulty"><div id="challenges"></div><small id="progress">集齐三星 · 解锁下一关</small></div>
+<div id="courseTools" class="row"><button id="toCode" class="taskJump">去编程 ↓</button><button class="plain" id="tip">需要提示？</button></div>
+</div>
+</div>
+<div class="layout">
+<section class="deck">
+<div class="coach" data-feedback="question"></div>
+<div id="trials" class="routeActions" hidden><button>东先</button><button>西先</button></div>
+<svg id="starMap" viewBox="0 0 720 408" role="img" hidden></svg>
+
+<div class="flightBar"><button id="viewInput" class="plain" aria-controls="dataPanel" aria-expanded="false">输入详情</button><div id="charts" class="routeActions"></div><label class="pace">速度 <select id="runSpeed" aria-label="运行速度"><option>1</option><option>2</option><option>3</option><option>4</option><option value="auto">随课程调整</option></select></label></div>
+<div id="dataPanel">
+<code id="inputCard"></code>
+<div id="board" aria-label="选择地点、回执或回合"></div>
+</div>
+<p id="detail" aria-live="polite"></p>
+<p id="problem" role="alert"></p>
+<button id="locate" hidden></button>
+<pre id="output" hidden></pre>
+<details id="submission" hidden><summary>查看我交的报告</summary><pre id="report"></pre></details>
+
+</section>
+<aside id="questCommands">
+<div id="programBody">
+<fieldset id="work" disabled><div id="kit">
+<div class="row" id="library"><h2 id="libraryTitle">指令库</h2>
+<select id="insertCommand" class="commandMenu" aria-label="插入指令"></select>
+<small id="where">添加→程序末尾</small><small id="actionTotal"></small><button class="taskBack" id="backTask">↑ 返回题面</button></div>
+<div class="tools" id="tools"></div>
+</div></fieldset>
+<div class="actions qProgramHeading" data-actions="run lookBack step clear" data-back="↶ 回看" data-pause="pause" data-stop="stop"><h2>我的程序</h2></div>
+
+<p id="flight" role="status"></p><button id="retryWin" hidden>重试保存成绩</button>
+<p id="hint" role="status"></p>
+<textarea id="code" aria-label="Python 程序" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10" maxlength="32000"></textarea>
+
+<div id="visual" hidden><div id="blocks"></div></div>
+<div class="compareRow"><small>指令与 Python 分开保存</small><button class="plain" id="showCode">查看完整 Python</button></div>
+<details id="compare"><summary>查看指令对照</summary><div id="outline"></div></details>
+<details id="debug" class="debugPanel"><summary>调试 · 时间轴 <small id="debugNote"></small></summary>
+<div id="breakpointBar" class="routeActions" hidden>
+<label>行或块 <input id="lineNumber" type="number" min="1" placeholder="光标处"></label>
+<button id="breakpoint">切换断点</button><span id="markers"></span>
+</div>
+<input type="range" id="timeline" aria-label="回看已执行的步骤" min="0" hidden>
+<pre id="variables" hidden></pre>
+
+</details></div>
+</aside></div>
+<div id="results"><p id="outcome"></p><div id="handoff" class="routeActions" hidden></div><button id="nextTier" class="primary" hidden></button></div>
+<p id="trialStatus" role="status"></p>
+<dialog id="competing" aria-label="比较两份修改">
+<h2>同一份稿件在另一页改过</h2>
+<p>选一份继续。选择前可先导出本页稿件。成绩会保留。</p>
+<p>本页</p><pre id="localDraft"></pre><p>另一页</p><pre id="remoteDraft"></pre>
+<button id="useMine">保留本页</button> <button id="useTheirs">采用另一页</button>
+<button id="conflictExport">导出本页</button><button id="exportDesign" hidden>导出未应用的题面</button><form method="dialog"><button>返回修改</button></form></dialog>
+<button id="rawCampaign" hidden>下载本机原档</button><button id="retryCampaign" hidden>重新读取</button>
+
+<dialog id="saveDialog" aria-labelledby="saveDialogTitle">
+<h2 id="saveDialogTitle" data-close="">导入与导出存档</h2>
+<p id="saveIntro"></p><div class="saveCard" data-current></div><div class="routeActions" data-transfer="exportTrial importTrial">
+<button id="undoTrial" hidden>恢复导入前存档</button>
+<input id="trialFile" type="file" accept=".json" hidden>
+<button id="saveTrial">保存草稿</button><button id="returnTrial" hidden>进入六季主线</button>
+</div>
+<p id="saveNotice" role="status"></p></dialog>
+<dialog id="crew" aria-labelledby="crewTitle">
+<h2 id="crewTitle" data-close="">管理学员</h2>
+
+<div class="routeActions">
+<select id="roster" aria-label="本机学员"></select><button id="choosePilot">切换学员</button>
+<label>名字 <input id="pilotName" maxlength="24" autocomplete="off"></label>
+<button id="newPilot">新建学员</button><button id="renamePilot">更名</button><button id="removePilot">删除当前学员</button>
+</div>
+<p id="crewNote" role="status"></p>
+</dialog><dialog id="scoreDialog" aria-labelledby="scoreDialogTitle">
+<h2 id="scoreDialogTitle" data-close="">本机星星榜</h2>
+<p>每通过一个新难度得一颗星，六季共 180 星。同星数并列。重复通关、试飞和创作不加星。</p>
+<p>只显示本浏览器的三星航线学员。切换学员会结束当前调试，各自的程序和进度独立保存。</p></dialog>
+<dialog id="info" aria-labelledby="heading"><h2 id="heading">我的成就</h2><div id="records"></div><p>星星决定职称。点开各季，查看每关的星星和通讯。</p><form method="dialog"><button class="primary">返回舰桥</button></form></dialog>
+<dialog id="win" aria-labelledby="result"><p id="promotion"></p><p id="storyReward"></p><div id="reward"></div><button id="more">复盘我的首次通关程序</button><button id="again" class="plain">查看航行结果</button></dialog>
+<dialog id="blockCodeDialog" aria-labelledby="blockCodeDialogTitle">
+<h2 id="blockCodeDialogTitle" data-close="">指令对应的 Python</h2>
+<p>只读对照，不会覆盖 Python 模式的稿件。</p><pre id="preview"></pre></dialog><dialog id="helpDialog" aria-labelledby="helpDialogTitle">
+<h2 id="helpDialogTitle" data-close="">三星航线 · 帮助</h2>
+<h3>怎样得到一颗星？</h3><p>点图 A、图 B 查看不同输入。点「运行」，同一份程序从图 A 开始通过全部图，才能点亮本档的星。集齐基础、进阶、高手三颗星，才会解锁下一关。</p>
+<h3>怎样练习？</h3><p>点「试飞」只练当前图，点「返回正式挑战」再挑战全部图。小星实验室使用另一道题。两种练习都不计星。</p>
+<h3>怎样调试？</h3><p>指令模式和 Python 模式的草稿分别保存。用「单步」逐行观察，点积木行号或在调试区设置断点。「回看」只查看已经执行的步骤。</p>
+<details><summary>星星与职称</summary><div id="rankList"></div></details><p>两条航线分别保存。换设备前，请在「存档」里导出当前进度。</p></dialog>
+</div>
+</main>
+<dialog id="decision" aria-labelledby="decisionTitle"><h2 id="decisionTitle"></h2><p id="decisionText"></p><form method="dialog" class="row saveActions"><button value="cancel" autofocus>取消</button><button id="acceptDecision" value="ok" class="primary">确认</button></form></dialog>
+<dialog id="rest" aria-labelledby="restTitle">
+<h2 id="restTitle">今天的航行时间用完啦！</h2>
+<p><button id="tomorrow">明天</button>再来吧。</p>
+<button id="restCopy">导出当前存档</button>
+<p id="restNote" role="status"></p>
+</dialog>
+
+
+
+
+
+
+
+
+
+
+
+<script src="assets/iHgXr9BAgQzHHJeisjVOBI13kMiTVYqiboGxpeH1Jdk/threestar/packs/directory.js" integrity="sha256-iHgXr9BAgQzHHJeisjVOBI13kMiTVYqiboGxpeH1Jdk="></script>
+<!-- embedded seasons -->
+
+
+<script src="../shared/assets/s-HJRhuckcIjl_uV2MpqpkWmFPEdeGBghIln626uzZk/vendor/skulpt.js" integrity="sha256-s+HJRhuckcIjl/uV2MpqpkWmFPEdeGBghIln626uzZk="></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="assets/XO1KcmHaJdWeBiNGy_rChjwISfKYqErvjzzeyzQRKPE/src/core.js" integrity="sha256-XO1KcmHaJdWeBiNGy/rChjwISfKYqErvjzzeyzQRKPE="></script>
+</body>
+</html>
