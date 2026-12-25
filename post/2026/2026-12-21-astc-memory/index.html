@@ -28,7 +28,7 @@
 
 <meta name="mobile-web-app-capable" content="yes">
 
-<meta name="author" content="飘飘白云" /><meta name="description" content="从一张 2048 × 2048 的纹理算到一个像素，看看 ASTC 怎样用 16 字节记录一块颜色，以及这样做损失了什么。" />
+<meta name="author" content="飘飘白云" /><meta name="description" content="ASTC（自适应可伸缩纹理压缩）是一种 GPU 可以直接采样的有损压缩格式。ASTC 的核心思路是让一小块纹理中的像素共享一块“调色板”，用少量基准色和混合比例（权重），通过插值还原丰富的颜色。" />
 
 
 
@@ -68,7 +68,7 @@
 <meta property="og:url" content="https://luozhaohui.github.io/post/2026/2026-12-21-astc-memory/">
   <meta property="og:site_name" content="飘飘白云：所读，所观，所思">
   <meta property="og:title" content="ASTC 如何省下 75% 的纹理内存？">
-  <meta property="og:description" content="从一张 2048 × 2048 的纹理算到一个像素，看看 ASTC 怎样用 16 字节记录一块颜色，以及这样做损失了什么。">
+  <meta property="og:description" content="ASTC（自适应可伸缩纹理压缩）是一种 GPU 可以直接采样的有损压缩格式。ASTC 的核心思路是让一小块纹理中的像素共享一块“调色板”，用少量基准色和混合比例（权重），通过插值还原丰富的颜色。">
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="post">
@@ -78,14 +78,14 @@
     <meta property="article:tag" content="纹理压缩">
 
   <meta itemprop="name" content="ASTC 如何省下 75% 的纹理内存？">
-  <meta itemprop="description" content="从一张 2048 × 2048 的纹理算到一个像素，看看 ASTC 怎样用 16 字节记录一块颜色，以及这样做损失了什么。">
+  <meta itemprop="description" content="ASTC（自适应可伸缩纹理压缩）是一种 GPU 可以直接采样的有损压缩格式。ASTC 的核心思路是让一小块纹理中的像素共享一块“调色板”，用少量基准色和混合比例（权重），通过插值还原丰富的颜色。">
   <meta itemprop="datePublished" content="2026-12-21T21:00:00+08:00">
   <meta itemprop="dateModified" content="2026-12-21T21:00:00+08:00">
   <meta itemprop="wordCount" content="221">
   <meta itemprop="keywords" content="计算机图形学,纹理压缩">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="ASTC 如何省下 75% 的纹理内存？">
-  <meta name="twitter:description" content="从一张 2048 × 2048 的纹理算到一个像素，看看 ASTC 怎样用 16 字节记录一块颜色，以及这样做损失了什么。">
+  <meta name="twitter:description" content="ASTC（自适应可伸缩纹理压缩）是一种 GPU 可以直接采样的有损压缩格式。ASTC 的核心思路是让一小块纹理中的像素共享一块“调色板”，用少量基准色和混合比例（权重），通过插值还原丰富的颜色。">
 
 <!--[if lte IE 9]>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
@@ -97,7 +97,7 @@
 <![endif]-->
 
 
-<link rel="stylesheet" href="/css/palette.css"><link rel="stylesheet" href="/css/jane.min.52976656457b73ccc5a394a24a9f6eb38ad531d9bf4a3620b73096d2e88a9e95.css"><script defer src="/js/lab.min.35ed7cd13fd627db41835e0e46556a311b65caf10e314388c3ac1247a4209256.js"></script>
+<link rel="stylesheet" href="/css/palette.css"><link rel="stylesheet" href="/css/jane.min.1d0495b122e2928e389c21d75cf83c2ab09e7410db2243e25440495bba3e2b10.css"><script defer src="/js/lab.min.35ed7cd13fd627db41835e0e46556a311b65caf10e314388c3ac1247a4209256.js"></script>
   <style>
     #lab { scroll-margin-top: 72px; }
     #lab iframe { display: block; width: 100%; margin: 0; border: 0; }
