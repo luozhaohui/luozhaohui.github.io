@@ -1477,7 +1477,7 @@
 &lt;p&gt;1979 年 10 月 6 日，星期六。上任才两个月的美联储主席&lt;strong&gt;保罗·沃尔克&lt;/strong&gt;把记者们召来，宣布要&lt;a href=&#34;https://www.federalreservehistory.org/essays/anti-inflation-measures&#34;&gt;换个办法管钱&lt;/a&gt;。美联储将着重控制银行体系的准备金数量，容许银行间隔夜拆借的利率，也就是联邦基金利率，上下大幅波动。&lt;/p&gt;
 &lt;p&gt;波动有多大？1981 年 6 月，联邦基金有效利率一个月的平均值就高达 19.1%。&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-rates.svg&#34; alt=&#34;1965 至 2025 年美国联邦基金有效利率、消费价格同比涨幅和失业率。1981 年 6 月利率月均达 19.1%，1982 年末失业率达 10.8%。&#34; width=&#34;600&#34; height=&#34;626&#34;
-  loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
 &lt;p&gt;图中三条曲线共用时间轴，各自的纵轴刻度不同。灰带为美国经济衰退期。数据取自圣路易斯联储的 &lt;a href=&#34;https://fred.stlouisfed.org/series/FEDFUNDS&#34;&gt;有效利率&lt;/a&gt;、&lt;a href=&#34;https://fred.stlouisfed.org/series/CPIAUCNS&#34;&gt;消费价格指数&lt;/a&gt;、&lt;a href=&#34;https://fred.stlouisfed.org/series/UNRATE&#34;&gt;失业率&lt;/a&gt;和&lt;a href=&#34;https://fred.stlouisfed.org/series/USREC&#34;&gt;衰退期&lt;/a&gt;序列。消费价格按未季调指数计算同比，&lt;a href=&#34;https://fraser.stlouisfed.org/files/docs/publications/treaspr/2025/2025-11-26_sb0324.pdf&#34;&gt;2025 年 10 月的消费价格指数缺数&lt;/a&gt;，留空。&lt;/p&gt;
 &lt;p&gt;把图上时间挨得很近的几个数字放在一起看，颇有些触目惊心。1980 年 3 月，消费价格比上年同期涨了 14.8%。到 1982 年年底，通胀倒是压下去了，失业率也爬到了 10.8%。&lt;a href=&#34;https://www.federalreservehistory.org/essays/recession-of-1981-82&#34;&gt;建筑业和汽车业&lt;/a&gt;尤其倒霉。想想也是，买房、买车，恰好是普通人最需要借钱的两桩大宗消费。&lt;/p&gt;
 &lt;p&gt;我们事后看图，手指头从曲线的山尖划到山脚，一秒钟都用不了。对一个刚刚失业、每个月还得还房贷的人来说，这一段下坡路可真够长的。&lt;/p&gt;
