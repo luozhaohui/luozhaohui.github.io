@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="568" viewBox="0 0 684 568" role="img" aria-labelledby="title">
+  <title id="title">传统组织 vs. AI 原生组织</title>
+  <style>
+    text { font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; text-anchor:middle; fill:#202d36 }
+    .title { font-size:24px; font-weight:700 }
+    .sub { font-size:14px; font-weight:400; fill:#566771 }
+    .head { font-size:18px }
+    .plain { fill:#f5f8fa; stroke:#adbec7 }
+    .agent { fill:#e3f4f0; stroke:#89bfb4 }
+    .accent { fill:#0c5753 }
+    .wire { stroke:#405f70; stroke-width:1.8; fill:none; marker-end:url(#ink) }
+  </style>
+  <defs>
+    <marker id="ink" markerWidth="5" markerHeight="5" refX="4.7" refY="2.5" orient="auto">
+      <path fill="#405f70" d="M0 0 5 2.5 0 5Z"/>
+    </marker>
+    <marker id="teal" markerWidth="5" markerHeight="5" refX="4.7" refY="2.5" orient="auto">
+      <path fill="#106b65" d="M0 0 5 2.5 0 5Z"/>
+    </marker>
+    <g id="members">
+      <g fill="#405f70"><circle cx="-29" r="8"/><circle r="8"/><circle cx="29" r="8"/></g>
+      <g fill="#a8d6cb" stroke="#106b65">
+        <rect x="-37" y="19" width="16" height="16" rx="3"/>
+        <rect x="-8" y="19" width="16" height="16" rx="3"/>
+        <rect x="21" y="19" width="16" height="16" rx="3"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="684" height="568" fill="white"/>
+  <path stroke="#106b65" stroke-width="5" d="M0 2.5H684"/>
+  <text class="title" x="16" y="40" style="text-anchor:start">传统组织 vs. AI 原生组织</text>
+  <text class="sub" x="16" y="66" style="text-anchor:start">从逐级审批的金字塔，走向分布式自主团队</text>
+  <path stroke="#dce4e7" d="M313 90V550"/>
+
+  <text class="head" x="154" y="112">传统软件公司</text>
+  <g class="plain">
+    <rect x="94" y="136" width="120" height="46" rx="8"/>
+    <rect x="74" y="208" width="160" height="46" rx="8"/>
+    <rect x="49" y="280" width="210" height="46" rx="8"/>
+    <rect x="29" y="352" width="250" height="46" rx="8"/>
+    <rect x="9" y="424" width="290" height="46" rx="8"/>
+  </g>
+  <text x="154" y="165">CEO / CTO</text>
+  <text x="154" y="237">VP / Director</text>
+  <text x="154" y="309">Engineering Manager</text>
+  <text x="154" y="381">Tech Lead / Architect</text>
+  <text x="154" y="453">Developer · QA · DevOps</text>
+  <g class="wire">
+    <path d="M154 182V206"/><path d="M154 254V278"/>
+    <path d="M154 326V350"/><path d="M154 398V422"/>
+  </g>
+  <text class="sub" x="154" y="518">逐级决策 · 逐级分解任务</text>
+  <text class="sub" x="154" y="542">逐级汇报结果</text>
+
+  <text class="head accent" x="499" y="112">AI 原生软件公司</text>
+  <rect class="plain" x="354" y="136" width="290" height="62" rx="8"/>
+  <text x="499" y="161">战略领导团队</text>
+  <text class="sub" x="499" y="184">战略方向 · 资源分配</text>
+  <g class="wire">
+    <path d="M499 198V242"/>
+    <path d="M499 220H379V242"/><path d="M499 220H619V242"/>
+  </g>
+  <g class="agent">
+    <rect x="324" y="244" width="110" height="149" rx="8"/>
+    <rect x="444" y="244" width="110" height="149" rx="8"/>
+    <rect x="564" y="244" width="110" height="149" rx="8"/>
+  </g>
+  <text class="accent" x="379" y="271">自主团队 1</text>
+  <text class="accent" x="499" y="271">自主团队 2</text>
+  <text class="accent" x="619" y="271">自主团队 3</text>
+  <text class="sub" x="379" y="295">产品 / 技术<tspan x="379" dy="20">Owner</tspan></text>
+  <text class="sub" x="499" y="295">产品 / 技术<tspan x="499" dy="20">Owner</tspan></text>
+  <text class="sub" x="619" y="295">产品 / 技术<tspan x="619" dy="20">Owner</tspan></text>
+  <use href="#members" x="379" y="337"/><use href="#members" x="499" y="337"/><use href="#members" x="619" y="337"/>
+  <g stroke="#106b65" stroke-dasharray="5 4" stroke-width="1.8" marker-end="url(#teal)">
+    <path d="M379 393V420"/><path d="M499 393V420"/><path d="M619 393V420"/>
+  </g>
+  <rect class="plain" x="333" y="422" width="332" height="62" rx="8"/>
+  <text x="499" y="447">共享 AI 工程基础设施</text>
+  <text class="sub" x="499" y="470">知识库 · Agent · CI/CD · 测试 · 安全</text>
+  <text class="sub" x="499" y="518">战略统一 · 决策分布式</text>
+  <text class="sub" x="499" y="542">执行并行化 · 基础设施共享</text>
+</svg>

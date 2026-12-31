@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="640" viewBox="0 0 684 640" role="img" aria-labelledby="title">
+  <title id="title">产品团队的四种能力</title>
+  <style>
+    text { font: 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#334550 }
+    .title { font-size:24px; font-weight:700; fill:#202d36 }
+    .sub { font-size:14px; fill:#566771 }
+    .head { font-size:18px; font-weight:600; fill:#202d36 }
+    .number { fill:white; text-anchor:middle; font-size:24px; font-weight:700 }
+    .plain { fill:#f5f8fa; stroke:#adbec7 }
+    .agent { fill:#e3f4f0; stroke:#89bfb4 }
+    .accent { fill:#0c5753 }
+  </style>
+  <defs>
+    <marker id="ink" markerWidth="5" markerHeight="5" refX="4.7" refY="2.5" orient="auto">
+      <path fill="#405f70" d="M0 0 5 2.5 0 5Z"/>
+    </marker>
+    <marker id="teal" markerWidth="5" markerHeight="5" refX="4.7" refY="2.5" orient="auto">
+      <path fill="#106b65" d="M0 0 5 2.5 0 5Z"/>
+    </marker>
+  </defs>
+  <rect width="684" height="640" fill="white"/>
+  <path stroke="#106b65" stroke-width="5" d="M0 2.5H684"/>
+  <text class="title" x="16" y="40">产品团队的四种能力</text>
+  <text class="sub" x="16" y="66">需求发现 → 决策 → 执行 → 反馈</text>
+
+  <g transform="translate(62 88)">
+    <rect class="plain" width="606" height="100" rx="9"/>
+    <rect x="16" y="18" width="64" height="64" rx="8" fill="#405f70"/>
+    <text class="number" x="48" y="59">01</text>
+    <text class="head" x="98" y="29">需求发现 · Value Discovery</text>
+    <text x="98" y="56">发现价值、洞察用户、产品品味、创造新需求</text>
+    <text class="sub" x="98" y="81">人类主导，AI 深度辅助</text>
+  </g>
+  <g transform="translate(62 213)">
+    <rect class="plain" width="606" height="100" rx="9"/>
+    <rect x="16" y="18" width="64" height="64" rx="8" fill="#405f70"/>
+    <text class="number" x="48" y="59">02</text>
+    <text class="head" x="98" y="29">决策 · Decision Making</text>
+    <text x="98" y="56">战略方向、架构选择、资源分配、风险取舍</text>
+    <text class="sub" x="98" y="81">分布式人类决策，AI 提供分析</text>
+  </g>
+  <g transform="translate(62 338)">
+    <rect class="agent" width="606" height="100" rx="9"/>
+    <rect x="16" y="18" width="64" height="64" rx="8" fill="#106b65"/>
+    <text class="number" x="48" y="59">03</text>
+    <text class="head" x="98" y="29">执行 · Execution</text>
+    <text x="98" y="56">开发、设计、测试、部署、维护、自动化</text>
+    <text class="sub accent" x="98" y="81">AI Agent 承担越来越多的工作</text>
+  </g>
+  <g transform="translate(62 463)">
+    <rect class="agent" width="606" height="100" rx="9"/>
+    <rect x="16" y="18" width="64" height="64" rx="8" fill="#106b65"/>
+    <text class="number" x="48" y="59">04</text>
+    <text class="head" x="98" y="29">反馈 · Feedback</text>
+    <text x="98" y="56">根据实际使用验证效果，修正下一轮判断</text>
+    <text class="sub accent" x="98" y="81">AI 辅助汇总和分析，人作出判断</text>
+  </g>
+  <g stroke="#405f70" stroke-width="1.8" marker-end="url(#ink)">
+    <path d="M365 188V211"/><path d="M365 313V336"/><path d="M365 438V461"/>
+  </g>
+  <path d="M62 513H34V138H60" fill="none" stroke="#106b65" stroke-dasharray="6 4" stroke-width="1.8" marker-end="url(#teal)"/>
+  <text class="accent" x="9" y="298" style="font-size:14px;font-weight:600">反<tspan x="9" dy="20">馈</tspan><tspan x="9" dy="20">闭</tspan><tspan x="9" dy="20">环</tspan></text>
+  <text class="head accent" x="365" y="598" text-anchor="middle">反馈驱动整个组织持续演进</text>
+  <text class="sub" x="365" y="623" text-anchor="middle">四种能力，而非四个固定的管理部门。</text>
+</svg>

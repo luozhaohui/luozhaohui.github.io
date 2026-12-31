@@ -100,7 +100,8 @@
 <link rel="stylesheet" href="/css/palette.css"><link rel="stylesheet" href="/css/jane.min.75e5fb3be2cbb088420526c9602002af87406525d8870a2564c07eeb8c0af58b.css">
 <link rel="preload" as="image" href="/image/masthead.svg" media="(min-width: 1081px)">
 
-  </head>
+  <style>.post .plates{margin:1.6em 0;text-align:center}.plates figure{margin:0;min-width:0}.post .plates figure>a{display:inline-block;max-width:100%;vertical-align:middle;border:none;cursor:zoom-in}.plates img{display:block;max-height:34em;object-fit:contain}.plates img[src$=".svg"]{max-height:none}.plates figcaption{margin-top:10px;color:var(--muted);font:14px/1.6 var(--sans);text-wrap:balance}.plates.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.plates.paired img{width:100%;height:clamp(130px,31vw,230px);object-fit:scale-down}</style>
+</head>
   <body>
     <div id="back-to-top"></div>
 
@@ -532,9 +533,14 @@
 <p>这些代码不仅包括业务代码，还包括测试、<code>CI/CD</code>、文档、监控系统和内部开发工具。该项目后来扩展到七名工程师，并拥有数百名内部用户。</p>
 <h4 id="工程师不写代码那么工程师做什么">工程师不写代码，那么工程师做什么？</h4>
 <p><code>OpenAI</code> 把这种工作称为 <strong><code>Harness Engineering</code></strong>。工程师给 <code>Agent</code> 配好可运行的环境，把技术约束写成可执行的规则，让每次改动都可以通过测试、日志等手段核验。</p>
-<p><a href="/image/posts/2026/ai-software-organization/01_harness_engineering.png"><img src="/image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp" alt="基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式" width="1440" height="1160" srcset="/image/posts/2026/ai-software-organization/01_harness_engineering-1440_hu_7df0c23d50a09395.webp 480w, /image/posts/2026/ai-software-organization/01_harness_engineering-1440_hu_e0f95eaa5a06bbe3.webp 768w, /image/posts/2026/ai-software-organization/01_harness_engineering-1440.webp 1440w" sizes="(max-width: 1080px) min(90vw, 1440px), 684px"
-  loading="lazy" decoding="async"></a></p>
-<p><a href="/image/posts/2026/ai-software-organization/01_harness_engineering.png">点击查看原图</a></p>
+<div class="plates">
+  <figure>
+      <a href="/image/posts/2026/ai-software-organization/01_harness_engineering.svg"><img src="/image/posts/2026/ai-software-organization/01_harness_engineering.svg" alt="基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式" width="684" height="556"
+  loading="lazy" decoding="async"></a>
+      <figcaption><a href="/image/posts/2026/ai-software-organization/01_harness_engineering.svg">放大查看</a></figcaption>
+    </figure>
+
+</div>
 <p><em>基于 <code>OpenAI</code> 公开实践归纳的工程组织模式。</em></p>
 <p>在这个实验中，<code>AI</code> 可以自主完成一系列工作：</p>
 <ol>
@@ -612,9 +618,14 @@
 <h2 id="二ai-将从根本上改变软件公司的组织结构">二、执行提速后，团队该怎样分工？</h2>
 <h3 id="1-从金字塔型组织走向网络型组织"><code>1</code>. 从金字塔型组织走向网络型组织</h3>
 <p>传统软件公司的组织结构，本质上是为了组织大量专业人员共同完成复杂任务。</p>
-<p><a href="/image/posts/2026/ai-software-organization/02_organization_structure.png"><img src="/image/posts/2026/ai-software-organization/02_organization_structure-1440.webp" alt="传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织" width="1440" height="1160" srcset="/image/posts/2026/ai-software-organization/02_organization_structure-1440_hu_f4b77ddd9223a848.webp 480w, /image/posts/2026/ai-software-organization/02_organization_structure-1440_hu_515a8db25c8ac06.webp 768w, /image/posts/2026/ai-software-organization/02_organization_structure-1440.webp 1440w" sizes="(max-width: 1080px) min(90vw, 1440px), 684px"
-  loading="lazy" decoding="async"></a></p>
-<p><a href="/image/posts/2026/ai-software-organization/02_organization_structure.png">点击查看原图</a></p>
+<div class="plates">
+  <figure>
+      <a href="/image/posts/2026/ai-software-organization/02_organization_structure.svg"><img src="/image/posts/2026/ai-software-organization/02_organization_structure.svg" alt="传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织" width="684" height="568"
+  loading="lazy" decoding="async"></a>
+      <figcaption><a href="/image/posts/2026/ai-software-organization/02_organization_structure.svg">放大查看</a></figcaption>
+    </figure>
+
+</div>
 <p>未来更有可能出现的是由若干小型、高自主性的团队组成的网络型组织。</p>
 <p>每个团队都能够相对独立地完成需求发现、决策、执行和反馈，减少日常工作中的跨部门交接。</p>
 <p>公司高层主要负责战略方向、价值标准、资源分配和重大风险决策，而不是审批每一个具体任务。</p>
@@ -983,9 +994,14 @@
 <p>如果绩效机制依然奖励工作量、管理人数、代码数量和流程复杂度，那么员工就缺乏真正推动自动化和组织精简的动力。</p>
 <hr>
 <h2 id="七每个产品团队都要具备的四种能力">七、每个产品团队都要具备的四种能力</h2>
-<p><a href="/image/posts/2026/ai-software-organization/06_four_layer_framework.png"><img src="/image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp" alt="产品团队的四种能力：需求发现、决策、执行与反馈" width="1440" height="1190" srcset="/image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_782fc514b215fe43.webp 480w, /image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_3c950ee51f53abb3.webp 768w, /image/posts/2026/ai-software-organization/06_four_layer_framework-1440_hu_7c5b19decb2adb99.webp 1080w, /image/posts/2026/ai-software-organization/06_four_layer_framework-1440.webp 1440w" sizes="(max-width: 1080px) min(90vw, 1440px), 684px"
-  loading="lazy" decoding="async"></a></p>
-<p><a href="/image/posts/2026/ai-software-organization/06_four_layer_framework.png">点击查看原图</a></p>
+<div class="plates">
+  <figure>
+      <a href="/image/posts/2026/ai-software-organization/06_four_layer_framework.svg"><img src="/image/posts/2026/ai-software-organization/06_four_layer_framework.svg" alt="产品团队的四种能力：需求发现、决策、执行与反馈" width="684" height="640"
+  loading="lazy" decoding="async"></a>
+      <figcaption><a href="/image/posts/2026/ai-software-organization/06_four_layer_framework.svg">放大查看</a></figcaption>
+    </figure>
+
+</div>
 <p>一个产品团队应能在自己的职责范围内发现需求、作出取舍、完成交付，并用上线反馈修正下一轮判断。四个环节连起来，就形成了团队的反馈闭环。公司可以提供统一的质量标准和共享工程环境，协助团队处理跨部门的依赖和风险。</p>
 <h2 id="八组织调整后的三个问题">八、组织调整后的三个问题</h2>
 <p>小团队、即时规划和自动化验证能推广到什么程度，要看公司已有的代码、产品和客户承诺。日常决策交给团队以后，还得回答三个问题。</p>
