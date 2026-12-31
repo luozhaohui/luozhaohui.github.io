@@ -163,8 +163,9 @@
   loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
       &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
     &lt;/figure&gt;
-
+  
 &lt;/div&gt;
+
 &lt;p&gt;&lt;em&gt;基于 &lt;code&gt;OpenAI&lt;/code&gt; 公开实践归纳的工程组织模式。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;在这个实验中，&lt;code&gt;AI&lt;/code&gt; 可以自主完成一系列工作：&lt;/p&gt;
 &lt;ol&gt;
@@ -248,8 +249,9 @@
   loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
       &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
     &lt;/figure&gt;
-
+  
 &lt;/div&gt;
+
 &lt;p&gt;未来更有可能出现的是由若干小型、高自主性的团队组成的网络型组织。&lt;/p&gt;
 &lt;p&gt;每个团队都能够相对独立地完成需求发现、决策、执行和反馈，减少日常工作中的跨部门交接。&lt;/p&gt;
 &lt;p&gt;公司高层主要负责战略方向、价值标准、资源分配和重大风险决策，而不是审批每一个具体任务。&lt;/p&gt;
@@ -399,9 +401,102 @@
 &lt;h2 id=&#34;三执行提速后人类决策为何容易成为瓶颈&#34;&gt;三、执行提速后，人类决策为何容易成为瓶颈？&lt;/h2&gt;
 &lt;p&gt;假设一家软件公司的执行能力在引入 &lt;code&gt;AI&lt;/code&gt; 后达到原来的五倍，需求发现、决策和反馈处理能力保持不变。&lt;/p&gt;
 &lt;p&gt;下面是一个简化的组织吞吐量模型。假设每项任务都经过四个环节，各环节的积压量长期保持稳定。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp&#34; alt=&#34;AI 时代的组织瓶颈模型，需求发现、决策、执行和反馈处理能力分别为每周 12、10、50 和 15 项。模型交付上限为每周 10 项，达到上限时的执行能力利用率为 20%&#34; width=&#34;1440&#34; height=&#34;1010&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_39efc6f23aaffaf9.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_9c144355e04d9eb1.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_f419428aa038895f.webp 1080w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
+&lt;figure class=&#34;diagram capacity&#34; aria-label=&#34;执行提速前后的交付瓶颈&#34;&gt;
+  &lt;div class=&#34;study-switch&#34; role=&#34;radiogroup&#34; aria-label=&#34;执行能力变化&#34; hidden&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;capacity&#34; id=&#34;capacity-0&#34; value=&#34;0&#34; checked&gt;
+    &lt;label for=&#34;capacity-0&#34;&gt;提速后&lt;/label&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;capacity&#34; id=&#34;capacity-1&#34; value=&#34;1&#34; &gt;
+    &lt;label for=&#34;capacity-1&#34;&gt;提速前&lt;/label&gt;
+  
+&lt;/div&gt;
+
+
+  &lt;div class=&#34;view&#34;&gt;
+    &lt;b&gt;每周能完成的任务数&lt;/b&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;需求发现&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:24%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;12&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar limit&#34;&gt;
+        &lt;span&gt;决策&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:20%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;10 · 瓶颈&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;执行&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:100%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;50&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;处理反馈&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:30%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;15&lt;/span&gt;
+      &lt;/div&gt;
+    
+    &lt;div class=&#34;branches&#34;&gt;
+      &lt;div&gt;交付上限&lt;b&gt;10 项 / 周&lt;/b&gt;&lt;/div&gt;
+      &lt;div&gt;执行能力利用率&lt;b&gt;20%&lt;/b&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;small&gt;执行能力利用率 = 10 ÷ 50 = 20%&lt;/small&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&#34;view&#34;&gt;
+    &lt;b&gt;每周能完成的任务数&lt;/b&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;需求发现&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:24%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;12&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar limit&#34;&gt;
+        &lt;span&gt;决策&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:20%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;10 · 瓶颈&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar limit&#34;&gt;
+        &lt;span&gt;执行&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:20%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;10 · 瓶颈&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;处理反馈&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:30%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;15&lt;/span&gt;
+      &lt;/div&gt;
+    
+    &lt;div class=&#34;branches&#34;&gt;
+      &lt;div&gt;交付上限&lt;b&gt;10 项 / 周&lt;/b&gt;&lt;/div&gt;
+      &lt;div&gt;执行能力利用率&lt;b&gt;100%&lt;/b&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;small&gt;执行能力利用率 = 10 ÷ 10 = 100%&lt;/small&gt;
+  &lt;/div&gt;
+
+
+  &lt;figcaption&gt;
+    
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;查看原图&lt;/a&gt;
+    
+  &lt;/figcaption&gt;
+&lt;/figure&gt;
+
 &lt;p&gt;&lt;em&gt;图中数值用于演示瓶颈效应。假设任务规模相近，各环节的处理能力以每周能完成多少项来衡量。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;按图中的设定，执行能力从每周 &lt;code&gt;10&lt;/code&gt; 项增至 &lt;code&gt;50&lt;/code&gt; 项，交付上限前后都是每周 &lt;code&gt;10&lt;/code&gt; 项。提速前，执行和决策并列为瓶颈。提速后，决策成为唯一的瓶颈。达到交付上限时，执行能力利用率为 &lt;code&gt;10 / 50 × 100% = 20%&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;工程师很快做出了几种方案，负责人却来不及理解和选择。那么负责人的决策能力就是瓶颈。&lt;/p&gt;
@@ -463,14 +558,45 @@
 &lt;p&gt;当然，涉及不可逆决策、重大资源投入、安全和合规的问题，依然需要集中治理。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;四软件研发流程将如何改变&#34;&gt;四、软件研发流程将如何改变？&lt;/h2&gt;
-&lt;p&gt;传统的软件研发流程：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp&#34; alt=&#34;传统软件研发流程：以人工交接和串行流程为主&#34; width=&#34;1440&#34; height=&#34;1280&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440_hu_9912b52cad38278f.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440_hu_8e72b410681f3ee9.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;AI&lt;/code&gt; 原生的软件研发流程：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp&#34; alt=&#34;AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环&#34; width=&#34;1440&#34; height=&#34;1370&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440_hu_38552d4f57980267.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440_hu_2bc2f817161e0320.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
+&lt;figure class=&#34;diagram workflow&#34; aria-label=&#34;传统和 AI 原生的软件研发流程&#34;&gt;
+  &lt;div class=&#34;study-switch&#34; role=&#34;radiogroup&#34; aria-label=&#34;软件研发流程对照&#34; hidden&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;workflow&#34; id=&#34;workflow-0&#34; value=&#34;0&#34; checked&gt;
+    &lt;label for=&#34;workflow-0&#34;&gt;传统研发&lt;/label&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;workflow&#34; id=&#34;workflow-1&#34; value=&#34;1&#34; &gt;
+    &lt;label for=&#34;workflow-1&#34;&gt;AI 原生研发&lt;/label&gt;
+  
+&lt;/div&gt;
+
+&lt;div class=&#34;view&#34;&gt;
+  &lt;div class=&#34;sequence&#34;&gt;
+    &lt;div&gt;产品经理提出需求&lt;/div&gt;&lt;div&gt;需求评审会议&lt;/div&gt;&lt;div&gt;架构与技术方案评审&lt;/div&gt;
+    &lt;div&gt;项目经理分解任务&lt;/div&gt;&lt;div&gt;工程师编写代码&lt;/div&gt;&lt;div&gt;QA 测试与反馈&lt;/div&gt;&lt;div&gt;修复、回归、发布&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;small&gt;每次人工交接都可能产生等待，前一环节的信息也可能丢失。&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class=&#34;view&#34;&gt;
+  &lt;div class=&#34;sequence&#34;&gt;
+    &lt;div&gt;&lt;b&gt;发现需求，判断价值&lt;/b&gt;人主导，AI 辅助调研和分析&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;作出决策，写明规格&lt;/b&gt;目标、约束、架构和评价标准&lt;/div&gt;
+    &lt;div class=&#34;pivot&#34;&gt;&lt;b&gt;多个 Agent 并行工作&lt;/b&gt;
+      &lt;div class=&#34;branches tools&#34;&gt;&lt;span&gt;方案&lt;/span&gt;&lt;span&gt;开发&lt;/span&gt;&lt;span&gt;测试&lt;/span&gt;&lt;span&gt;评审&lt;/span&gt;&lt;span&gt;性能&lt;/span&gt;&lt;span&gt;安全&lt;/span&gt;&lt;/div&gt;
+      自动验证、修正、迭代
+    &lt;/div&gt;
+    &lt;div&gt;人判断关键风险，决定是否交付&lt;/div&gt;
+    &lt;div&gt;上线后看用户反馈、业务指标和技术指标&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;return&#34;&gt;用反馈修正下一轮需求和决策&lt;/div&gt;
+&lt;/div&gt;
+
+  &lt;figcaption&gt;
+    
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;传统流程原图&lt;/a&gt; · &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;AI 原生流程原图&lt;/a&gt;
+    
+  &lt;/figcaption&gt;
+&lt;/figure&gt;
+
 &lt;p&gt;原来靠人工交接的工作，可以通过共同维护的规格说明、自动化测试和上线反馈衔接起来。比如先做出能交给用户试用的最小原型，观察他们怎么用，再决定下一轮改什么。&lt;code&gt;AI&lt;/code&gt; 可以缩短做出原型的时间，试用和判断仍需要时间。&lt;/p&gt;
 &lt;p&gt;执行提速后，团队可以重新评估排期和估算方式，例如 &lt;code&gt;Sprint&lt;/code&gt; 的周期和 &lt;code&gt;Story Point&lt;/code&gt; 的用法。&lt;/p&gt;
 &lt;p&gt;在 &lt;code&gt;Scrum&lt;/code&gt; 里，&lt;code&gt;Daily Scrum&lt;/code&gt; 用来检查进展和安排接下来的工作，&lt;code&gt;Sprint Review&lt;/code&gt; 用来检视迭代结果、商量下一步怎么调整。代码写得更快，这些工作仍然需要时间。&lt;/p&gt;
@@ -624,8 +750,9 @@
   loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
       &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
     &lt;/figure&gt;
-
+  
 &lt;/div&gt;
+
 &lt;p&gt;一个产品团队应能在自己的职责范围内发现需求、作出取舍、完成交付，并用上线反馈修正下一轮判断。四个环节连起来，就形成了团队的反馈闭环。公司可以提供统一的质量标准和共享工程环境，协助团队处理跨部门的依赖和风险。&lt;/p&gt;
 &lt;h2 id=&#34;八组织调整后的三个问题&#34;&gt;八、组织调整后的三个问题&lt;/h2&gt;
 &lt;p&gt;小团队、即时规划和自动化验证能推广到什么程度，要看公司已有的代码、产品和客户承诺。日常决策交给团队以后，还得回答三个问题。&lt;/p&gt;

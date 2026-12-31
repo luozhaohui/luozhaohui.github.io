@@ -179,8 +179,9 @@
   loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
       &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
     &lt;/figure&gt;
-
+  
 &lt;/div&gt;
+
 &lt;p&gt;&lt;em&gt;基于 &lt;code&gt;OpenAI&lt;/code&gt; 公开实践归纳的工程组织模式。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;在这个实验中，&lt;code&gt;AI&lt;/code&gt; 可以自主完成一系列工作：&lt;/p&gt;
 &lt;ol&gt;
@@ -264,8 +265,9 @@
   loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
       &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
     &lt;/figure&gt;
-
+  
 &lt;/div&gt;
+
 &lt;p&gt;未来更有可能出现的是由若干小型、高自主性的团队组成的网络型组织。&lt;/p&gt;
 &lt;p&gt;每个团队都能够相对独立地完成需求发现、决策、执行和反馈，减少日常工作中的跨部门交接。&lt;/p&gt;
 &lt;p&gt;公司高层主要负责战略方向、价值标准、资源分配和重大风险决策，而不是审批每一个具体任务。&lt;/p&gt;
@@ -415,9 +417,102 @@
 &lt;h2 id=&#34;三执行提速后人类决策为何容易成为瓶颈&#34;&gt;三、执行提速后，人类决策为何容易成为瓶颈？&lt;/h2&gt;
 &lt;p&gt;假设一家软件公司的执行能力在引入 &lt;code&gt;AI&lt;/code&gt; 后达到原来的五倍，需求发现、决策和反馈处理能力保持不变。&lt;/p&gt;
 &lt;p&gt;下面是一个简化的组织吞吐量模型。假设每项任务都经过四个环节，各环节的积压量长期保持稳定。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp&#34; alt=&#34;AI 时代的组织瓶颈模型，需求发现、决策、执行和反馈处理能力分别为每周 12、10、50 和 15 项。模型交付上限为每周 10 项，达到上限时的执行能力利用率为 20%&#34; width=&#34;1440&#34; height=&#34;1010&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_39efc6f23aaffaf9.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_9c144355e04d9eb1.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440_hu_f419428aa038895f.webp 1080w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
+&lt;figure class=&#34;diagram capacity&#34; aria-label=&#34;执行提速前后的交付瓶颈&#34;&gt;
+  &lt;div class=&#34;study-switch&#34; role=&#34;radiogroup&#34; aria-label=&#34;执行能力变化&#34; hidden&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;capacity&#34; id=&#34;capacity-0&#34; value=&#34;0&#34; checked&gt;
+    &lt;label for=&#34;capacity-0&#34;&gt;提速后&lt;/label&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;capacity&#34; id=&#34;capacity-1&#34; value=&#34;1&#34; &gt;
+    &lt;label for=&#34;capacity-1&#34;&gt;提速前&lt;/label&gt;
+  
+&lt;/div&gt;
+
+
+  &lt;div class=&#34;view&#34;&gt;
+    &lt;b&gt;每周能完成的任务数&lt;/b&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;需求发现&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:24%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;12&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar limit&#34;&gt;
+        &lt;span&gt;决策&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:20%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;10 · 瓶颈&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;执行&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:100%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;50&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;处理反馈&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:30%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;15&lt;/span&gt;
+      &lt;/div&gt;
+    
+    &lt;div class=&#34;branches&#34;&gt;
+      &lt;div&gt;交付上限&lt;b&gt;10 项 / 周&lt;/b&gt;&lt;/div&gt;
+      &lt;div&gt;执行能力利用率&lt;b&gt;20%&lt;/b&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;small&gt;执行能力利用率 = 10 ÷ 50 = 20%&lt;/small&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&#34;view&#34;&gt;
+    &lt;b&gt;每周能完成的任务数&lt;/b&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;需求发现&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:24%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;12&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar limit&#34;&gt;
+        &lt;span&gt;决策&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:20%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;10 · 瓶颈&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar limit&#34;&gt;
+        &lt;span&gt;执行&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:20%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;10 · 瓶颈&lt;/span&gt;
+      &lt;/div&gt;
+    
+      
+      &lt;div class=&#34;bar&#34;&gt;
+        &lt;span&gt;处理反馈&lt;/span&gt;
+        &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:30%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;15&lt;/span&gt;
+      &lt;/div&gt;
+    
+    &lt;div class=&#34;branches&#34;&gt;
+      &lt;div&gt;交付上限&lt;b&gt;10 项 / 周&lt;/b&gt;&lt;/div&gt;
+      &lt;div&gt;执行能力利用率&lt;b&gt;100%&lt;/b&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;small&gt;执行能力利用率 = 10 ÷ 10 = 100%&lt;/small&gt;
+  &lt;/div&gt;
+
+
+  &lt;figcaption&gt;
+    
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;查看原图&lt;/a&gt;
+    
+  &lt;/figcaption&gt;
+&lt;/figure&gt;
+
 &lt;p&gt;&lt;em&gt;图中数值用于演示瓶颈效应。假设任务规模相近，各环节的处理能力以每周能完成多少项来衡量。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;按图中的设定，执行能力从每周 &lt;code&gt;10&lt;/code&gt; 项增至 &lt;code&gt;50&lt;/code&gt; 项，交付上限前后都是每周 &lt;code&gt;10&lt;/code&gt; 项。提速前，执行和决策并列为瓶颈。提速后，决策成为唯一的瓶颈。达到交付上限时，执行能力利用率为 &lt;code&gt;10 / 50 × 100% = 20%&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;工程师很快做出了几种方案，负责人却来不及理解和选择。那么负责人的决策能力就是瓶颈。&lt;/p&gt;
@@ -479,14 +574,45 @@
 &lt;p&gt;当然，涉及不可逆决策、重大资源投入、安全和合规的问题，依然需要集中治理。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;四软件研发流程将如何改变&#34;&gt;四、软件研发流程将如何改变？&lt;/h2&gt;
-&lt;p&gt;传统的软件研发流程：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp&#34; alt=&#34;传统软件研发流程：以人工交接和串行流程为主&#34; width=&#34;1440&#34; height=&#34;1280&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440_hu_9912b52cad38278f.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440_hu_8e72b410681f3ee9.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;AI&lt;/code&gt; 原生的软件研发流程：&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp&#34; alt=&#34;AI 原生软件研发流程：需求发现、规格定义、多 Agent 并行执行、反馈闭环&#34; width=&#34;1440&#34; height=&#34;1370&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440_hu_38552d4f57980267.webp 480w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440_hu_2bc2f817161e0320.webp 768w, https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow-1440.webp 1440w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1440px), 684px&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
+&lt;figure class=&#34;diagram workflow&#34; aria-label=&#34;传统和 AI 原生的软件研发流程&#34;&gt;
+  &lt;div class=&#34;study-switch&#34; role=&#34;radiogroup&#34; aria-label=&#34;软件研发流程对照&#34; hidden&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;workflow&#34; id=&#34;workflow-0&#34; value=&#34;0&#34; checked&gt;
+    &lt;label for=&#34;workflow-0&#34;&gt;传统研发&lt;/label&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;workflow&#34; id=&#34;workflow-1&#34; value=&#34;1&#34; &gt;
+    &lt;label for=&#34;workflow-1&#34;&gt;AI 原生研发&lt;/label&gt;
+  
+&lt;/div&gt;
+
+&lt;div class=&#34;view&#34;&gt;
+  &lt;div class=&#34;sequence&#34;&gt;
+    &lt;div&gt;产品经理提出需求&lt;/div&gt;&lt;div&gt;需求评审会议&lt;/div&gt;&lt;div&gt;架构与技术方案评审&lt;/div&gt;
+    &lt;div&gt;项目经理分解任务&lt;/div&gt;&lt;div&gt;工程师编写代码&lt;/div&gt;&lt;div&gt;QA 测试与反馈&lt;/div&gt;&lt;div&gt;修复、回归、发布&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;small&gt;每次人工交接都可能产生等待，前一环节的信息也可能丢失。&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class=&#34;view&#34;&gt;
+  &lt;div class=&#34;sequence&#34;&gt;
+    &lt;div&gt;&lt;b&gt;发现需求，判断价值&lt;/b&gt;人主导，AI 辅助调研和分析&lt;/div&gt;
+    &lt;div&gt;&lt;b&gt;作出决策，写明规格&lt;/b&gt;目标、约束、架构和评价标准&lt;/div&gt;
+    &lt;div class=&#34;pivot&#34;&gt;&lt;b&gt;多个 Agent 并行工作&lt;/b&gt;
+      &lt;div class=&#34;branches tools&#34;&gt;&lt;span&gt;方案&lt;/span&gt;&lt;span&gt;开发&lt;/span&gt;&lt;span&gt;测试&lt;/span&gt;&lt;span&gt;评审&lt;/span&gt;&lt;span&gt;性能&lt;/span&gt;&lt;span&gt;安全&lt;/span&gt;&lt;/div&gt;
+      自动验证、修正、迭代
+    &lt;/div&gt;
+    &lt;div&gt;人判断关键风险，决定是否交付&lt;/div&gt;
+    &lt;div&gt;上线后看用户反馈、业务指标和技术指标&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;return&#34;&gt;用反馈修正下一轮需求和决策&lt;/div&gt;
+&lt;/div&gt;
+
+  &lt;figcaption&gt;
+    
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;传统流程原图&lt;/a&gt; · &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;AI 原生流程原图&lt;/a&gt;
+    
+  &lt;/figcaption&gt;
+&lt;/figure&gt;
+
 &lt;p&gt;原来靠人工交接的工作，可以通过共同维护的规格说明、自动化测试和上线反馈衔接起来。比如先做出能交给用户试用的最小原型，观察他们怎么用，再决定下一轮改什么。&lt;code&gt;AI&lt;/code&gt; 可以缩短做出原型的时间，试用和判断仍需要时间。&lt;/p&gt;
 &lt;p&gt;执行提速后，团队可以重新评估排期和估算方式，例如 &lt;code&gt;Sprint&lt;/code&gt; 的周期和 &lt;code&gt;Story Point&lt;/code&gt; 的用法。&lt;/p&gt;
 &lt;p&gt;在 &lt;code&gt;Scrum&lt;/code&gt; 里，&lt;code&gt;Daily Scrum&lt;/code&gt; 用来检查进展和安排接下来的工作，&lt;code&gt;Sprint Review&lt;/code&gt; 用来检视迭代结果、商量下一步怎么调整。代码写得更快，这些工作仍然需要时间。&lt;/p&gt;
@@ -640,8 +766,9 @@
   loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
       &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
     &lt;/figure&gt;
-
+  
 &lt;/div&gt;
+
 &lt;p&gt;一个产品团队应能在自己的职责范围内发现需求、作出取舍、完成交付，并用上线反馈修正下一轮判断。四个环节连起来，就形成了团队的反馈闭环。公司可以提供统一的质量标准和共享工程环境，协助团队处理跨部门的依赖和风险。&lt;/p&gt;
 &lt;h2 id=&#34;八组织调整后的三个问题&#34;&gt;八、组织调整后的三个问题&lt;/h2&gt;
 &lt;p&gt;小团队、即时规划和自动化验证能推广到什么程度，要看公司已有的代码、产品和客户承诺。日常决策交给团队以后，还得回答三个问题。&lt;/p&gt;
@@ -1088,48 +1215,45 @@
 &lt;h2 id=&#34;三大流派&#34;&gt;三大流派&lt;/h2&gt;
 &lt;p&gt;根据不同的理念，人工智能的发展过程中出现了三种流派：符号主义演绎着人类心智的逻辑架构（&lt;strong&gt;人心&lt;/strong&gt;），连接主义编织着神经元网络的结构密码（&lt;strong&gt;人脑&lt;/strong&gt;），行为主义则捕捉着机体与环境互动的反馈奥秘（&lt;strong&gt;人身&lt;/strong&gt;）。如果说心智派在研究模拟智能的&lt;strong&gt;软件&lt;/strong&gt;，结构派在研究模拟智能的&lt;strong&gt;硬件&lt;/strong&gt;，那行为派就是在模拟智能生物的&lt;strong&gt;身体&lt;/strong&gt;了。&lt;/p&gt;
 &lt;p&gt;用神经元模型的发明者、数理逻辑学家&lt;strong&gt;沃尔特·皮茨&lt;/strong&gt;（Walter Pitts，1923—1969）话来总结：“在我们面前有两条通向智能的路径，一条是模拟人脑的结构，一条是模拟人类心智，但我相信这两条路最终是殊途同归的。”从人工智能的发展历程上看，皮茨的总结非常有预见性，人工智能的探索历程就是结构派和“心智派交替提出新理论和新发现，交替占据主流地位的发展史，而具身智能的发展又离不开行为派的贡献。&lt;/p&gt;
-&lt;table&gt;
-  &lt;thead&gt;
-      &lt;tr&gt;
-          &lt;th&gt;流派&lt;/th&gt;
-          &lt;th&gt;时间段&lt;/th&gt;
-          &lt;th&gt;理念&lt;/th&gt;
-          &lt;th&gt;范式&lt;/th&gt;
-          &lt;th&gt;核心人物&lt;/th&gt;
-          &lt;th&gt;关键事件&lt;/th&gt;
-          &lt;th&gt;优缺点&lt;/th&gt;
-      &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;符号主义&lt;/strong&gt;，心智派&lt;/td&gt;
-          &lt;td&gt;1950s-1980s&lt;/td&gt;
-          &lt;td&gt;智能源于符号计算与逻辑推理&lt;/td&gt;
-          &lt;td&gt;&lt;strong&gt;演绎&lt;/strong&gt;：逻辑推理、知识表示&lt;/td&gt;
-          &lt;td&gt;麦卡锡、明斯基、纽厄尔、司马贺&lt;/td&gt;
-          &lt;td&gt;达特茅斯会议、LISP语言发明、专家系统、知识系统&lt;/td&gt;
-          &lt;td&gt;强可解释性、弱抽象、弱学习&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;连接主义&lt;/strong&gt;，结构派，&lt;/td&gt;
-          &lt;td&gt;1980s-至今&lt;/td&gt;
-          &lt;td&gt;仿生大脑神经网络结构&lt;/td&gt;
-          &lt;td&gt;&lt;strong&gt;归纳&lt;/strong&gt;：神经网络、深度学习&lt;/td&gt;
-          &lt;td&gt;麦卡洛克、皮茨、罗森布拉特、辛顿、杨立昆、本希奥&lt;/td&gt;
-          &lt;td&gt;M-P神经元模型、蛙眼实验、感知机、ImageNet竞赛、ChatGPT&lt;/td&gt;
-          &lt;td&gt;强泛化、强学习、弱可解释性、强规模依赖&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;行为主义&lt;/strong&gt;：行为派&lt;/td&gt;
-          &lt;td&gt;1940s-至今&lt;/td&gt;
-          &lt;td&gt;在环境中行为反馈试错演化、组件化&lt;/td&gt;
-          &lt;td&gt;&lt;strong&gt;反馈&lt;/strong&gt;：感知-动作闭环、强化学习&lt;/td&gt;
-          &lt;td&gt;维纳、布鲁克斯&lt;/td&gt;
-          &lt;td&gt;控制论提出、机器人学发展&lt;/td&gt;
-          &lt;td&gt;强学习、弱抽象、弱可解释性、组件数量规模限制&lt;/td&gt;
-      &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;符号主义，心智派&lt;/strong&gt; &lt;em&gt;1950s-1980s&lt;/em&gt;&lt;/p&gt;
+&lt;dl&gt;
+&lt;dt&gt;理念&lt;/dt&gt;
+&lt;dd&gt;智能源于符号计算与逻辑推理&lt;/dd&gt;
+&lt;dt&gt;范式&lt;/dt&gt;
+&lt;dd&gt;&lt;strong&gt;演绎&lt;/strong&gt;：逻辑推理、知识表示&lt;/dd&gt;
+&lt;dt&gt;核心人物&lt;/dt&gt;
+&lt;dd&gt;麦卡锡、明斯基、纽厄尔、司马贺&lt;/dd&gt;
+&lt;dt&gt;关键事件&lt;/dt&gt;
+&lt;dd&gt;达特茅斯会议、LISP语言发明、专家系统、知识系统&lt;/dd&gt;
+&lt;dt&gt;优缺点&lt;/dt&gt;
+&lt;dd&gt;强可解释性、弱抽象、弱学习&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;p&gt;&lt;strong&gt;连接主义，结构派&lt;/strong&gt; &lt;em&gt;1980s-至今&lt;/em&gt;&lt;/p&gt;
+&lt;dl&gt;
+&lt;dt&gt;理念&lt;/dt&gt;
+&lt;dd&gt;仿生大脑神经网络结构&lt;/dd&gt;
+&lt;dt&gt;范式&lt;/dt&gt;
+&lt;dd&gt;&lt;strong&gt;归纳&lt;/strong&gt;：神经网络、深度学习&lt;/dd&gt;
+&lt;dt&gt;核心人物&lt;/dt&gt;
+&lt;dd&gt;麦卡洛克、皮茨、罗森布拉特、辛顿、杨立昆、本希奥&lt;/dd&gt;
+&lt;dt&gt;关键事件&lt;/dt&gt;
+&lt;dd&gt;M-P神经元模型、蛙眼实验、感知机、ImageNet竞赛、ChatGPT&lt;/dd&gt;
+&lt;dt&gt;优缺点&lt;/dt&gt;
+&lt;dd&gt;强泛化、强学习、弱可解释性、强规模依赖&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;p&gt;&lt;strong&gt;行为主义：行为派&lt;/strong&gt; &lt;em&gt;1940s-至今&lt;/em&gt;&lt;/p&gt;
+&lt;dl&gt;
+&lt;dt&gt;理念&lt;/dt&gt;
+&lt;dd&gt;在环境中行为反馈试错演化、组件化&lt;/dd&gt;
+&lt;dt&gt;范式&lt;/dt&gt;
+&lt;dd&gt;&lt;strong&gt;反馈&lt;/strong&gt;：感知-动作闭环、强化学习&lt;/dd&gt;
+&lt;dt&gt;核心人物&lt;/dt&gt;
+&lt;dd&gt;维纳、布鲁克斯&lt;/dd&gt;
+&lt;dt&gt;关键事件&lt;/dt&gt;
+&lt;dd&gt;控制论提出、机器人学发展&lt;/dd&gt;
+&lt;dt&gt;优缺点&lt;/dt&gt;
+&lt;dd&gt;强学习、弱抽象、弱可解释性、组件数量规模限制&lt;/dd&gt;
+&lt;/dl&gt;
 &lt;p&gt;值得注意的是，当代人工智能发展实际上正逐步融合这三大流派的优势。符号主义的可解释性、连接主义的抽象能力与行为主义的环境互动，正通过类似于神经符号系统(Neurosymbolic AI)等新范式相互补充。理想的人工智能系统可能需要既能从数据中抽象学习（连接主义），又能进行逻辑推理（符号主义），同时能在环境互动通过反馈强化学习（行为主义）。&lt;/p&gt;
 &lt;h3 id=&#34;符号主义&#34;&gt;符号主义&lt;/h3&gt;
 &lt;p&gt;在人工智能的发展历程中，基于符号的智能研究曾经是大多数学者努力的方向，甚至在长达30年的时间里，符号主义的学说在人工智能这个学科里是占统治地位的。&lt;/p&gt;
@@ -1310,8 +1434,15 @@
 &lt;p&gt;展开说说经验与推理，西方经典哲学分两派：英国经验主义与大陆唯理主义。这可以用来类比大模型的两种实现思路：经验概率和逻辑推理，经验概率不是绝对可靠的，需要逻辑推理来引导和试错，两相结合就完美了。&lt;/p&gt;
 &lt;p&gt;因此&lt;strong&gt;智能可以简化理解为从环境中自主学习、调整和应用经验的能力（反思过去、改变现在、规划未来）&lt;/strong&gt;。如果说 Scaling Law 解决大模型之“大”的问题（大才可能有足够多的相关性概率参数来突破涌现所需的阈值），那么 Transformer 就是要解决基于贝叶斯定理的概率问题，通俗地说就是解决经验问题（表现为智能，表征为模型参数）：参数从哪来？参数怎么调整？参数怎么评估？参数怎么应用？参数怎么存储？Transformer 中的对这些问题的解决机制非常巧妙与精细，也非常专业，在此不展开细述（遇事不决，问 AI 啊）。&lt;/p&gt;
 &lt;h3 id=&#34;通俗解读-transformer-架构&#34;&gt;通俗解读 Transformer 架构&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://opensource.niutrans.com/niutensor/Transformer/1.png&#34; alt=&#34;Transformer 架构图&#34; width=&#34;1147&#34; height=&#34;1077&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
+&lt;div class=&#34;plates&#34;&gt;
+  &lt;figure&gt;
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2025/transformer.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2025/transformer.svg&#34; alt=&#34;Transformer 架构图&#34; width=&#34;684&#34; height=&#34;670&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
+      &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2025/transformer.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  
+&lt;/div&gt;
+
 &lt;hr&gt;
 &lt;p&gt;上图是 Transformer 架构图，下面我以一群红学爱好者研读和续写《红楼梦》为类比对这个架构图进行通俗的解读。&lt;/p&gt;
 &lt;h4 id=&#34;1-自注意力机制--大观园诗社品评会&#34;&gt;1. 自注意力机制 → 大观园诗社品评会&lt;/h4&gt;
@@ -1404,28 +1535,28 @@
 &lt;p&gt;遗传，实际上就是一种可以修改的内存程序；新陈代谢就是多功能的机器。把两者连接起来的是一种密码，是以物理的、化学的，甚至是非物质形式存在的一种抽象信息。它的秘密就在于它能够复制自己。任何能够利用这世界上的资源把这密码复制出来的事物，就是有生命的东西。&lt;/p&gt;
 &lt;p&gt;生命也是数码信息，是用&lt;code&gt;DNA&lt;/code&gt;写成的。核糖体是把&lt;code&gt;DNA&lt;/code&gt;翻译成蛋白质的地方，而蛋白质又是使得&lt;code&gt;DNA&lt;/code&gt;能够复制的东西。生命就是蛋白质和基因这两种化学物质的相互作用。蛋白质代表的是化学反应，是生命活动、新陈代谢、是行为&amp;ndash;生物学家称为“表现型”的那些东西。&lt;code&gt;DNA&lt;/code&gt;代表的是信息，是复制、是繁殖&amp;ndash;生物学家门称为“基因型”的那些东西。两者都不能单独存在。&lt;/p&gt;
 &lt;p&gt;越来越多的证明表面在蛋白质存在之前先有&lt;code&gt;RNA&lt;/code&gt;，太初有词，这个词很可能就是&lt;code&gt;RNA&lt;/code&gt;。最早的基因，“原基因”，很可能是把复制和催化合为一体的，是一个消耗自己周边化学物质以复制自己的“词”，它的结构很有可能就是&lt;code&gt;RNA&lt;/code&gt;。这大概是 40 亿前，即第一种细菌出现之前的原始汤世界的情况。这些由&lt;code&gt;RNA&lt;/code&gt;构成的“核糖生物体”因&lt;code&gt;RNA&lt;/code&gt;的不稳定性，发展了一种更强的&lt;code&gt;RNA&lt;/code&gt;变种：&lt;code&gt;DNA&lt;/code&gt;，它还发明了一套从&lt;code&gt;DNA&lt;/code&gt;复制&lt;code&gt;RNA&lt;/code&gt;的系统，包括一种我们成为“原核糖体”的机器。这样，一个更复杂的生物就诞生了。它的遗传配方存储在DAN里，它体内的各种机器是蛋白质做成的，而&lt;code&gt;RNA&lt;/code&gt;则在两者之间架起一座桥梁。这个生命名叫“露卡（Luca）”&amp;ndash;所有物种在分化之前最后的一个共同祖先。&lt;/p&gt;
-&lt;h2 id=&#34;第二号染色体-物种&#34;&gt;第二号染色体 物种&lt;/h2&gt;
+&lt;h2 id=&#34;第二号染色体-物种&#34;&gt;第二号染色体：物种&lt;/h2&gt;
 &lt;p&gt;生存机器是那些大型的、用血肉构造成的生物体，它们善于把局部的熵减少（制造秩序）以更好地复制自己体内的基因。它们能做到这一点，是因为它们经历了漫长的、大规模的尝试与失败：自然选择。一开始，这只是一个比较简单的、化学反应是否高效的问题：最好的生物体是那些发现了怎样把其他化学物质转变成为&lt;code&gt;DNA&lt;/code&gt;和蛋白质的细胞。这个阶段持续了大约 30 亿年。大约 10 亿年前，很突然地出现了一种新的世界秩序：更大的、多细胞的生物体被发明了，大型生物爆炸性地大批出现了，这个被俗称为寒武纪大爆发的过程大约持续了 1000 万到 2000 万年。此后，进化的路线朝智慧走去&amp;ndash;进化出越来越大的大脑。即基因们发现了一种实现自己野心的新方法：制造一种不仅仅能够生存，而且还具有智慧行为的机器。&lt;/p&gt;
 &lt;p&gt;猿类动物都有 24 对染色体，只有人类是例外，在人体中两对猩猩的染色体融合成一对了。在人类进化过程中，发达的大脑、食肉、缓慢的发育、在成年之后依然保留孩童时期的特征，这些必须同时存在。如果不吃肉，需要大量蛋白质的大脑就成了昂贵的奢侈品；如果头骨过早定型就不会有大脑所需的空间；如果不是发育缓慢，就不可能有时间去学习如何充分发挥一个发达大脑所具备的优势。这整个过程可能是由性选择来推动的，随着男女身体大小方面的性别差异减少，食物生产上形成的性别分工（狩猎采集），交配方式变为一夫一妻制，后代的质量，而不是数量更为重要。&lt;/p&gt;
 &lt;p&gt;通过性别分工而培养出来的一些习惯也延伸到了生活的其他方面：我们擅长分享东西，这就带来新的好处：每个个体可以发展专门的技能。这种专业分工，是我们这个物种成适应环境的关键，因为它促进了技术的发展。&lt;/p&gt;
 &lt;p&gt;自然选择就是基因改变其序列的过程。在改变的过程中，那些基因留下了一份我们这个星球上40亿年的生命的记录。换句话说，我与我们过去的记录是刻在我们的基因里的。基因组中大约2%的成分讲述了我们在生产环境与社会环境方面的进化与黑猩猩的有什么不同。基因是动物结构的配方，也是动物行为的配方。&lt;/p&gt;
-&lt;h2 id=&#34;第三号染色体-历史&#34;&gt;第三号染色体 历史&lt;/h2&gt;
+&lt;h2 id=&#34;第三号染色体-历史&#34;&gt;第三号染色体：历史&lt;/h2&gt;
 &lt;p&gt;我们从父母那里得到的不是别的，是一份规模巨大的配方，用来制造蛋白质和制造蛋白质所用的机器。&lt;/p&gt;
 &lt;p&gt;孟德尔发现了生物学里的“原子理论”&amp;ndash;遗传特征不会混杂起来，这种不可分的遗传颗粒最终被定名为基因。&lt;/p&gt;
 &lt;p&gt;人工诱发突变是现代遗传学的开始，穆勒因此获得诺贝尔奖。
 弗兰西斯.克里克发现了&lt;code&gt;DNA&lt;/code&gt;结构，因此获得诺贝尔奖。&lt;/p&gt;
 &lt;p&gt;基因通过重复含密码子的段落来减少突变的影响。&lt;/p&gt;
-&lt;h2 id=&#34;第四号染色体-命运&#34;&gt;第四号染色体 命运&lt;/h2&gt;
+&lt;h2 id=&#34;第四号染色体-命运&#34;&gt;第四号染色体：命运&lt;/h2&gt;
 &lt;p&gt;基因的存在不是为了导致疾病的。生病是因为正常基因发生了突变。&lt;/p&gt;
 &lt;p&gt;亨廷顿舞蹈病是遗传的一个极端，它是纯粹的宿命论，一点也不受环境因素的影响。&lt;/p&gt;
 &lt;p&gt;整个基因组的基因突变率，在男性里是女性的五倍，因为男性&lt;code&gt;DNA&lt;/code&gt;在男性的一生中都要不断地复制以提供新鲜的精子。&lt;/p&gt;
 &lt;p&gt;至报告疾病检查结果却不给病人提供治疗的方法，是给人痛苦的一种方法。现在能够检测是否患有亨廷顿舞蹈病，却无法找到治疗的方法。“具有智慧，却不能从这智慧中获益，那么剩下的只有悲哀。”&lt;/p&gt;
-&lt;h2 id=&#34;第五号染色体-环境&#34;&gt;第五号染色体 环境&lt;/h2&gt;
+&lt;h2 id=&#34;第五号染色体-环境&#34;&gt;第五号染色体：环境&lt;/h2&gt;
 &lt;p&gt;这个世界是灰色的而不是黑白分明的，事物之间的差别可以很细微，描述事物的时候要很多修饰词、很多“视情况而定”。&lt;/p&gt;
 &lt;p&gt;多样性与多元论：多效性是指多个基因的多种效应。&lt;/p&gt;
 &lt;p&gt;哮喘病是呼吸道的收缩、阻塞，这时由肥大细胞释放的组胺引起的，肥大细胞又是由它们内部的免疫球蛋白E激活的，免疫球蛋白E本身又是因为它们能够识别的分子来到而被激活的。所以环境中的不卫生状况非常容易诱发哮喘。&lt;/p&gt;
 &lt;p&gt;你最好养成习惯接受类似寻找哮喘基因的不确定性。我们对基因组研究得越深，它就越显得不那么具有宿命意义。不那么黑白分明的不确定性、易变的因果关系、模模糊糊的先天因素，这些事这个系统的特征。基因组跟生命一样负责和有很强的不确定性，因为它就是生命。&lt;/p&gt;
-&lt;h2 id=&#34;第六号染色体-智慧&#34;&gt;第六号染色体 智慧&lt;/h2&gt;
+&lt;h2 id=&#34;第六号染色体-智慧&#34;&gt;第六号染色体：智慧&lt;/h2&gt;
 &lt;p&gt;等位基因是遗传信息中同一段落的不同形式，对于环境有同样的适应性，都是“合法”存在的。正常的基因有不止一种形式。如不同颜色的眼珠基因。&lt;/p&gt;
 &lt;p&gt;科学应该是建立假说然后试图证伪他们而前进的。&lt;/p&gt;
 &lt;p&gt;Robet Sternberg 提出智慧可以分为三类：分析能力、创造力、实践能力。学习和智商测验注重的是分析能力。各种智力能力不是独立存在的，而是互相关联的。Charles Spearman把这成为广义智慧，或者简称g。&lt;/p&gt;
@@ -1437,13 +1568,13 @@
 &lt;p&gt;智商测试方面最著名的先驱者法国人阿尔弗雷德.比内强烈地提倡过：智商测试的目的不是为了奖励那些有天赋的孩子，而是为了更多关注那些没有天赋的孩子。&lt;/p&gt;
 &lt;p&gt;平均来讲，智商高的人比智商低的人整个身体都更对称。这一事实说明人在母亲子宫里和在童年时期身体所受眼里比较少，也许他们的身体有更高的抗压性。也就是说，智商的遗传性是由那些鱼环境相互作用的基因决定的。你遗传到的不是一个高智商，而是在某种特定环境下发展出高智商的能力。支持这一理论的证据来自于所谓的“弗林效应”。新西兰政治学家詹姆斯.弗林注意到：在世界各国，一直以来人们的智商都是在增长的，大约每十年增长三点。原因很难确定，也许原因与身高的增长一样，也许智商测试并没有测到人的内在智力只测验在日常生活中常见的抽象推理能力。&lt;/p&gt;
 &lt;p&gt;一个孩子所处的环境不仅与他的基因有关，也与外界因素有关，而一个孩子有能力到甚至创造出适合自己的环境。智力的遗传特性也许不仅仅是先天能力的遗传，也是后天因素的遗传。&lt;/p&gt;
-&lt;h2 id=&#34;第七号染色体-本能&#34;&gt;第七号染色体 本能&lt;/h2&gt;
+&lt;h2 id=&#34;第七号染色体-本能&#34;&gt;第七号染色体：本能&lt;/h2&gt;
 &lt;p&gt;人类的行为表明，人类比动物有更多的本能，而不是更少。&lt;/p&gt;
 &lt;p&gt;为了学习人类语言，我们需要有的是人类语言的本能。语言的本能是在听到的语言上其作用，而不是记住的语法规则上起作用。儿童语言能力的发展都要以特定的方式经过特定的阶段。一个敏感期，在它之内有什么东西可以被学会，在它之外则不行，这时动物本能的明显特征。语言处理一般是左半脑的功能：布鲁卡区的功能看起来就像是制造话语，而威尔尼克区则是在告诉布鲁卡去应该制造什么样的活动。&lt;/p&gt;
 &lt;p&gt;当人类祖先第一次进化出语言本能的时候，它是从发生和声音处理的区域发展出来的（布鲁卡区）。发生于声音处理的区域依然存在，与脸部肌肉和耳朵都有链接，但是语言本能的区域在这之上发展起来了，形成另一种内在能力，可以把自己这个物种其它成员所用的语法规则加在由声音而产生的词汇上。&lt;/p&gt;
 &lt;p&gt;进化心理学寻找的是共同的人类行为&amp;ndash;人类行为普遍性，并试图了解这些行为是为什么和怎样成了部分是本能的行为。因此，它假设个体之间没有区别，起码对于特别重要的行为是如此。这时因为自然选择的任务就是磨掉个体的差异。如果一个基因的一种形式比其他形式好得多，那么，好的这种形式很快就会成为普遍的形式，而差的形式就被淘汰了。因此，进化心理学得出这样一个结论：如果哪个基因有几种不同的形式，那么这个基因肯定不会很重要。&lt;/p&gt;
 &lt;p&gt;假设大脑里每一个区域都是通过参考发育过程中在胚胎大脑里建立的一系列化学梯度才得以发育为成年的形式，也就是化学梯度形成了给神经元的地图。那些化学梯度本身可以是遗传机制的产物。有些基因和蛋白质能够准确地知道它们在胚胎里的位置，这虽然难以想象却无疑是存在的。这样的行为基因是现代遗传学研究最激动人心的发现之一，它与发育基因一样让人费解，但是自然从来就不会因为人类对她不理解而改变自己的行事方式。&lt;/p&gt;
-&lt;h2 id=&#34;x和y染色体-冲突&#34;&gt;X和Y染色体 冲突&lt;/h2&gt;
+&lt;h2 id=&#34;x和y染色体-冲突&#34;&gt;X和Y染色体：冲突&lt;/h2&gt;
 &lt;p&gt;身体是基因的载体和战场，为的是基因自己的雄心壮志。&lt;/p&gt;
 &lt;p&gt;在我们的过去，有某一个时刻，我们的祖先从像两栖动物那样让环境温度决定性别，改成了用遗传决定性别。在人类里，决定性别的基因使我们成为男性，如果没有这些基因就是女性，在鸟类中却相反（雄性鸟类有两条X基因）。这个基因周围很快就吸引了一些有利于男性的基因，这些次要的基因就变得对一个性别有利而对另一性别有害。这样的基因就被称作性别对抗基因。当另一个基因突变抑制了两条性染色体之间进行正常遗传物质交换时，性别对抗基因就可以分道扬镳了。一个基因在Y染色体上的形式可以利用钙来造出鹿角，而它在X染色体上的形式却可以用钙来造出乳汁。这样，一对中等大小的染色体，本来是各种各样“正常”基因所在地，就能被性别决定这个过程给“劫持”了，最终成了性染色体，各自“吸引”了不同的基因。在Y染色体上积累了对雄性有好处而对雌性有坏处的基因，在X染色体上则相反。&lt;/p&gt;
 &lt;p&gt;在所有的性染色体中有四分之三是X，只有四分之一是Y，换句话说，一条X染色体三分之二的时间实在雌性体内度过的，有三分之一的时间是在雄性体内度过的。这样X染色体进化出攻击Y染色体的能力的可能性，是Y染色体进化出攻击X染色体能力的可能性的三倍。结果就是Y染色体扔掉了尽可能多的基因，并剩下的“关闭”，以减少受到的攻击。现在人类的Y染色体上绝大多数都是没有编码功能的&lt;code&gt;DNA&lt;/code&gt;，但有一个极为重要的基因SRY基因，这个基因启动一系列事件，导致胚胎雄性化。这个基因因为X染色体上时不时出现攻击的推动作用，而进化得非常快。&lt;/p&gt;
@@ -1451,16 +1582,16 @@
 &lt;p&gt;同性恋有高度的遗传性。同性恋在当代人群中占有可观的比例，或许有4%的男性毫无疑问是同性恋，还有更少的一些人是双性恋。&lt;/p&gt;
 &lt;p&gt;现在变得越来越清楚的是，性取向与出生的顺序有关。在一个已经孕育过男孩的子宫里出生的男孩成为男同的可能性更大。因为Y染色体上三个叫做H-Y的抗原会“挑衅”母体的免疫系统产生一种反应，从而增强了母体的免疫系统，母体的这个免疫系统会对胚胎大脑的男性化起部分抑制作用，但却不会影响生殖器官的男性化。&lt;/p&gt;
 &lt;p&gt;基因之间有冲突。基因组是父辈基因与孩子的基因，男性基因与女性基因之间的战场。&lt;/p&gt;
-&lt;h2 id=&#34;第八号染色体-自身利益&#34;&gt;第八号染色体 自身利益&lt;/h2&gt;
+&lt;h2 id=&#34;第八号染色体-自身利益&#34;&gt;第八号染色体：自身利益&lt;/h2&gt;
 &lt;p&gt;人类的基因组里有97%的基因是垃圾基因，有些时候也被叫做“自私的基因”，这种叫法比较准确。这些东西里有些是一种特殊的基因，但大多数就是一段一段的永远也不会被转录成蛋白质语言的&lt;code&gt;DNA&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;好笑的是垃圾&lt;code&gt;DNA&lt;/code&gt;是人们在人类基因组里发现的第一个有真正实际用途、在日常生活里能够用到的东西。它导致&lt;code&gt;DNA&lt;/code&gt;身份验证。在整个人类基因组中最常见的蛋白质配方是编码一个叫做逆转录酶的蛋白质的基因。逆转录酶基因对人类来说一点用处也没有，它把一个基因&lt;code&gt;RNA&lt;/code&gt;拷贝翻录成&lt;code&gt;DNA&lt;/code&gt;，又把这段&lt;code&gt;DNA&lt;/code&gt;“缝”回基因组里去。它是于一个基因的回程车票。这样就给了病毒可乘之机&amp;ndash;把病毒基因整合到人体的基因组里去。人类的基因组中含有几千种病毒的几乎完整的基因组，大多数现在已经不再活跃，但基因组却没有能够把它们清理出去，只是通过甲基化把它这些基因关闭了。&lt;/p&gt;
 &lt;p&gt;自然选择的进化方式不是物种之间的竞争，而是关于基因之间的竞争。道金斯语：基因是自私的复制机器，而身体是可以丢弃的载体。大约35%的人类基因组是各种形式的自私&lt;code&gt;DNA&lt;/code&gt;。它们如此之多的原因很简单，它们善于复制自己。它们的基因中有一小段序列，能够把它们自己很好地复制出来。这些短序列中的一种就被用来当做“基因指纹”。&lt;code&gt;DNA&lt;/code&gt;指纹验证在亲子鉴定中被发扬光大，这引发精子竞争理论。个小的黑猩猩是随机交配的，因此需要产生大量的精子以频繁交配，而个大的大猩猩对他们的配偶是完全占有，它们的精子没有精子对手。所以不到大猩猩身体四分之一的黑猩猩的睾丸是大猩猩的四倍大。&lt;/p&gt;
-&lt;h2 id=&#34;第九号染色体-疾病&#34;&gt;第九号染色体 疾病&lt;/h2&gt;
+&lt;h2 id=&#34;第九号染色体-疾病&#34;&gt;第九号染色体：疾病&lt;/h2&gt;
 &lt;p&gt;血型：A，B，AB和O型。A和B是同意基因“共同显性”的两种形式，O是这个基因的隐性形式。&lt;/p&gt;
 &lt;p&gt;血型与一些疾病有者某种关联，某种血型都有更容易感染的疾病。由此某个时期特定血型的人较多，但优势总是在较少的基因型那边。所以，A和B都不会消失，因为它们中的任何一个如果少了，它就会变成“时髦”的东西，又“流行”起来。在生物学上，这叫做由频率决定的选择，而这是我们的基因为什么如此多样的最常见原因之一。&lt;/p&gt;
 &lt;p&gt;不管你往哪里看，基因多样性背后的原因好像都与传染病有关。从某种意义上说，基因组就是一份我们过去的病史的数码记录，是每一个民族每一个种族的医学圣经。&lt;/p&gt;
 &lt;p&gt;基因组是不断变化的动态图景。生态学与遗传学一样不是关于平衡的学科，它们是关于变化的学科。变化，再变化，没有任何事是永远不变的。&lt;/p&gt;
-&lt;h2 id=&#34;第十号染色体-压力&#34;&gt;第十号染色体 压力&lt;/h2&gt;
+&lt;h2 id=&#34;第十号染色体-压力&#34;&gt;第十号染色体：压力&lt;/h2&gt;
 &lt;p&gt;有五种至关重要的激素是由胆固醇出发制成的，每一种都有独特的功能：孕酮、醛固酮、皮质醇、睾酮和雌二醇。它们总称类固醇。这些激素与身体中的基因的关系既亲密又迷人，却也让人不安。&lt;/p&gt;
 &lt;p&gt;皮质醇，人体内几乎每一个系统都用得上皮质醇，它名副其实地是一个把身体和精神结合起来的激素，因为它可以改变大脑的结构。皮质醇干预免疫系统、改变耳朵、鼻子和眼睛的灵敏度、改变各种身体机能。当你的血管里流动着很多皮质醇的时候，你就处于压力之下，这是压力的定义。皮质醇与压力几乎就是同义词。皮质醇最惊人的效应之一是它能够抑制免疫系统的工作。这是通过激活基因来做到这一点的，它会抑制免疫白细胞的警惕性，从而使人更容易得病。&lt;/p&gt;
 &lt;p&gt;脑子里的下丘脑会发出一个信号，让脑垂体释放一种激素，它会告诉肾上腺皮质去制造和分泌皮质醇。下丘脑则是从大脑里有意识的那些区域接受指令，而这些区域又是从外部世界中得到消息。这是如同经济系统一样的分散没有控制中心的系统。大脑和身体是同一个系统的两个部分。如果大脑在回应心理上的压力时刺激了皮质醇的释放，而皮质醇抑制了免疫系统的活性，从而一个潜伏在体内的病毒感染得以发作起来，或是一个新的病毒得以进入身体，那么症状虽然是生理上的，原因却是心理上的。如果一种疾病影响到大脑，而从改变人的心情，那么原因虽然是生理上的，症状却是心理上的。这个题目被称作心理神经免疫学。焦虑的人比起心情好的乐天派，更容易得阵发性的生殖系统疱疹。&lt;/p&gt;
@@ -1468,20 +1599,20 @@
 &lt;p&gt;一个人在工作中的地位比他是否肥胖、是否吸烟和是否血压更高更能准确地预示这个人是否有心脏病。心脏病是自己无法控制自己的生活时出现的症状。&lt;/p&gt;
 &lt;p&gt;行为远不是受我们的生物特性所控制，我们的生物特性常常是受我们的行为控制的。心理变化先于生理变化出现。精神驱动身体，身体驱动基因组。&lt;/p&gt;
 &lt;p&gt;睾丸酮和皮质醇一样可以抑制免疫系统，这就解释了为什么很多物种里雄性比雌性更容易感染，染病之后的死亡率也更高。雄性体表那些“装饰物”的质量以某种方式反映了他的基因的质量，尤其是反映了他对流行疾病的抵抗力。因为睾丸酮越多，炫耀性体征就越明显，其免疫系统就越强大，其基因自然很牛逼。这个理论叫做性别选择下的免疫竞争力缺陷。&lt;/p&gt;
-&lt;h2 id=&#34;第十一号染色体-个性&#34;&gt;第十一号染色体 个性&lt;/h2&gt;
+&lt;h2 id=&#34;第十一号染色体-个性&#34;&gt;第十一号染色体：个性&lt;/h2&gt;
 &lt;p&gt;个性是指内在的、个性化的性格特点。&lt;/p&gt;
 &lt;p&gt;多巴胺受体的任务是在伸到神经细胞膜以外的突触处，等待接纳化学物质多巴胺。多巴胺是一种神经递质，在得到一个电子信号之后，从其他神经细胞顶端被释放出来。当多巴胺受体与多巴胺接触的时候，多巴胺受体就会使它自己所在的神经细胞发出自己的一个电子信号。这就是大脑工作的方法：电子信号导致化学信号再导致电子信号。&lt;/p&gt;
 &lt;p&gt;多巴胺也许是大脑里主管“动机”的化学物质。多巴胺太少，一个人就会失去做事的动机和主动性。多巴胺太多，一个人就会很快厌倦目前的事，而频繁地寻找新的冒险。&lt;/p&gt;
 &lt;p&gt;父母的正确抚养方法能够改变内在的个性。如果不把人们根本的性格倾向说成是疾病，而是允许他们是什么样的人就当什么样的人-即让他们与自己天生、内在的性格达成“谅解”，好像是最可靠的提升自信和提高人际交往能力的办法。&lt;/p&gt;
 &lt;p&gt;意识到一种性格是天生的，远不是一个判决，很多时候是一种解脱。&lt;/p&gt;
 &lt;p&gt;多巴胺和去甲肾上腺素是所谓的单胺。它们的一个表亲，5-羟色胺，是存在于大脑里的另一种单胺。它是个性的化学表现，很复杂，其特点很难比抓住。如果5-羟色胺水平异常地高，你可能会是一个有强迫症的人，有洁癖，异常小心，甚至会到神经质的地步。如果5-羟色胺水平异常地低，你可能易有冲动行为。治疗胆固醇会降低5-羟色胺的水平，提高暴力水平，因而是有害的。5-羟色胺水平并不是先天的和不变的，它们本身就是社会地位的产物。你的大脑里的化学反应是由你接收到的由社会环境传来的信号所决定的。生物结构决定行为，社会又决定生物结构。社会对行为的影响是通过启动与关闭基因而完成的。这就是基因与环境的现实情况：它们之间复杂的相互作用形成了一个迷宫，而不是一个决定另一个的单向通道。我们的基因不仅事先已编好程序去产生社会行为，它们也对社会行为做出适当的反应。&lt;/p&gt;
-&lt;h2 id=&#34;第十二号染色体-自我组装&#34;&gt;第十二号染色体 自我组装&lt;/h2&gt;
+&lt;h2 id=&#34;第十二号染色体-自我组装&#34;&gt;第十二号染色体：自我组装&lt;/h2&gt;
 &lt;p&gt;同源发育：所有的生物体都是由有秩序的一系列部件或“节”所组成。&lt;/p&gt;
 &lt;p&gt;Hox基因：科学家发现在同一条染色体上排列在一起的八个同源框基因。它们的排列顺序与它们所影响身体结构的顺序是一样的。所有的同源框基因都是用来激活或关闭其他基因的。最前面的基因不仅仅是表达在身体的最前部，同时也是第一个表达的基因。在动物进化史上也有同样的顺序。这样Hox基因就重演了历史上的进化过程。“个体发育重现种系发育”。胚胎发育是以它的祖先进化的同样顺序出现的。&lt;/p&gt;
-&lt;h2 id=&#34;第十三号染色体-史前&#34;&gt;第十三号染色体 史前&lt;/h2&gt;
+&lt;h2 id=&#34;第十三号染色体-史前&#34;&gt;第十三号染色体：史前&lt;/h2&gt;
 &lt;p&gt;基因为来自语言学的证据提供了支持：拥有新技术的人群的扩张与迁移在人类的进化史上占有重要地位。在一定程度上，语言与人群是共同迁移的。&lt;/p&gt;
 &lt;p&gt;世界的基因地理学既有绘图上的作用也有功能上的作用。举两个例子：酒精和奶。消化酒精的能力是为抵抗喝脏水冒感染疾病的风险而喝蒸馏水的选择。消化乳糖的乳糖酶基因是游牧人群为适应游牧生活方式进化而来。这时一个重要的发现，它提供了一个文化上的变化导致进化上的、生物结构上的变化。基因们可以被自愿的、自由意志所选择的、有意识的行为诱发而产生改变。&lt;/p&gt;
-&lt;h2 id=&#34;第十四号染色体-永生&#34;&gt;第十四号染色体 永生&lt;/h2&gt;
+&lt;h2 id=&#34;第十四号染色体-永生&#34;&gt;第十四号染色体：永生&lt;/h2&gt;
 &lt;p&gt;缺少端粒酶会导致衰老，添加端粒酶则会使一些细胞长生不老。&lt;/p&gt;
 &lt;p&gt;每条染色体除了两头的末端，都能够被复制。在两端，有一些重复出现的没有意义的末端结构被称作“端粒”。每次染色体被复制的时候，端粒的一小部分就被丢掉了。几百次复制之后，染色体末端已经短到使有意义的基因有了被丢失的危险。这就是为什么在一定年龄之后细胞就变老，不在兴旺成长。&lt;/p&gt;
 &lt;p&gt;在卵细胞和精子细胞中，基因不会被丢失的原因，是因为端粒酶的存在。它的任务是修复被损坏的染色体末端，把端粒重新加长。这些端粒酶基因也许是我们所能找到的基因里面最接近于“青春基因”的东西了。端粒酶好像是使细胞长生不老的灵药。&lt;/p&gt;
@@ -1489,18 +1620,18 @@
 &lt;p&gt;自然选择把我们的身体的各部件都设计得能够坚持到看到我们孩子的独立，不再更多。自然选择把我们的端粒长度控制在这样一个范围：它们可以经受得起75~90年的磨损、消耗和修复。&lt;/p&gt;
 &lt;p&gt;癌症要求活跃的端粒酶。使一个肿瘤精神焕发的，是青春和长寿的生物化学灵丹。癌症是典型的老年病，其主要风险因素就是年龄，环境的风险因素，部分在于它加快了衰老的过程。那些容易得癌症的地方往往是那些在一生中经常要进行细胞分裂的组织，不管是要进行修补还是别的什么原因：皮肤、睾丸、乳房、结肠、胃和白血细胞。&lt;/p&gt;
 &lt;p&gt;这样我们有了一个矛盾：缩短了的端粒导致衰老导致癌症的高风险，而保持端粒长度的端粒酶却是肿瘤的催化剂。&lt;/p&gt;
-&lt;h2 id=&#34;第十五号染色体-性别&#34;&gt;第十五号染色体 性别&lt;/h2&gt;
+&lt;h2 id=&#34;第十五号染色体-性别&#34;&gt;第十五号染色体：性别&lt;/h2&gt;
 &lt;p&gt;一个基因上带有印记，标识着它是从父亲还是母亲那遗传而来。&lt;/p&gt;
 &lt;p&gt;遗传自父方的基因负责制造胎盘；遗传自母方的基因负责胚胎大部分的发育，特别是头部好大脑。父亲的基因不太信任母亲的基因能够造就一个侵入性足够强的胎盘，所以它们自己来完成这项工作。基因标记是有胎盘的哺乳动物与种子依靠母体才能存活的植物所特有的。&lt;/p&gt;
 &lt;p&gt;带有标记的基因通常会在这样相互作对的基因对里被发现。基因标记几乎没有任何内在的目的性；它只是基因自私理论和两性冲突的一个具体事例。&lt;/p&gt;
 &lt;p&gt;父方的基因在脑子里比较少，只在控制感情的“皮质下感情系统”的下丘脑、杏仁体、视前区的发育上出了些力。如果我们相信父方的基因不放心让母方的基因去造一个胎盘，那么大脑就是母方的基因不信任让父方的基因去造的，因为脑皮质需要完成与母方的亲友好好相处这样一项任务，而下丘脑是个自大的器官。我们有可能带着母亲的思想和父亲的情感在这世界上生活。&lt;/p&gt;
 &lt;p&gt;女性特有的行为应该只来自父方的X染色体上表达。如果它们也来自母方的X染色体上表达，它们就可能也会出现在男性身上，或者它们在女性体内会被表达得太多了。&lt;/p&gt;
 &lt;p&gt;有一个在正常情况下只在父方的X染色体上表达的基因，这个基因通过某种方式促进社交的适应能力。这个结论有深远的影响。第一，儿童自闭症、阅读困难症、语言障碍以及其他与人相处方面的问题都是在男孩中比在女孩中更普遍。第二，在最早开始的自主活动里，男孩和女孩就有系统的差役。男孩有更强的竞争性，女孩则对人、衣服和语言更感兴趣。先天因素在性别的决定上是有作用的。&lt;/p&gt;
-&lt;h2 id=&#34;第十六号染色体-记忆&#34;&gt;第十六号染色体 记忆&lt;/h2&gt;
+&lt;h2 id=&#34;第十六号染色体-记忆&#34;&gt;第十六号染色体：记忆&lt;/h2&gt;
 &lt;p&gt;自然选择的过程就是从环境中提取有用的信息并把它在基因里储存起来，你也许可以把人类基因组看成是40亿年积累起来的学习成果。&lt;/p&gt;
 &lt;p&gt;学习的过程就是改变神经细胞间突触的形状与功能，把以前没有连接或连接很弱的地方产生新的或增强的连接。整合蛋白的能力很重要，因为长效强化，需要突触性质的改变，而这个改变是通过整合蛋白把突触之间的连接“绑得更粗”。&lt;/p&gt;
 &lt;p&gt;鼻周皮质，在这里，来自视觉、嗅觉、听觉以及其他感觉器官的信息经过处理成为记忆之后，信息被送到海马区，然后又送到间脑，暂时储存。如果某个信息被认为是值得长久储存的，他就以长期记忆的形式被送回新皮质储存起来。记忆从中心颞叶传到新皮质的过程似乎有可能是在夜间睡觉的时候发生的。&lt;/p&gt;
-&lt;h2 id=&#34;第十七号染色体-死亡&#34;&gt;第十七号染色体 死亡&lt;/h2&gt;
+&lt;h2 id=&#34;第十七号染色体-死亡&#34;&gt;第十七号染色体：死亡&lt;/h2&gt;
 &lt;p&gt;学习过程中的经验强化了一部分连接，也导致了那些没得到强化不必要的连接衰弱和消失，因此把大脑从一个多用途的机器变成了很专门的机器。环境把多余的突触去掉以使大脑功能更强。这个修剪的过程，除了让一些突触连接消失之外，还有其它意义，它意味着整个细胞的死亡。&lt;/p&gt;
 &lt;p&gt;自私的细胞总是倾向于分裂从而复制自己，就好像它抵御不了基因要复制自己的古老召唤一样。如果这个细胞的分裂得不到制止，结果就是我们所说的癌症。但是，通常它是会被制止。所有身体比较大的动物都在细胞里带有一套精巧的开关，在细胞发现自己变得具有癌症性质的时候，这个装置可以用来引起细胞自杀。最著名和最重要的开关是TP53基因，它的主要功能就是防止癌症的产生。&lt;/p&gt;
 &lt;p&gt;癌症是细胞组织过多的生长，这是基因的病变引起的，因此癌症并不遗传。&lt;/p&gt;
@@ -1512,30 +1643,30 @@
 &lt;p&gt;癌基因在没有突变的情况下是动物一生中细胞生长于繁殖所必需的：皮肤需要不断更新，新的血液细胞需要产生，伤口需要被修复等等。&lt;/p&gt;
 &lt;p&gt;亨廷顿氏病是无计划的、过多的脑细胞的程序性死亡，而这些脑细胞一旦死亡就无法得到补充&amp;ndash;因为这些脑细胞不是空白细胞，而是成长过程中被学习所塑造过蕴含经验的细胞。这就是为什么有些大脑损伤是不可修复的。&lt;/p&gt;
 &lt;p&gt;在人类胚胎卵巢发育过程中，5个月大的胚胎里，有大约700万个生殖细胞，到出生时，就只有200万个了，在这200万个里，只有400个左右会进入排卵过程。剩下的大多数都是通过程序性思维被除掉了。这是大自然的优化人种过程。&lt;/p&gt;
-&lt;h2 id=&#34;第十八号染色体-疗法&#34;&gt;第十八号染色体 疗法&lt;/h2&gt;
+&lt;h2 id=&#34;第十八号染色体-疗法&#34;&gt;第十八号染色体：疗法&lt;/h2&gt;
 &lt;p&gt;操作基因需要“剪刀”与“浆糊”，自然界为了她自己的目的已经把两者都发明了。浆糊叫做连接酶，剪刀叫做限制性内切酶。现在知道400中不同的限制性内切酶，每一种识别不同的&lt;code&gt;DNA&lt;/code&gt;字母序列，然后把那一处切开。&lt;/p&gt;
 &lt;p&gt;1970年发现的逆转录酶病毒能够从&lt;code&gt;RNA&lt;/code&gt;制造&lt;code&gt;DNA&lt;/code&gt;拷贝，使得基因疗法变得可行。一个逆转录酶病毒带有由&lt;code&gt;RNA&lt;/code&gt;写成的信息，它基本上是这么一个意思“做一份我的拷贝，把它缝到你的染色体里去”。&lt;/p&gt;
 &lt;p&gt;对于基因技术的运用命令很大的伦理压力与环保压力。&lt;/p&gt;
 &lt;p&gt;但对于转基因作物的反对，是出于对新技术的仇恨而不是对环境的热爱。一则转基因作物经受了大量的安全性实验，在不同物种之间进行基因交换，比我们所料想的要普遍。二则：基因改造的后果是提高对疾病和害虫的抵抗力以减少化学喷雾的使用；粮食产量的增长也减少了对土地的开发，反过来保护了环境。&lt;/p&gt;
 &lt;p&gt;同源基因重组利用了这样一个事实：修复破损&lt;code&gt;DNA&lt;/code&gt;的机制通常是用另一个配对染色体上富余的那个基因作为模板。同源基因重组不仅可以修补基因，还可以做想法的事情：用安插有问题的基因去故意破坏正常工作的基因。这样做的结果是所谓的“剔除”老鼠。转基因动物就是利用“剔除”技术获得特定功能的动物。&lt;/p&gt;
-&lt;h2 id=&#34;第十九号染色体-预防&#34;&gt;第十九号染色体 预防&lt;/h2&gt;
+&lt;h2 id=&#34;第十九号染色体-预防&#34;&gt;第十九号染色体：预防&lt;/h2&gt;
 &lt;p&gt;任何医疗技术的进步都带来一个道德难题。如果一个技术可以挽救生命，即使有风险相伴，不发展和应用它也是道德上的错误。&lt;/p&gt;
 &lt;p&gt;检查某人是否患有一种无药可治的病，说的最好听，也是值得怀疑的。&lt;/p&gt;
 &lt;p&gt;基因检测技术的运用会动摇保险业的基础，雇佣歧视。我的基因组是我的财产，不是国家的。我的基因我做主，是否做基因检测以及和谁分享我的基因内容都应该由我自己决定。&lt;/p&gt;
-&lt;h2 id=&#34;第二十号染色体-政治&#34;&gt;第二十号染色体 政治&lt;/h2&gt;
+&lt;h2 id=&#34;第二十号染色体-政治&#34;&gt;第二十号染色体：政治&lt;/h2&gt;
 &lt;p&gt;对瘙痒症的研究，遗传学家普鲁西纳发现了PRP基因（抵抗蛋白酶的蛋白质）。PRP是老鼠与人体内正常的基因，它制造一个正常的蛋白质。它不是一个病毒的基因。但是，它们的产品，名叫蛋白侵染子的，是一个有着不同性质的蛋白质，它可以突然改变自己的形状，变成一个又硬又稠的东西，抵御住所有想要摧毁它的企图，并结成一团，破坏细胞的结构。这种新型的蛋白侵染子有能力改变正常的蛋白侵染子，使其成为像自己一样的形状。它不改变蛋白质的序列&amp;ndash;蛋白质与基因一样也是由长长的数码序列组成&amp;ndash;而是改变蛋白质的折叠方式。&lt;/p&gt;
 &lt;p&gt;蛋白侵染子的发现冲击力弗拉西斯.克里克那个遗传学的中心教义。它削弱了前面宣讲的内容：生物学的核心是数码式的。蛋白侵染子系统是个逻辑系统，不是数码系统。它的改变不是序列上的而是形状的改变，它还与剂量、位置等有关。&lt;/p&gt;
 &lt;p&gt;看来，蛋白侵染子引起的不同疾病的不同症状，是不同的大脑区域被侵蚀的结果。&lt;/p&gt;
 &lt;p&gt;蛋白侵染子疾病是一种链式反应引起的，一个蛋白侵染子把它的邻居变成跟它一样的形状，它的邻居再去改变其他的，就这样呈指数级地继续下去。&lt;/p&gt;
 &lt;p&gt;疯牛病就是一种蛋白侵染子病。就科学家们所关心的来说，不同物种之间口腔传播这种病的危险小得几乎不存在。但对政治家来说，安全是个绝对的概念，不是相对的。他们想看到的不是仅有个别人患病，而是没有一个人患病。这是个政治问题。禁止进口某国牛肉的决策往往夹杂着的非安全的经济利益在里面。&lt;/p&gt;
-&lt;h2 id=&#34;第二十一号染色体-优化人种伦&#34;&gt;第二十一号染色体 优化人种伦&lt;/h2&gt;
+&lt;h2 id=&#34;第二十一号染色体-优化人种伦&#34;&gt;第二十一号染色体：优化人种伦&lt;/h2&gt;
 &lt;p&gt;唐氏综合症是因为人类内有一条能在健康人体中有三份而不是两份的染色体。这时唯一的一条。唐氏综合症通的婴儿通常有大龄母亲。随着母亲年龄的增加，生出一个唐氏综合症婴儿的机会迅速呈指数级增长。&lt;/p&gt;
 &lt;p&gt;查尔斯.达尔文的第一代表兄臭名昭著的高尔顿提出了优化人种论：像改造其他物种那样改造人类自己。&lt;/p&gt;
 &lt;p&gt;优化人种论经历了从鼓励最“优秀”的人以优化人种“优基因”的名义生育到阻止最“差”的人生育的过程。“最差的”很快就成了“心智虚弱”的意思。很多国家包括美国，德国，加拿大，瑞典等，通过了给“心智虚弱”的人进行绝育手续的法律，并真实执行了。英国以及其它罗马天主教影响力较大的国家没能通过优化人种的法律。&lt;/p&gt;
 &lt;p&gt;美国对于优化人种伦的热情多是来自反对移民的热情。&lt;/p&gt;
 &lt;p&gt;英国反优化人种论的韦奇伍德指出：优化人种论的谬误不是错误的科学理论，也不是因为在实际中不可行，而是它归根结底是对人的压制而且很残酷，因为它要求政府的权利得到保证，凌驾于个人之上。优化人种论的错误不在于它背后的科学，而在于强制的方法。优化人种与其他任何把社会利益置于个人权利之上的计划并无不同。它是人道上的罪行，不是科学上的罪行。&lt;/p&gt;
 &lt;p&gt;基因筛选是要让人以个人的身份用个人的要求来做出个人的选择。&lt;/p&gt;
-&lt;h2 id=&#34;第二十二号染色体-自由意志&#34;&gt;第二十二号染色体 自由意志&lt;/h2&gt;
+&lt;h2 id=&#34;第二十二号染色体-自由意志&#34;&gt;第二十二号染色体：自由意志&lt;/h2&gt;
 &lt;p&gt;在塑造性格与能力方面最有力量的环境因素之一是子宫里的总体状况。你无法改变它。&lt;/p&gt;
 &lt;p&gt;“美丽新世界”这个词现在已经有了这样的意义：集权统治与先进的科学手挽手实现的恶劣的社会。&lt;/p&gt;
 &lt;p&gt;20世纪30年代统治了德国的极端的基因决定伦者与同一时期统治了苏联的极端的环境决定论者，两个极端都很恐怖。&lt;/p&gt;
@@ -1631,21 +1762,37 @@ P(红球|乙)：乙箱子中拿到红球的概率&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;P(甲) = 0.7， P(乙) = 1 - P(甲) = 0.3；&lt;/p&gt;&lt;/blockquote&gt;
 &lt;p&gt;如此重复，直到经历 8 次红球修正（概率增加），4 次绿球修正（概率减少）之后，选择的是甲箱子的概率为：96.7%。&lt;/p&gt;
 &lt;p&gt;我写了一段 Python 代码来解这个问题：&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;bayesFunc&lt;/span&gt;(pIsBox1, pBox1, pBox2):
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt; (pIsBox1 &lt;span style=&#34;color:#f92672&#34;&gt;*&lt;/span&gt; pBox1)&lt;span style=&#34;color:#f92672&#34;&gt;/&lt;/span&gt;((pIsBox1 &lt;span style=&#34;color:#f92672&#34;&gt;*&lt;/span&gt; pBox1) &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; (&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt; pIsBox1) &lt;span style=&#34;color:#f92672&#34;&gt;*&lt;/span&gt; pBox2)
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;bayesFunc&lt;/span&gt;(
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    pIsBox1, pBox1, pBox2
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;):
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    first &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; pIsBox1 &lt;span style=&#34;color:#f92672&#34;&gt;*&lt;/span&gt; pBox1
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    second &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; (&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt; pIsBox1) &lt;span style=&#34;color:#f92672&#34;&gt;*&lt;/span&gt; pBox2
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;return&lt;/span&gt; first &lt;span style=&#34;color:#f92672&#34;&gt;/&lt;/span&gt; (first &lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt; second)
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;def&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;redGreenBallProblem&lt;/span&gt;():
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    pIsBox1 &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0.5&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#75715e&#34;&gt;# consider 8 red ball&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; i &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; range(&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;9&lt;/span&gt;):
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        pIsBox1 &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; bayesFunc(pIsBox1, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.7&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.3&lt;/span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        print &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34; After red &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;%d&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt; &amp;gt; in 甲 box: &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;%f&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;%&lt;/span&gt; (i, pIsBox1)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        pIsBox1 &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; bayesFunc(
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            pIsBox1, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.7&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.3&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        )
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        print (
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34; After red &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;%d&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34; &amp;gt; in 甲 box: &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;%f&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#f92672&#34;&gt;%&lt;/span&gt; (i, pIsBox1)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        )
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#75715e&#34;&gt;# consider 4 green ball&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; i &lt;span style=&#34;color:#f92672&#34;&gt;in&lt;/span&gt; range(&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;):
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        pIsBox1 &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; bayesFunc(pIsBox1, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.3&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.7&lt;/span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        print &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34; After green &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;%d&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt; &amp;gt; in 甲 box: &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;%f&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;%&lt;/span&gt; (i, pIsBox1)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        pIsBox1 &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; bayesFunc(
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            pIsBox1, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.3&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;0.7&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        )
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        print (
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34; After green &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;%d&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34; &amp;gt; in 甲 box: &lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;%f&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#f92672&#34;&gt;%&lt;/span&gt; (i, pIsBox1)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        )
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;redGreenBallProblem()
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;在这个调查问题里面，8 次红球与 4 次绿球出现的顺序并不重要，因为红球的出现总是使选择的是甲箱子的概率增加，而绿球的出现总是减少。因此，为了简化编程，我将红球出现的情况以及绿球出现的情况摆在一起了。&lt;/p&gt;

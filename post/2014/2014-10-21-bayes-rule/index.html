@@ -89,7 +89,7 @@
 贝叶斯定理的思想出现在18世纪，但真正大规模派上用途还得等到计算机的出现。因为这个定理需要大规模的数据计算推理才能凸显效果，它在很多计算机应用领域中都大有作为，如自然语言拼写检查、机器学习、推荐系统、图像识别、博弈论等等。">
   <meta itemprop="datePublished" content="2014-10-21T23:14:00+08:00">
   <meta itemprop="dateModified" content="2014-10-21T23:14:00+08:00">
-  <meta itemprop="wordCount" content="4235">
+  <meta itemprop="wordCount" content="4253">
   <meta itemprop="keywords" content="概率,贝叶斯定理">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="从贝叶斯定理说开去">
@@ -108,7 +108,7 @@
 
 
 <link rel="stylesheet" href="/css/palette.css"><link rel="stylesheet" href="/css/jane.min.75e5fb3be2cbb088420526c9602002af87406525d8870a2564c07eeb8c0af58b.css">
-<link rel="preload" as="image" href="/image/masthead.svg" media="(min-width: 1081px)">
+<link rel="preload" as="image" href="/image/masthead.svg" media="(min-width: 1081px)"><style>.post .post-content .highlight pre{margin:0;padding:12px;font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.post .post-content .highlight code{font:inherit;white-space:inherit}@media(max-width:350px){.post .post-content .highlight pre{padding-inline:6px;font-size:13px}}</style>
 
   </head>
   <body>
@@ -405,7 +405,8 @@
         </header>
 
         <div class="post-content">
-          <h2 id="简介">简介</h2>
+          
+            <h2 id="简介">简介</h2>
 <p>贝叶斯定理是18世纪英国数学家<a href="http://en.wikipedia.org/wiki/Thomas_Bayes">托马斯·贝叶斯（Thomas Bayes）</a>提出的重要概率论理论。以下摘一段 <code>Wikipedia</code> 上的简介：</p>
 <blockquote>
 <p>所谓的贝叶斯定理源于他生前为解决一个“逆向概率”问题写的一篇文章，而这篇文章是在他死后才由他的一位朋友发表出来的。在贝叶斯写这篇文章之前，人们已经能够计算“正向概率”，如“假设袋子里面有 <code>N</code> 个白球，<code>M</code> 个黑球，你伸手进去摸一把，摸出黑球的概率是多大”。而一个自然而然的问题是反过来：“如果我们事先并不知道袋子里面黑白球的比例，而是闭着眼睛摸出一个（或好几个）球，观察这些取出来的球的颜色之后，那么我们可以就此对袋子里面的黑白球的比例作出什么样的推测”。这个问题，就是所谓的逆向概率问题。</p></blockquote>
@@ -479,21 +480,37 @@ P(红球|乙)：乙箱子中拿到红球的概率</p></blockquote>
 <p>P(甲) = 0.7， P(乙) = 1 - P(甲) = 0.3；</p></blockquote>
 <p>如此重复，直到经历 8 次红球修正（概率增加），4 次绿球修正（概率减少）之后，选择的是甲箱子的概率为：96.7%。</p>
 <p>我写了一段 Python 代码来解这个问题：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">bayesFunc</span>(pIsBox1, pBox1, pBox2):
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> (pIsBox1 <span style="color:#f92672">*</span> pBox1)<span style="color:#f92672">/</span>((pIsBox1 <span style="color:#f92672">*</span> pBox1) <span style="color:#f92672">+</span> (<span style="color:#ae81ff">1</span> <span style="color:#f92672">-</span> pIsBox1) <span style="color:#f92672">*</span> pBox2)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">bayesFunc</span>(
+</span></span><span style="display:flex;"><span>    pIsBox1, pBox1, pBox2
+</span></span><span style="display:flex;"><span>):
+</span></span><span style="display:flex;"><span>    first <span style="color:#f92672">=</span> pIsBox1 <span style="color:#f92672">*</span> pBox1
+</span></span><span style="display:flex;"><span>    second <span style="color:#f92672">=</span> (<span style="color:#ae81ff">1</span> <span style="color:#f92672">-</span> pIsBox1) <span style="color:#f92672">*</span> pBox2
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> first <span style="color:#f92672">/</span> (first <span style="color:#f92672">+</span> second)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">redGreenBallProblem</span>():
 </span></span><span style="display:flex;"><span>    pIsBox1 <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.5</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e"># consider 8 red ball</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">9</span>):
-</span></span><span style="display:flex;"><span>        pIsBox1 <span style="color:#f92672">=</span> bayesFunc(pIsBox1, <span style="color:#ae81ff">0.7</span>, <span style="color:#ae81ff">0.3</span>)
-</span></span><span style="display:flex;"><span>        print <span style="color:#e6db74">&#34; After red </span><span style="color:#e6db74">%d</span><span style="color:#e6db74"> &gt; in 甲 box: </span><span style="color:#e6db74">%f</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">%</span> (i, pIsBox1)
+</span></span><span style="display:flex;"><span>        pIsBox1 <span style="color:#f92672">=</span> bayesFunc(
+</span></span><span style="display:flex;"><span>            pIsBox1, <span style="color:#ae81ff">0.7</span>, <span style="color:#ae81ff">0.3</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>        print (
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34; After red </span><span style="color:#e6db74">%d</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34; &gt; in 甲 box: </span><span style="color:#e6db74">%f</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">%</span> (i, pIsBox1)
+</span></span><span style="display:flex;"><span>        )
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e"># consider 4 green ball</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> range(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">5</span>):
-</span></span><span style="display:flex;"><span>        pIsBox1 <span style="color:#f92672">=</span> bayesFunc(pIsBox1, <span style="color:#ae81ff">0.3</span>, <span style="color:#ae81ff">0.7</span>)
-</span></span><span style="display:flex;"><span>        print <span style="color:#e6db74">&#34; After green </span><span style="color:#e6db74">%d</span><span style="color:#e6db74"> &gt; in 甲 box: </span><span style="color:#e6db74">%f</span><span style="color:#e6db74">&#34;</span> <span style="color:#f92672">%</span> (i, pIsBox1)
+</span></span><span style="display:flex;"><span>        pIsBox1 <span style="color:#f92672">=</span> bayesFunc(
+</span></span><span style="display:flex;"><span>            pIsBox1, <span style="color:#ae81ff">0.3</span>, <span style="color:#ae81ff">0.7</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>        print (
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34; After green </span><span style="color:#e6db74">%d</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#34; &gt; in 甲 box: </span><span style="color:#e6db74">%f</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">%</span> (i, pIsBox1)
+</span></span><span style="display:flex;"><span>        )
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>redGreenBallProblem()
 </span></span></code></pre></div><p>在这个调查问题里面，8 次红球与 4 次绿球出现的顺序并不重要，因为红球的出现总是使选择的是甲箱子的概率增加，而绿球的出现总是减少。因此，为了简化编程，我将红球出现的情况以及绿球出现的情况摆在一起了。</p>
@@ -565,6 +582,7 @@ P(红球|乙)：乙箱子中拿到红球的概率</p></blockquote>
 <li>刘未鹏：<a href="http://mindhacks.cn/2008/09/21/the-magical-bayesian-method/">数学之美番外篇：平凡而又神奇的贝叶斯方法</a></li>
 <li>Peter Norvig，徐宥译：<a href="http://norvig.com/spell-correct.html">怎样写一个拼写检查器</a></li>
 </ul>
+          
         </div>
 
         
@@ -595,7 +613,7 @@ P(红球|乙)：乙箱子中拿到红球的概率</p></blockquote>
 
   
     <nav class="post-neighbors" aria-label="相邻文章">
-      <a rel="prev" href="/post/annual-reading/2014-12-31-reading/"><span>← 上一篇</span>2014年阅读统计</a>
+      <a rel="prev" href="/post/annual-reading/2014-12-31-reading/"><span>← 上一篇</span>2014年阅读总结</a>
       <a rel="next" href="/post/2014/2014-10-12-critical-thinking/"><span>下一篇 →</span>学会提问：批判性思维指南</a>
     </nav>
   
@@ -700,7 +718,7 @@ P(红球|乙)：乙箱子中拿到红球的概率</p></blockquote>
       </div>
     </div>
     
-<script defer src="/js/main.ae073ce1540344fc0ff929b6a15109efeae6b4df36c64d91e22303e82b5e81bb.js" integrity="sha256-rgc84VQDRPwP&#43;Sm2oVEJ7&#43;rmtN82xk2R4iMD6Ctegbs=" crossorigin="anonymous"></script>
+<script defer src="/js/main.12f546b3edde2974280ad73250debd33558c628ff1fa9f71fbdea9b317bfafb0.js" integrity="sha256-EvVGs&#43;3eKXQoCtcyUN69M1WMYo/x&#43;p9x&#43;96psxe/r7A=" crossorigin="anonymous"></script>
 
 
 

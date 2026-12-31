@@ -91,7 +91,7 @@
 神经网络惊人的抽象能力背后，是统计学对有机生物体智能表现的粗糙模拟 Transformer架构的革命性突破，本质是利用预训练机制对大规模数据的概率特征的高效建模 强化学习的试错进化，也不过是达尔文主义在数字世界的投影 在这个深度学习主导的“暴力美学”时代，重访人工智能发展的潮起潮落，不仅是为了理解技术演进的内在逻辑，更是为了在算法黑箱与人类认知的裂隙中，寻找智能本质的蛛丝马迹。本文将系统地梳理人工智能发展的三次高潮与两次低谷，剖析符号主义、连接主义、行为主义三大流派的哲学分野，并探讨哥德尔不完备定理对强人工智能的理论约束。通过跨学科的视角，试图在数学的严谨、神经科学的实证与哲学的思辨之间，勾勒人工智能演进的探索过程以及可能图景。">
   <meta itemprop="datePublished" content="2025-03-15T22:14:00+08:00">
   <meta itemprop="dateModified" content="2025-03-15T22:14:00+08:00">
-  <meta itemprop="wordCount" content="17687">
+  <meta itemprop="wordCount" content="17711">
   <meta itemprop="keywords" content="人工智能">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="人工智能发展之潮起潮落">
@@ -111,7 +111,7 @@
 
 
 <link rel="stylesheet" href="/css/palette.css"><link rel="stylesheet" href="/css/jane.min.75e5fb3be2cbb088420526c9602002af87406525d8870a2564c07eeb8c0af58b.css">
-<link rel="preload" as="image" href="/image/masthead.svg" media="(min-width: 1081px)">
+<link rel="preload" as="image" href="/image/masthead.svg" media="(min-width: 1081px)"><style>.post .post-content p:has(+dl){display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:1.4em 0 12px;padding:10px 12px;background:var(--active-bg);color:var(--active-ink)}.post .post-content p:has(+dl) em{font:500 14px/1.6 var(--sans)}.post .post-content dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 12px;margin:0 10px 24px;line-height:1.65}.post .post-content dt{color:var(--muted);font-weight:500}.post .post-content dt::after{content:none}.post .post-content dd{margin:0}</style>
 
   </head>
   <body>
@@ -408,7 +408,8 @@
         </header>
 
         <div class="post-content">
-          <h2 id="前言在迷雾中寻找光的轨迹">前言：在迷雾中寻找光的轨迹</h2>
+          
+            <h2 id="前言在迷雾中寻找光的轨迹">前言：在迷雾中寻找光的轨迹</h2>
 <p>人工智能的演进史是一部充满悖论的启示录：图灵用停机问题为计算划定边界，却意外点燃了智能革命的导火索；罗森布拉特的感知机本欲模仿神经元放电，最终却演变成深度学习中抽象的矩阵运算；辛顿在冷板凳上坚守神经网络四十年，等来的却是算力与数据暴力破解智能密码的&quot;苦涩教训&quot;。这些戏剧性的转折揭示着一个残酷的真相：<strong>我们对智能的理解，始终在知其然与不知其所以然之间徘徊</strong>。</p>
 <p>当下人工智能狂欢背后暗涌着深刻的认知危机：当 <code>GPT-4</code> 能通过律师资格考试却无法理解“正义”的哲学内涵，当<code>Stable Diffusion</code>创作出媲美莫奈的画作却对光影美学毫无感知，我们不得不追问——这究竟是智能的曙光，还是复杂曲线拟合制造的认知幻觉？</p>
 <p>这次人工智能“考古”之旅，既是向那些在寒冬中守护火种的先驱者致敬（从图灵到辛顿），更是对当下AI神话的祛魅仪式。在本文中，我们将看到：</p>
@@ -550,48 +551,45 @@
 <h2 id="三大流派">三大流派</h2>
 <p>根据不同的理念，人工智能的发展过程中出现了三种流派：符号主义演绎着人类心智的逻辑架构（<strong>人心</strong>），连接主义编织着神经元网络的结构密码（<strong>人脑</strong>），行为主义则捕捉着机体与环境互动的反馈奥秘（<strong>人身</strong>）。如果说心智派在研究模拟智能的<strong>软件</strong>，结构派在研究模拟智能的<strong>硬件</strong>，那行为派就是在模拟智能生物的<strong>身体</strong>了。</p>
 <p>用神经元模型的发明者、数理逻辑学家<strong>沃尔特·皮茨</strong>（Walter Pitts，1923—1969）话来总结：“在我们面前有两条通向智能的路径，一条是模拟人脑的结构，一条是模拟人类心智，但我相信这两条路最终是殊途同归的。”从人工智能的发展历程上看，皮茨的总结非常有预见性，人工智能的探索历程就是结构派和“心智派交替提出新理论和新发现，交替占据主流地位的发展史，而具身智能的发展又离不开行为派的贡献。</p>
-<table>
-  <thead>
-      <tr>
-          <th>流派</th>
-          <th>时间段</th>
-          <th>理念</th>
-          <th>范式</th>
-          <th>核心人物</th>
-          <th>关键事件</th>
-          <th>优缺点</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><strong>符号主义</strong>，心智派</td>
-          <td>1950s-1980s</td>
-          <td>智能源于符号计算与逻辑推理</td>
-          <td><strong>演绎</strong>：逻辑推理、知识表示</td>
-          <td>麦卡锡、明斯基、纽厄尔、司马贺</td>
-          <td>达特茅斯会议、LISP语言发明、专家系统、知识系统</td>
-          <td>强可解释性、弱抽象、弱学习</td>
-      </tr>
-      <tr>
-          <td><strong>连接主义</strong>，结构派，</td>
-          <td>1980s-至今</td>
-          <td>仿生大脑神经网络结构</td>
-          <td><strong>归纳</strong>：神经网络、深度学习</td>
-          <td>麦卡洛克、皮茨、罗森布拉特、辛顿、杨立昆、本希奥</td>
-          <td>M-P神经元模型、蛙眼实验、感知机、ImageNet竞赛、ChatGPT</td>
-          <td>强泛化、强学习、弱可解释性、强规模依赖</td>
-      </tr>
-      <tr>
-          <td><strong>行为主义</strong>：行为派</td>
-          <td>1940s-至今</td>
-          <td>在环境中行为反馈试错演化、组件化</td>
-          <td><strong>反馈</strong>：感知-动作闭环、强化学习</td>
-          <td>维纳、布鲁克斯</td>
-          <td>控制论提出、机器人学发展</td>
-          <td>强学习、弱抽象、弱可解释性、组件数量规模限制</td>
-      </tr>
-  </tbody>
-</table>
+<p><strong>符号主义，心智派</strong> <em>1950s-1980s</em></p>
+<dl>
+<dt>理念</dt>
+<dd>智能源于符号计算与逻辑推理</dd>
+<dt>范式</dt>
+<dd><strong>演绎</strong>：逻辑推理、知识表示</dd>
+<dt>核心人物</dt>
+<dd>麦卡锡、明斯基、纽厄尔、司马贺</dd>
+<dt>关键事件</dt>
+<dd>达特茅斯会议、LISP语言发明、专家系统、知识系统</dd>
+<dt>优缺点</dt>
+<dd>强可解释性、弱抽象、弱学习</dd>
+</dl>
+<p><strong>连接主义，结构派</strong> <em>1980s-至今</em></p>
+<dl>
+<dt>理念</dt>
+<dd>仿生大脑神经网络结构</dd>
+<dt>范式</dt>
+<dd><strong>归纳</strong>：神经网络、深度学习</dd>
+<dt>核心人物</dt>
+<dd>麦卡洛克、皮茨、罗森布拉特、辛顿、杨立昆、本希奥</dd>
+<dt>关键事件</dt>
+<dd>M-P神经元模型、蛙眼实验、感知机、ImageNet竞赛、ChatGPT</dd>
+<dt>优缺点</dt>
+<dd>强泛化、强学习、弱可解释性、强规模依赖</dd>
+</dl>
+<p><strong>行为主义：行为派</strong> <em>1940s-至今</em></p>
+<dl>
+<dt>理念</dt>
+<dd>在环境中行为反馈试错演化、组件化</dd>
+<dt>范式</dt>
+<dd><strong>反馈</strong>：感知-动作闭环、强化学习</dd>
+<dt>核心人物</dt>
+<dd>维纳、布鲁克斯</dd>
+<dt>关键事件</dt>
+<dd>控制论提出、机器人学发展</dd>
+<dt>优缺点</dt>
+<dd>强学习、弱抽象、弱可解释性、组件数量规模限制</dd>
+</dl>
 <p>值得注意的是，当代人工智能发展实际上正逐步融合这三大流派的优势。符号主义的可解释性、连接主义的抽象能力与行为主义的环境互动，正通过类似于神经符号系统(Neurosymbolic AI)等新范式相互补充。理想的人工智能系统可能需要既能从数据中抽象学习（连接主义），又能进行逻辑推理（符号主义），同时能在环境互动通过反馈强化学习（行为主义）。</p>
 <h3 id="符号主义">符号主义</h3>
 <p>在人工智能的发展历程中，基于符号的智能研究曾经是大多数学者努力的方向，甚至在长达30年的时间里，符号主义的学说在人工智能这个学科里是占统治地位的。</p>
@@ -753,6 +751,7 @@
 <h2 id="结语在火焰与镜子之间人工智能的认知革命">结语：在火焰与镜子之间——人工智能的认知革命</h2>
 <p>物理学家马克斯·普朗克说，“<strong>科学每经历一次葬礼就前进一步</strong>。”人工智能的发展历程是“<strong>瓶颈-探索-突破</strong>”的循环：每一次低谷都催生了新的技术方向，而每一次高潮都离不开先驱者的坚持与跨学科的协作。无论是符号主义的严谨逻辑、连接主义的生物仿生，还是行为主义的互动反馈，三大流派的竞争与融合，共同勾勒出人类探索智能疆域的壮丽图景。</p>
 <p>人工智能七十载跌宕起伏的探索史，<strong>本质上是人类在数学约束与哲学迷思中寻找自我认知镜像的过程</strong>，恰似普罗米修斯盗火与纳西索斯临镜的双重寓言：我们既在创造照亮未知疆域的技术之火，也在算法之境中不断重构对人类意识的认知。这场无止境的探索终将证明：每次试图定义人工智能的尝试，都是对人类认知边界的重新丈量。就像古希腊人在德尔斐神庙镌刻的箴言：&ldquo;认识你自己&rdquo;，人工智能时代的终极命题，依然是那些连人类自己都尚未弄明白的终极哲思：何为智能？、何为意识？、何为人类？</p>
+          
         </div>
 
         
@@ -887,7 +886,7 @@
       </div>
     </div>
     
-<script defer src="/js/main.ae073ce1540344fc0ff929b6a15109efeae6b4df36c64d91e22303e82b5e81bb.js" integrity="sha256-rgc84VQDRPwP&#43;Sm2oVEJ7&#43;rmtN82xk2R4iMD6Ctegbs=" crossorigin="anonymous"></script>
+<script defer src="/js/main.12f546b3edde2974280ad73250debd33558c628ff1fa9f71fbdea9b317bfafb0.js" integrity="sha256-EvVGs&#43;3eKXQoCtcyUN69M1WMYo/x&#43;p9x&#43;96psxe/r7A=" crossorigin="anonymous"></script>
 
 
 

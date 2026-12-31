@@ -283,12 +283,262 @@
 &lt;/ul&gt;
 &lt;h2 id=&#34;二amc8-考试内容&#34;&gt;二、AMC8 考试内容&lt;/h2&gt;
 &lt;h3 id=&#34;amc8-考试大纲&#34;&gt;AMC8 考试大纲&lt;/h3&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2025/AMC8%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B2.jpg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2025/AMC8%e8%80%83%e8%af%95%e5%a4%a7%e7%ba%b2-1080.jpg&#34; alt=&#34;AMC8 考试大纲&#34; width=&#34;1080&#34; height=&#34;1242&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2025/AMC8%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B2-1080_hu_cfae4e1a7ec394ac.webp 480w, https://luozhaohui.github.io/image/posts/2025/AMC8%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B2-1080_hu_c9ebc83d4539b68a.webp 768w, https://luozhaohui.github.io/image/posts/2025/AMC8%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B2-1080.jpg 1080w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 1080px), 684px&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2025/AMC8%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B2.jpg&#34;&gt;点击查看原图&lt;/a&gt;&lt;/p&gt;
+&lt;figure class=&#34;diagram syllabus&#34; aria-label=&#34;AMC8 考试大纲&#34;&gt;
+  &lt;div class=&#34;study-switch&#34; role=&#34;radiogroup&#34; aria-label=&#34;按科目查看考点&#34; hidden&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;syllabus&#34; id=&#34;syllabus-0&#34; value=&#34;0&#34; checked&gt;
+    &lt;label for=&#34;syllabus-0&#34;&gt;代数&lt;/label&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;syllabus&#34; id=&#34;syllabus-1&#34; value=&#34;1&#34; &gt;
+    &lt;label for=&#34;syllabus-1&#34;&gt;几何&lt;/label&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;syllabus&#34; id=&#34;syllabus-2&#34; value=&#34;2&#34; &gt;
+    &lt;label for=&#34;syllabus-2&#34;&gt;数论&lt;/label&gt;
+  
+    &lt;input type=&#34;radio&#34; name=&#34;syllabus&#34; id=&#34;syllabus-3&#34; value=&#34;3&#34; &gt;
+    &lt;label for=&#34;syllabus-3&#34;&gt;组合&lt;/label&gt;
+  
+&lt;/div&gt;
+
+&lt;dl class=&#34;view&#34;&gt;
+  &lt;dt&gt;整数运算&lt;/dt&gt;&lt;dd&gt;四则运算、速算、估算、定义新运算&lt;/dd&gt;
+  &lt;dt&gt;分数与小数&lt;/dt&gt;&lt;dd&gt;运算、比较大小、速算&lt;/dd&gt;
+  &lt;dt&gt;比与比例&lt;/dt&gt;&lt;dd&gt;比与比例的运用、比例尺、连比&lt;/dd&gt;
+  &lt;dt&gt;代数运算&lt;/dt&gt;&lt;dd&gt;幂、绝对值、平方差与完全平方公式、开根号&lt;/dd&gt;
+  &lt;dt&gt;数列&lt;/dt&gt;&lt;dd&gt;等差数列、等比数列&lt;/dd&gt;
+  &lt;dt&gt;方程&lt;/dt&gt;&lt;dd&gt;一元一次方程、复杂方程&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;dl class=&#34;view&#34;&gt;
+  &lt;dt&gt;三角形&lt;/dt&gt;&lt;dd&gt;角度、边、面积、勾股定理与弦图&lt;/dd&gt;
+  &lt;dt&gt;四边形&lt;/dt&gt;&lt;dd&gt;边长、周长、对角线、面积&lt;/dd&gt;
+  &lt;dt&gt;圆&lt;/dt&gt;&lt;dd&gt;周长，圆、扇形与环形的面积，圆内角度问题&lt;/dd&gt;
+  &lt;dt&gt;立体几何&lt;/dt&gt;&lt;dd&gt;棱锥、棱柱、圆锥、圆柱、剖面与染色问题&lt;/dd&gt;
+  &lt;dt&gt;组合图形&lt;/dt&gt;&lt;dd&gt;求长度、求面积&lt;/dd&gt;
+  &lt;dt&gt;复杂图形&lt;/dt&gt;&lt;dd&gt;图形的分割与拼接、格点图形&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;dl class=&#34;view&#34;&gt;
+  &lt;dt&gt;数的性质&lt;/dt&gt;&lt;dd&gt;质数与合数、奇偶性&lt;/dd&gt;
+  &lt;dt&gt;整除特征&lt;/dt&gt;&lt;dd&gt;2、3、5、6、11&lt;/dd&gt;
+  &lt;dt&gt;质因数&lt;/dt&gt;&lt;dd&gt;分解质因数&lt;/dd&gt;
+  &lt;dt&gt;因数与倍数&lt;/dt&gt;&lt;dd&gt;基本性质、最大公因数、最小公倍数&lt;/dd&gt;
+  &lt;dt&gt;余数&lt;/dt&gt;&lt;dd&gt;带余除法、复杂余数问题&lt;/dd&gt;
+  &lt;dt&gt;位值原理&lt;/dt&gt;&lt;dd&gt;数位与位值&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;dl class=&#34;view&#34;&gt;
+  &lt;dt&gt;时钟问题&lt;/dt&gt;&lt;dd&gt;时间计算、钟表问题&lt;/dd&gt;
+  &lt;dt&gt;找规律&lt;/dt&gt;&lt;dd&gt;观察并归纳规律&lt;/dd&gt;
+  &lt;dt&gt;体育比赛&lt;/dt&gt;&lt;dd&gt;循环赛、淘汰赛、积分赛&lt;/dd&gt;
+  &lt;dt&gt;推理&lt;/dt&gt;&lt;dd&gt;逻辑推理、容斥原理&lt;/dd&gt;
+  &lt;dt&gt;统计&lt;/dt&gt;&lt;dd&gt;条形统计图及其他统计图，平均数、中位数、众数、极差&lt;/dd&gt;
+  &lt;dt&gt;排列组合&lt;/dt&gt;&lt;dd&gt;基础排列组合、复杂排列组合&lt;/dd&gt;
+  &lt;dt&gt;概率&lt;/dt&gt;&lt;dd&gt;古典模型、几何模型&lt;/dd&gt;
+&lt;/dl&gt;
+
+  &lt;figcaption&gt;
+    
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2025/AMC8%e8%80%83%e8%af%95%e5%a4%a7%e7%ba%b2.jpg&#34;&gt;查看原图&lt;/a&gt;
+    
+  &lt;/figcaption&gt;
+&lt;/figure&gt;
+
 &lt;h3 id=&#34;amc8-知识点&#34;&gt;AMC8 知识点&lt;/h3&gt;
-&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2025/AMC8%e7%9f%a5%e8%af%86%e7%82%b9%e5%92%8c%e5%ad%a6%e6%a0%a1%e7%9f%a5%e8%af%86%e7%82%b9%e6%af%94%e8%be%83.png&#34; alt=&#34;AMC8知识点和学校知识点比较&#34; width=&#34;528&#34; height=&#34;722&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
+&lt;figure class=&#34;diagram grades&#34; aria-label=&#34;AMC8 考点与校内年级对照&#34;&gt;
+  &lt;small&gt;各类考点的占比（据原表） · 展开查看对应年级&lt;/small&gt;
+
+  
+  &lt;details &gt;
+    &lt;summary&gt;&lt;span class=&#34;bar&#34;&gt;&lt;b&gt;逻辑&lt;/b&gt;
+      &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:20%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span&gt;5%&lt;/span&gt;
+    &lt;/span&gt;&lt;/summary&gt;
+    &lt;dl&gt;
+      
+        &lt;dt&gt;逻辑推理&lt;/dt&gt;
+      
+        &lt;dd&gt;4–6 年级&lt;/dd&gt;
+      
+    &lt;/dl&gt;
+  &lt;/details&gt;
+
+  
+  &lt;details open&gt;
+    &lt;summary&gt;&lt;span class=&#34;bar&#34;&gt;&lt;b&gt;代数一&lt;/b&gt;
+      &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:80%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span&gt;20%&lt;/span&gt;
+    &lt;/span&gt;&lt;/summary&gt;
+    &lt;dl&gt;
+      
+        &lt;dt&gt;基础运算&lt;/dt&gt;
+      
+        &lt;dd&gt;3 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;分数、比例、比率、比例式和百分比&lt;/dt&gt;
+      
+        &lt;dd&gt;3–6 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;进阶运算&lt;/dt&gt;
+      
+        &lt;dd&gt;5–7 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;行程问题&lt;/dt&gt;
+      
+        &lt;dd&gt;3–5 年级&lt;/dd&gt;
+      
+    &lt;/dl&gt;
+  &lt;/details&gt;
+
+  
+  &lt;details &gt;
+    &lt;summary&gt;&lt;span class=&#34;bar&#34;&gt;&lt;b&gt;数论&lt;/b&gt;
+      &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:60%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span&gt;15%&lt;/span&gt;
+    &lt;/span&gt;&lt;/summary&gt;
+    &lt;dl&gt;
+      
+        &lt;dt&gt;奇数和偶数&lt;/dt&gt;
+      
+        &lt;dd&gt;3–4 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;数的整除性&lt;/dt&gt;
+      
+        &lt;dd&gt;4–6 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;质数&lt;/dt&gt;
+      
+        &lt;dd&gt;5 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;分解质因数&lt;/dt&gt;
+      
+        &lt;dd&gt;6–7 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;最大公因数和最小公倍数&lt;/dt&gt;
+      
+        &lt;dd&gt;4–5 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;余数&lt;/dt&gt;
+      
+        &lt;dd&gt;2–5 年级&lt;/dd&gt;
+      
+    &lt;/dl&gt;
+  &lt;/details&gt;
+
+  
+  &lt;details &gt;
+    &lt;summary&gt;&lt;span class=&#34;bar&#34;&gt;&lt;b&gt;计数和概率&lt;/b&gt;
+      &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:80%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span&gt;20%&lt;/span&gt;
+    &lt;/span&gt;&lt;/summary&gt;
+    &lt;dl&gt;
+      
+        &lt;dt&gt;排列&lt;/dt&gt;
+      
+        &lt;dd&gt;5–8 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;组合&lt;/dt&gt;
+      
+        &lt;dd&gt;5–8 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;概率&lt;/dt&gt;
+      
+        &lt;dd&gt;5–7 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;计数&lt;/dt&gt;
+      
+        &lt;dd&gt;3–5 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;集合和韦恩图&lt;/dt&gt;
+      
+        &lt;dd&gt;3–6 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;数据的描述&lt;/dt&gt;
+      
+        &lt;dd&gt;3–5 年级&lt;/dd&gt;
+      
+    &lt;/dl&gt;
+  &lt;/details&gt;
+
+  
+  &lt;details &gt;
+    &lt;summary&gt;&lt;span class=&#34;bar&#34;&gt;&lt;b&gt;代数二&lt;/b&gt;
+      &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:60%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span&gt;15%&lt;/span&gt;
+    &lt;/span&gt;&lt;/summary&gt;
+    &lt;dl&gt;
+      
+        &lt;dt&gt;等差数列&lt;/dt&gt;
+      
+        &lt;dd&gt;3–5 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;等比和递推数列&lt;/dt&gt;
+      
+        &lt;dd&gt;4–6 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;解方程&lt;/dt&gt;
+      
+        &lt;dd&gt;3–5 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;列方程&lt;/dt&gt;
+      
+        &lt;dd&gt;4–6 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;不定方程&lt;/dt&gt;
+      
+        &lt;dd&gt;5–6 年级&lt;/dd&gt;
+      
+    &lt;/dl&gt;
+  &lt;/details&gt;
+
+  
+  &lt;details &gt;
+    &lt;summary&gt;&lt;span class=&#34;bar&#34;&gt;&lt;b&gt;几何&lt;/b&gt;
+      &lt;span class=&#34;track&#34;&gt;&lt;span style=&#34;width:100%&#34;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span&gt;25%&lt;/span&gt;
+    &lt;/span&gt;&lt;/summary&gt;
+    &lt;dl&gt;
+      
+        &lt;dt&gt;角和线&lt;/dt&gt;
+      
+        &lt;dd&gt;3–4 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;三角形（一）&lt;/dt&gt;
+      
+        &lt;dd&gt;4–6 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;三角形（二）&lt;/dt&gt;
+      
+        &lt;dd&gt;5–8 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;四边形和多边形&lt;/dt&gt;
+      
+        &lt;dd&gt;3–6 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;圆&lt;/dt&gt;
+      
+        &lt;dd&gt;5–6 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;直线和圆的方程&lt;/dt&gt;
+      
+        &lt;dd&gt;5–7 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;解析几何&lt;/dt&gt;
+      
+        &lt;dd&gt;6–7 年级&lt;/dd&gt;
+      
+        &lt;dt&gt;立体几何&lt;/dt&gt;
+      
+        &lt;dd&gt;4–6 年级&lt;/dd&gt;
+      
+    &lt;/dl&gt;
+  &lt;/details&gt;
+
+
+  &lt;figcaption&gt;
+    
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2025/AMC8%e7%9f%a5%e8%af%86%e7%82%b9%e5%92%8c%e5%ad%a6%e6%a0%a1%e7%9f%a5%e8%af%86%e7%82%b9%e6%af%94%e8%be%83.png&#34;&gt;查看原图&lt;/a&gt;
+    
+  &lt;/figcaption&gt;
+&lt;/figure&gt;
+
 &lt;h3 id=&#34;amc8-出题范围&#34;&gt;AMC8 出题范围&lt;/h3&gt;
 &lt;p&gt;考察内容：从历年 AMC8 竞赛题目分析得出，题目主要分为三个方向：&lt;strong&gt;小学数学、初中数学和小学奥数&lt;/strong&gt;。其中有部分图表问题夹在小学数学、小奥和初中数学之间，划定范围模棱两可，但基于专业学科老师分析，基本上可以认为上述三类题目范畴各占三分之一。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;小学阶段考察范畴&lt;/strong&gt;&lt;/p&gt;

@@ -166,8 +166,15 @@
 &lt;h3 id=&#34;沃尔克的星期六&#34;&gt;沃尔克的星期六&lt;/h3&gt;
 &lt;p&gt;1979 年 10 月 6 日，星期六。上任才两个月的美联储主席&lt;strong&gt;保罗·沃尔克&lt;/strong&gt;把记者们召来，宣布要&lt;a href=&#34;https://www.federalreservehistory.org/essays/anti-inflation-measures&#34;&gt;换个办法管钱&lt;/a&gt;。美联储将着重控制银行体系的准备金数量，容许银行间隔夜拆借的利率，也就是联邦基金利率，上下大幅波动。&lt;/p&gt;
 &lt;p&gt;波动有多大？1981 年 6 月，联邦基金有效利率一个月的平均值就高达 19.1%。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-rates.svg&#34; alt=&#34;1965 至 2025 年美国联邦基金有效利率、消费价格同比涨幅和失业率。1981 年 6 月利率月均达 19.1%，1982 年末失业率达 10.8%。&#34; width=&#34;600&#34; height=&#34;626&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
+&lt;div class=&#34;plates&#34;&gt;
+  &lt;figure&gt;
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/fed-rates.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-rates.svg&#34; alt=&#34;1965 至 2025 年美国联邦基金有效利率、消费价格同比涨幅和失业率。1981 年 6 月利率月均达 19.1%，1982 年末失业率达 10.8%。&#34; width=&#34;600&#34; height=&#34;626&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
+      &lt;figcaption&gt;&lt;code&gt;1965–2025&lt;/code&gt; 年 · 利率、通胀与失业率&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  
+&lt;/div&gt;
+
 &lt;p&gt;图中三条曲线共用时间轴，各自的纵轴刻度不同。灰带为美国经济衰退期。数据取自圣路易斯联储的 &lt;a href=&#34;https://fred.stlouisfed.org/series/FEDFUNDS&#34;&gt;有效利率&lt;/a&gt;、&lt;a href=&#34;https://fred.stlouisfed.org/series/CPIAUCNS&#34;&gt;消费价格指数&lt;/a&gt;、&lt;a href=&#34;https://fred.stlouisfed.org/series/UNRATE&#34;&gt;失业率&lt;/a&gt;和&lt;a href=&#34;https://fred.stlouisfed.org/series/USREC&#34;&gt;衰退期&lt;/a&gt;序列。消费价格按未季调指数计算同比，&lt;a href=&#34;https://fraser.stlouisfed.org/files/docs/publications/treaspr/2025/2025-11-26_sb0324.pdf&#34;&gt;2025 年 10 月的消费价格指数缺数&lt;/a&gt;，留空。&lt;/p&gt;
 &lt;p&gt;把图上时间挨得很近的几个数字放在一起看，颇有些触目惊心。1980 年 3 月，消费价格比上年同期涨了 14.8%。到 1982 年年底，通胀倒是压下去了，失业率也爬到了 10.8%。&lt;a href=&#34;https://www.federalreservehistory.org/essays/recession-of-1981-82&#34;&gt;建筑业和汽车业&lt;/a&gt;尤其倒霉。想想也是，买房、买车，恰好是普通人最需要借钱的两桩大宗消费。&lt;/p&gt;
 &lt;p&gt;我们事后看图，手指头从曲线的山尖划到山脚，一秒钟都用不了。对一个刚刚失业、每个月还得还房贷的人来说，这一段下坡路可真够长的。&lt;/p&gt;
@@ -183,8 +190,15 @@
 &lt;p&gt;到 2008 年 12 月，联邦基金利率目标区间已降到 0～0.25%。短期利率几乎降无可降，长期利率还有文章可做。美联储动用了辅助加热器，陆续大笔买进机构抵押贷款支持证券、机构债和长期国债。债券买的人多了，价格上去，收益率就下来，长期融资的成本也有望跟着降低。这就是大名鼎鼎的&lt;strong&gt;量化宽松&lt;/strong&gt;（QE）。&lt;/p&gt;
 &lt;p&gt;单看第一轮&lt;a href=&#34;https://www.federalreserve.gov/monetarypolicy/bst_openmarketops.htm&#34;&gt;购债的实数&lt;/a&gt;，美联储就买了 1.25 万亿美元的机构抵押贷款支持证券、1750 亿美元的机构债和 3000 亿美元的长期国债。账是怎么结的呢？&lt;/p&gt;
 &lt;p&gt;假设美联储从一家银行买走一亿美元国债，结账时给这家银行在美联储的准备金账户上记入一亿美元。银行少了一笔国债，多了一笔准备金。但普通老百姓翻翻自己的存折，一分钱也没多。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-assets.svg&#34; alt=&#34;2006 至 2025 年联邦基金有效利率和美联储总资产。金融危机和疫情初期，短期利率均降至接近零，总资产大幅增加。&#34; width=&#34;600&#34; height=&#34;435&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/p&gt;
+&lt;div class=&#34;plates&#34;&gt;
+  &lt;figure&gt;
+      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/fed-assets.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-assets.svg&#34; alt=&#34;2006 至 2025 年联邦基金有效利率和美联储总资产。金融危机和疫情初期，短期利率均降至接近零，总资产大幅增加。&#34; width=&#34;600&#34; height=&#34;435&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
+      &lt;figcaption&gt;&lt;code&gt;2006–2025&lt;/code&gt; 年 · 利率与美联储总资产&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  
+&lt;/div&gt;
+
 &lt;p&gt;上图取&lt;a href=&#34;https://fred.stlouisfed.org/series/FEDFUNDS&#34;&gt;有效利率&lt;/a&gt;月均值，下图取每月最后一个星期三的&lt;a href=&#34;https://fred.stlouisfed.org/series/WALCL&#34;&gt;美联储总资产&lt;/a&gt;。总资产也包括应急贷款等，不能全算在&lt;a href=&#34;https://www.federalreserve.gov/monetarypolicy/bst_openmarketops.htm&#34;&gt;量化宽松&lt;/a&gt;头上。&lt;/p&gt;
 &lt;p&gt;再看看图上 2013 年那一段。&lt;a href=&#34;https://www.imf.org/en/Blogs/Articles/2014/12/09/emerging-markets-volatility-lessons-from-the-taper-tantrum&#34;&gt;那年 5 月&lt;/a&gt;，伯南克透露日后可能少买些债券，市场就闹了一场“缩减恐慌”。奇怪的是，既然说要“缩减”，怎么美联储的总资产还在一路往上涨呢？&lt;/p&gt;
 &lt;p&gt;翻翻美联储&lt;a href=&#34;https://www.federalreserve.gov/newsevents/pressreleases/monetary20131218a.htm&#34;&gt;当年 12 月的公告&lt;/a&gt;，这笔账就清楚了。从次年 1 月起，每月到期收回的本金，照旧拿去买债。在这之外，原先每月还要花 850 亿美元买债，往后改花 750 亿美元。&lt;strong&gt;跟原来的买法比，每月少买了 100 亿美元。跟上个月底比，手里的债券还要多出 750 亿美元。&lt;/strong&gt;&lt;/p&gt;
