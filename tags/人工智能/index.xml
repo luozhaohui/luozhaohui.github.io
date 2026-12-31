@@ -490,11 +490,6 @@
   &lt;/div&gt;
 
 
-  &lt;figcaption&gt;
-    
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/03_decision_bottleneck.png&#34;&gt;查看原图&lt;/a&gt;
-    
-  &lt;/figcaption&gt;
 &lt;/figure&gt;
 
 &lt;p&gt;&lt;em&gt;图中数值用于演示瓶颈效应。假设任务规模相近，各环节的处理能力以每周能完成多少项来衡量。&lt;/em&gt;&lt;/p&gt;
@@ -590,11 +585,6 @@
   &lt;div class=&#34;return&#34;&gt;用反馈修正下一轮需求和决策&lt;/div&gt;
 &lt;/div&gt;
 
-  &lt;figcaption&gt;
-    
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/04_traditional_workflow.png&#34;&gt;传统流程原图&lt;/a&gt; · &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/05_ai_native_workflow.png&#34;&gt;AI 原生流程原图&lt;/a&gt;
-    
-  &lt;/figcaption&gt;
 &lt;/figure&gt;
 
 &lt;p&gt;原来靠人工交接的工作，可以通过共同维护的规格说明、自动化测试和上线反馈衔接起来。比如先做出能交给用户试用的最小原型，观察他们怎么用，再决定下一轮改什么。&lt;code&gt;AI&lt;/code&gt; 可以缩短做出原型的时间，试用和判断仍需要时间。&lt;/p&gt;
