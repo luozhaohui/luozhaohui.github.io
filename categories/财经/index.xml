@@ -609,8 +609,8 @@
 &lt;p&gt;波动有多大？1981 年 6 月，联邦基金有效利率一个月的平均值就高达 19.1%。&lt;/p&gt;
 &lt;div class=&#34;plates&#34;&gt;
   &lt;figure&gt;
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/fed-rates.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-rates.svg&#34; alt=&#34;1965 至 2025 年美国联邦基金有效利率、消费价格同比涨幅和失业率。1981 年 6 月利率月均达 19.1%，1982 年末失业率达 10.8%。&#34; width=&#34;600&#34; height=&#34;626&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
+      &lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-rates.svg&#34; alt=&#34;1965 至 2025 年美国联邦基金有效利率、消费价格同比涨幅和失业率。1981 年 6 月利率月均达 19.1%，1982 年末失业率达 10.8%。&#34; width=&#34;600&#34; height=&#34;626&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
       &lt;figcaption&gt;&lt;code&gt;1965–2025&lt;/code&gt; 年 · 利率、通胀与失业率&lt;/figcaption&gt;
     &lt;/figure&gt;
   
@@ -633,8 +633,8 @@
 &lt;p&gt;假设美联储从一家银行买走一亿美元国债，结账时给这家银行在美联储的准备金账户上记入一亿美元。银行少了一笔国债，多了一笔准备金。但普通老百姓翻翻自己的存折，一分钱也没多。&lt;/p&gt;
 &lt;div class=&#34;plates&#34;&gt;
   &lt;figure&gt;
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/fed-assets.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-assets.svg&#34; alt=&#34;2006 至 2025 年联邦基金有效利率和美联储总资产。金融危机和疫情初期，短期利率均降至接近零，总资产大幅增加。&#34; width=&#34;600&#34; height=&#34;435&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
+      &lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/fed-assets.svg&#34; alt=&#34;2006 至 2025 年联邦基金有效利率和美联储总资产。金融危机和疫情初期，短期利率均降至接近零，总资产大幅增加。&#34; width=&#34;600&#34; height=&#34;435&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
       &lt;figcaption&gt;&lt;code&gt;2006–2025&lt;/code&gt; 年 · 利率与美联储总资产&lt;/figcaption&gt;
     &lt;/figure&gt;
   
@@ -865,9 +865,9 @@
 地方政府卖地 → 开发商借债买地建房 → 居民借债买房 → 地方政府用借债以及卖地钱搞基建、招商引资 → 产业出口挣外汇 → 央行根据外汇储备以汇率1:8的比例印钞 → 银行放债给各方&lt;/p&gt;
 &lt;div class=&#34;plates&#34;&gt;
   &lt;figure&gt;
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2023/land_finance.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2023/land_finance.svg&#34; alt=&#34;土地财政经济模式，外汇结余与银行信贷，居民消费、投资和政府之间的资金流向&#34; width=&#34;684&#34; height=&#34;646&#34;
-  loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
-      &lt;figcaption&gt;土地财政经济模式 · &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2023/land_finance.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
+      &lt;img src=&#34;https://luozhaohui.github.io/image/posts/2023/land_finance.svg&#34; alt=&#34;土地财政经济模式，外汇结余与银行信贷，居民消费、投资和政府之间的资金流向&#34; width=&#34;684&#34; height=&#34;646&#34;
+  loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+      &lt;figcaption&gt;土地财政经济模式&lt;/figcaption&gt;
     &lt;/figure&gt;
   
 &lt;/div&gt;

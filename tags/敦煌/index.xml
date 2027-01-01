@@ -51,8 +51,8 @@
 &lt;p&gt;这里有一个&lt;code&gt;3D&lt;/code&gt;全景漫游&lt;code&gt;254&lt;/code&gt;窟的小程序，可以扫码先浏览一下，了解概括。&lt;/p&gt;
 &lt;div class=&#34;plates&#34;&gt;
   &lt;figure&gt;
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/254%E7%AA%9F%E5%85%A8%E6%99%AF%E6%BC%AB%E6%B8%B8.jpg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/254%e7%aa%9f%e5%85%a8%e6%99%af%e6%bc%ab%e6%b8%b8.jpg&#34; alt=&#34;254窟全景漫游小程序&#34; width=&#34;278&#34; height=&#34;278&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
+      &lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/254%e7%aa%9f%e5%85%a8%e6%99%af%e6%bc%ab%e6%b8%b8.jpg&#34; alt=&#34;254窟全景漫游小程序&#34; width=&#34;278&#34; height=&#34;278&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
       &lt;figcaption&gt;第 &lt;code&gt;254&lt;/code&gt; 窟全景漫游小程序&lt;/figcaption&gt;
     &lt;/figure&gt;
   
@@ -61,8 +61,8 @@
 &lt;h3 id=&#34;萨埵太子舍身饲虎&#34;&gt;萨埵太子舍身饲虎&lt;/h3&gt;
 &lt;div class=&#34;plates&#34;&gt;
   &lt;figure&gt;
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/%E8%88%8D%E8%BA%AB%E9%A5%B2%E8%99%8E.jpg&#34;&gt;&lt;picture&gt;&lt;source type=&#34;image/webp&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/%E8%88%8D%E8%BA%AB%E9%A5%B2%E8%99%8E_hu_5242e6a02d1abafd.webp 480w, https://luozhaohui.github.io/photo-previews/%E8%88%8D%E8%BA%AB%E9%A5%B2%E8%99%8E.02c74739f324.webp 640w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 640px), 640px&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/%e8%88%8d%e8%ba%ab%e9%a5%b2%e8%99%8e.jpg&#34; alt=&#34;萨埵太子舍身饲虎&#34; width=&#34;640&#34; height=&#34;480&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/picture&gt;&lt;/a&gt;
+      &lt;picture&gt;&lt;source type=&#34;image/webp&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/%E8%88%8D%E8%BA%AB%E9%A5%B2%E8%99%8E_hu_5242e6a02d1abafd.webp 480w, https://luozhaohui.github.io/photo-previews/%E8%88%8D%E8%BA%AB%E9%A5%B2%E8%99%8E.02c74739f324.webp 640w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 640px), 640px&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/%e8%88%8d%e8%ba%ab%e9%a5%b2%e8%99%8e.jpg&#34; alt=&#34;萨埵太子舍身饲虎&#34; width=&#34;640&#34; height=&#34;480&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/picture&gt;
       &lt;figcaption&gt;《萨埵太子舍身饲虎》壁画&lt;/figcaption&gt;
     &lt;/figure&gt;
   
@@ -86,6 +86,7 @@
 &lt;/div&gt;
 
   &lt;div class=&#34;art-scene&#34;&gt;
+    
     
     
       
@@ -175,10 +176,11 @@
   &lt;div class=&#34;art-scene&#34;&gt;
     
     
+    
       
       
-        &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/%E5%89%B2%E8%82%89%E8%B4%B8%E9%B8%BD.jpg&#34;&gt;&lt;picture&gt;&lt;source type=&#34;image/webp&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/%E5%89%B2%E8%82%89%E8%B4%B8%E9%B8%BD_hu_317af1ea470359bc.webp 480w, https://luozhaohui.github.io/photo-previews/%E5%89%B2%E8%82%89%E8%B4%B8%E9%B8%BD.a66b1e554a56.webp 640w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 640px), 640px&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/%e5%89%b2%e8%82%89%e8%b4%b8%e9%b8%bd.jpg&#34; alt=&#34;尸毗王割肉贸鸽&#34; width=&#34;640&#34; height=&#34;582&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/picture&gt;&lt;/a&gt;
+        &lt;picture&gt;&lt;source type=&#34;image/webp&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/%E5%89%B2%E8%82%89%E8%B4%B8%E9%B8%BD_hu_317af1ea470359bc.webp 480w, https://luozhaohui.github.io/photo-previews/%E5%89%B2%E8%82%89%E8%B4%B8%E9%B8%BD.a66b1e554a56.webp 640w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 640px), 640px&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/%e5%89%b2%e8%82%89%e8%b4%b8%e9%b8%bd.jpg&#34; alt=&#34;尸毗王割肉贸鸽&#34; width=&#34;640&#34; height=&#34;582&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/picture&gt;
         &lt;svg viewBox=&#34;0 0 640 582&#34; width=&#34;0&#34; height=&#34;0&#34; fill=&#34;none&#34; aria-hidden=&#34;true&#34;
      stroke=&#34;#fffdf2&#34; stroke-width=&#34;3.4&#34; stroke-linejoin=&#34;round&#34; stroke-linecap=&#34;round&#34;&gt;
   &lt;g class=&#34;v1&#34;&gt;
@@ -197,7 +199,7 @@
   &lt;/div&gt;
   &lt;figcaption&gt;
     &lt;span class=&#34;v0&#34; hidden&gt;《尸毗王割肉贸鸽》&lt;/span&gt;&lt;span class=&#34;v1&#34; hidden&gt;循尸毗王的目光，看秤盘上的自己。&lt;/span&gt;&lt;span class=&#34;v2&#34; hidden&gt;正三角稳住坐姿，倒三角引出动势。&lt;/span&gt;
-    &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/%e5%89%b2%e8%82%89%e8%b4%b8%e9%b8%bd.jpg&#34;&gt;查看原图&lt;/a&gt;
+    
   &lt;/figcaption&gt;
 &lt;/figure&gt;
 
@@ -230,10 +232,11 @@
   &lt;div class=&#34;art-scene&#34;&gt;
     
     
+    
       
       
-        &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/%E9%99%8D%E9%AD%94%E6%88%90%E9%81%93.jpg&#34;&gt;&lt;picture&gt;&lt;source type=&#34;image/webp&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/%E9%99%8D%E9%AD%94%E6%88%90%E9%81%93_hu_ff5f2c685ecdc4bc.webp 480w, https://luozhaohui.github.io/photo-previews/%E9%99%8D%E9%AD%94%E6%88%90%E9%81%93.92af02aa5cdb.webp 640w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 640px), 640px&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/%e9%99%8d%e9%ad%94%e6%88%90%e9%81%93.jpg&#34; alt=&#34;释迦降魔成道&#34; width=&#34;640&#34; height=&#34;480&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/picture&gt;&lt;/a&gt;
+        &lt;picture&gt;&lt;source type=&#34;image/webp&#34; srcset=&#34;https://luozhaohui.github.io/image/posts/2026/%E9%99%8D%E9%AD%94%E6%88%90%E9%81%93_hu_ff5f2c685ecdc4bc.webp 480w, https://luozhaohui.github.io/photo-previews/%E9%99%8D%E9%AD%94%E6%88%90%E9%81%93.92af02aa5cdb.webp 640w&#34; sizes=&#34;(max-width: 1080px) min(90vw, 640px), 640px&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/%e9%99%8d%e9%ad%94%e6%88%90%e9%81%93.jpg&#34; alt=&#34;释迦降魔成道&#34; width=&#34;640&#34; height=&#34;480&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/picture&gt;
         &lt;svg viewBox=&#34;0 0 640 480&#34; width=&#34;0&#34; height=&#34;0&#34; fill=&#34;none&#34; aria-hidden=&#34;true&#34;
      stroke=&#34;#fffdf2&#34; stroke-width=&#34;3.4&#34; stroke-linejoin=&#34;round&#34; stroke-linecap=&#34;round&#34;&gt;
   &lt;g class=&#34;v1 v3&#34; stroke=&#34;#ffcf78&#34; stroke-width=&#34;4&#34;&gt;
@@ -253,7 +256,7 @@
   &lt;/div&gt;
   &lt;figcaption&gt;
     &lt;span class=&#34;v0&#34; hidden&gt;《释迦降魔成道》&lt;/span&gt;&lt;span class=&#34;v1&#34; hidden&gt;两侧兵器与魔众的目光指向中央。&lt;/span&gt;&lt;span class=&#34;v2&#34; hidden&gt;坐姿成三角，背光呈弧形。&lt;/span&gt;&lt;span class=&#34;v3&#34; hidden&gt;魔军从两侧逼近，释迦端坐不动。&lt;/span&gt;
-    &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/%e9%99%8d%e9%ad%94%e6%88%90%e9%81%93.jpg&#34;&gt;查看原图&lt;/a&gt;
+    
   &lt;/figcaption&gt;
 &lt;/figure&gt;
 
@@ -283,6 +286,7 @@
 &lt;/div&gt;
 
   &lt;div class=&#34;art-scene&#34;&gt;
+    
     
     
       

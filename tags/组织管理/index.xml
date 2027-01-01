@@ -159,9 +159,9 @@
 &lt;p&gt;&lt;code&gt;OpenAI&lt;/code&gt; 把这种工作称为 &lt;strong&gt;&lt;code&gt;Harness Engineering&lt;/code&gt;&lt;/strong&gt;。工程师给 &lt;code&gt;Agent&lt;/code&gt; 配好可运行的环境，把技术约束写成可执行的规则，让每次改动都可以通过测试、日志等手段核验。&lt;/p&gt;
 &lt;div class=&#34;plates&#34;&gt;
   &lt;figure&gt;
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.svg&#34; alt=&#34;基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式&#34; width=&#34;684&#34; height=&#34;556&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
-      &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
+      &lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/01_harness_engineering.svg&#34; alt=&#34;基于 OpenAI 公开实践归纳的 Harness Engineering 工程组织模式&#34; width=&#34;684&#34; height=&#34;556&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+      &lt;figcaption&gt;基于 OpenAI 公开实践的 Harness Engineering 模式&lt;/figcaption&gt;
     &lt;/figure&gt;
   
 &lt;/div&gt;
@@ -245,9 +245,9 @@
 &lt;p&gt;传统软件公司的组织结构，本质上是为了组织大量专业人员共同完成复杂任务。&lt;/p&gt;
 &lt;div class=&#34;plates&#34;&gt;
   &lt;figure&gt;
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.svg&#34; alt=&#34;传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织&#34; width=&#34;684&#34; height=&#34;568&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
-      &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
+      &lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/02_organization_structure.svg&#34; alt=&#34;传统软件公司的金字塔型组织与 AI 原生软件公司的网络型组织&#34; width=&#34;684&#34; height=&#34;568&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+      &lt;figcaption&gt;传统软件公司与 AI 原生公司的组织结构&lt;/figcaption&gt;
     &lt;/figure&gt;
   
 &lt;/div&gt;
@@ -736,9 +736,9 @@
 &lt;h2 id=&#34;七每个产品团队都要具备的四种能力&#34;&gt;七、每个产品团队都要具备的四种能力&lt;/h2&gt;
 &lt;div class=&#34;plates&#34;&gt;
   &lt;figure&gt;
-      &lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.svg&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.svg&#34; alt=&#34;产品团队的四种能力：需求发现、决策、执行与反馈&#34; width=&#34;684&#34; height=&#34;640&#34;
-  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;
-      &lt;figcaption&gt;&lt;a href=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.svg&#34;&gt;放大查看&lt;/a&gt;&lt;/figcaption&gt;
+      &lt;img src=&#34;https://luozhaohui.github.io/image/posts/2026/ai-software-organization/06_four_layer_framework.svg&#34; alt=&#34;产品团队的四种能力：需求发现、决策、执行与反馈&#34; width=&#34;684&#34; height=&#34;640&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;
+      &lt;figcaption&gt;产品团队的四种能力&lt;/figcaption&gt;
     &lt;/figure&gt;
   
 &lt;/div&gt;
