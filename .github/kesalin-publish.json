@@ -563,7 +563,7 @@
     "robots.txt",
     "sass/jane.min.f7f37b21f9f0968b98136b3ed0fb8a01af58cc333ee11ca4c7298e425b547817.css",
     "search/posts.80cf0cab6eabb0f695cdd4d79a4a0614d43340ebf09ae3676e2d4cb530dfe9f0.json",
-    "search/text.7124738b4a02b05ca9b22ee4f8de30d22fe151a841b8bcf092207de6c6c9bcb2.json",
+    "search/text.b93f25a3876b31e92866d8288641337c1c74dc6329212c1400b319a8513ef631.json",
     "sitemap.xml",
     "sitemap.xsl",
     "study.8408778b9a8466f57a25d6a14d87f220b741ea7527d19ad73a17991877500864.svg",
@@ -821,8 +821,8 @@
     "reading/2025-12-30-reading.78879019f5743d4332a7bc499320efc24cc165087b660c7b88298fff86db272d.html",
     "reading/2027-01-02-reading.8c0778ddb3fbda3b0e060a92c5f55fe6ce738709fba65edd70778c8b76cea3aa.html",
     "sass/jane.min.f7f37b21f9f0968b98136b3ed0fb8a01af58cc333ee11ca4c7298e425b547817.css",
-    "search/posts.f8a47791d0e9e5d1a453904c287738ccf9e139e0779f0e1aca725f177eee6ec6.json",
-    "search/text.a7f59d9d4280cee1e8027cf51a0f8626e719f8157865c3ed032580bcbd830963.json"
+    "search/posts.80cf0cab6eabb0f695cdd4d79a4a0614d43340ebf09ae3676e2d4cb530dfe9f0.json",
+    "search/text.7124738b4a02b05ca9b22ee4f8de30d22fe151a841b8bcf092207de6c6c9bcb2.json"
   ],
   "retired": {
     "css/book-list.min.5078150665f7cc3369b6a168d2e0e6631f147cd6f5bebdc92e1817b06561a36c.css": "2027-01-01",
@@ -857,6 +857,7 @@
     "search/text.1086a9ec5e6c5f075d0327612d8e7e221dc2bf6cdd58b6ee646866bdbdf50191.json": "2026-12-30",
     "search/text.1b36493665d363fcbd87264b2a6146c68dadd52ac7ace680eda24f4613a9a8ba.json": "2026-12-31",
     "search/text.30d3eb7ff553915f3a4a6680566df296d173e5be6f9fa092e45f1b8db6d5ceb8.json": "2027-01-01",
+    "search/text.7124738b4a02b05ca9b22ee4f8de30d22fe151a841b8bcf092207de6c6c9bcb2.json": "2027-01-02",
     "search/text.a7f59d9d4280cee1e8027cf51a0f8626e719f8157865c3ed032580bcbd830963.json": "2027-01-02",
     "search/text.c15a9caf746f26a24c6855e4e89959d2a2417fd29113b18212412ffe593790c7.json": "2026-12-31",
     "search/text.e1e927a3050b3864816c23c48520f5dfcec7dc37f75914c33f4636cece622695.json": "2027-01-01",
