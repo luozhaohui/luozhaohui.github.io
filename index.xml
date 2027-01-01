@@ -776,6 +776,54 @@
     </item>
     
     <item>
+      <title>《星舰学院》——创造的快乐，岂能独享？</title>
+      <link>https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/</link>
+      <pubDate>Sat, 02 Jan 2027 13:19:00 +0800</pubDate>
+      
+      <guid>https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/</guid>
+      
+        <description>&lt;h2 id=&#34;一缘起&#34;&gt;一、缘起&lt;/h2&gt;
+&lt;p&gt;儿子是个星舰迷。我一直琢磨着如何教他学点编程。要他坐下来听老爸讲如何编写程序，估计没多大兴趣，倘若让他编写程序去指挥一艘星舰，想必就大不一样了。&lt;/p&gt;
+&lt;p&gt;恰逢圣诞节叠加新年，&lt;code&gt;ChatGPT&lt;/code&gt; 送了份大礼，每天重置一次使用额度。平日里嫌额度不够用，如今一天的额度没用完，倒觉得自己吃了亏。于是乎，好端端的假日，硬是被这份厚礼逼得加班加点，借助 &lt;code&gt;AI&lt;/code&gt; 给儿子量身定做了一款学习编程的游戏，取名为《星舰学院》。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/routes.webp&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/routes.webp&#34; alt=&#34;星舰学院的两条航线。故事航线每关任选一档通过，三星航线每关集齐三颗星才能前进。&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;二设计上的几点考虑&#34;&gt;二、设计上的几点考虑&lt;/h2&gt;
+&lt;p&gt;如何让一个既不懂编程也不太懂英文的小朋友，在几分钟之内就能写出自己的第一个程序？&lt;/p&gt;
+&lt;p&gt;譬如，打开浏览器进入第一关，点三下「前进」，再点一下「运行」，星舰恰好飞抵三格以外的目的地。少点一下，星舰便停在离目的地还有一格的地方。即便出错，原因也一目了然。&lt;/p&gt;
+&lt;p&gt;其实，一条「前进三格」的指令就可以办到的事，何必要用三条指令呢？前进三格，点三下鼠标并不麻烦。倘若要前进三十格呢？我以为，所谓循序渐进，除了由易到难，还有一点往往容易忽略。体会到原有方法的局限，才有寻求更好方法的动力。&lt;/p&gt;
+&lt;p&gt;为鼓励一题多解，换一种方法再次通关，还可获得额外的奖励。航线复杂了，程序出了差错，可以借助单步执行和回退来查找原因。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/debug.webp&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/debug.webp&#34; alt=&#34;第三关的单步调试。星舰向右飞三格后左转，船头朝上，高亮的下一条指令是前进两格。可以回退再试。&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;为防止小朋友沉迷于游戏，每天限玩一小时，到点自动停航。回想起自己假日里加班加点的情形，似乎更有必要给他老爸也加上这一限制。&lt;/p&gt;
+&lt;h2 id=&#34;三在星际探索中学习编程&#34;&gt;三、在星际探索中学习编程&lt;/h2&gt;
+&lt;p&gt;《星舰学院》共六季，&lt;code&gt;60&lt;/code&gt; 关，每关又分基础、进阶和高手三档。每过一档得一颗星，凭所积累的星星晋升职称，从星舰学员一直到舰队指挥官。走故事航线，每关得一颗星就可以继续往下玩。走三星航线则得集齐三颗星才放行。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/stars.webp&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/stars.webp&#34; alt=&#34;故事航线的选关和成就示例。五关共得九颗星，再得六颗星即可晋升。换一种方法过关还能收听平行时空的回声。&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;起先用图形指令编程，随时可以查看相应的 &lt;code&gt;Python&lt;/code&gt; 代码，循序渐进地学习循环、条件判断、函数等，逐渐过渡到自己动手写代码。顺带着还做了个单词本，给指令中的英文单词注上音标、中文释义，点一下还可以听发音。&lt;/p&gt;
+&lt;p&gt;追寻失联的科研船，途中还可以收到船员的私信，查阅黑匣子里的记录。除了这些主线和支线任务，船坞里还藏了些益智小游戏。&lt;/p&gt;
+&lt;p&gt;设计关卡颇有些乐趣，岂能由我一人独享？为此，特意留了个「自由探索」的空间。玩腻了游戏内置的题目，儿子也可以自己绘制星图，设计关卡来考考我。譬如，同是一枚信标，解题时琢磨的是如何才不至于漏掉它，出题时琢磨的却是把它放在哪里，老爸最容易漏掉。&lt;/p&gt;
+&lt;h2 id=&#34;四反馈的重要性&#34;&gt;四、反馈的重要性&lt;/h2&gt;
+&lt;p&gt;做软件，用户的反馈最为重要。这次倒是得天独厚，儿子是《星舰学院》的第一位客户，就坐在我身边。&lt;/p&gt;
+&lt;p&gt;对自己设计的软件过于熟悉，反倒很难体会初次使用时的困惑。譬如，我一眼就能找到某个按钮，理由很简单，按钮是我放上去的。倘若儿子找不到，我伸手一指，他的问题解决了，&lt;strong&gt;我却失去了一次发现问题的机会。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;至于这个按钮放在哪里比较合适，与其问他，倒不如留意一下他最初到哪里去找。用户在使用软件过程中的一举一动，本身就是很有价值的反馈。&lt;/p&gt;
+&lt;p&gt;对于初学编程的小朋友，反馈贵在及时。儿子观察星舰的航迹，随即可以验证自己的设想。我在一旁观察儿子如何操作，也可以验证自己设计游戏时的种种设想。颇有意思的是，父子俩都在调试各自的程序。&lt;/p&gt;
+&lt;h2 id=&#34;五玩中学&#34;&gt;五、玩中学&lt;/h2&gt;
+&lt;p&gt;出乎我意料的是，儿子仅仅玩了两次，就弄明白了循环的概念。&lt;/p&gt;
+&lt;p&gt;以第四关为例，航线上有三枚信标，每飞两格需扫描一次。「前进，前进，扫描」这三条指令，重复执行三次即可。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/cycle.webp&#34;&gt;&lt;img src=&#34;https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/cycle.webp&#34; alt=&#34;第四关的三个信标相距两格。图形指令和 Python 代码相互对照，每一轮都前进两次、扫描一次，共重复三轮。&#34;
+  loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;上图右边的程序，倘若将最后一行的 &lt;code&gt;scan()&lt;/code&gt; 往左挪一挪，与第一行的 &lt;code&gt;for&lt;/code&gt; 对齐，结果会如何？&lt;/p&gt;
+&lt;p&gt;星舰照样飞到了目的地。所不同的是，原先每飞两格就扫描一次，如今飞完了六格才扫描了一次，前两枚信标都给漏掉了。究竟是哪几件事合在一起重复做？这点弄明白了，至于用 &lt;code&gt;Python&lt;/code&gt; 还是别的什么语言来表达，倒是次要的了。&lt;/p&gt;
+&lt;p&gt;其实，早在接触编程之前，小朋友对重复做一件事已有相当丰富的体验。倒是我们习惯于从抽象的概念讲起，往往忽略了当初自己是如何从具体的经验中抽象出这些概念来的。&lt;/p&gt;
+&lt;p&gt;有些体验也可以借助游戏来获得。为了弄明白什么是循环，大可不必真的去弄一艘星舰来。有了合适的学习工具和方法，往往能事半功倍。&lt;/p&gt;
+&lt;p&gt;以往专为一个小朋友编写一套教学软件，未免太过奢侈。如今借助 &lt;code&gt;AI&lt;/code&gt;，连我这仅有一位客户的需求也做得下去了。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;利用 &lt;code&gt;AI&lt;/code&gt; 制作游戏、动画，设计模拟实验，帮助人们理解抽象的概念，我以为大有可为。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;看来，为每个人量身定做学习材料的时代已经到了。于我而言，与其花钱办各种会员、买一堆资料，再从中挑选合用的，倒不如给 &lt;code&gt;AI&lt;/code&gt; 充点值，自己动手做些称心如意的东西，享受创造的快乐。&lt;/p&gt;
+&lt;p&gt;有兴趣的大朋友、小朋友不妨也来&lt;a href=&#34;https://luozhaohui.github.io/game/choose.html&#34;&gt;《星舰学院》&lt;/a&gt;玩玩。&lt;/p&gt;</description>
+      
+    </item>
+    
+    <item>
       <title>ASTC 如何省下 75% 的纹理内存？</title>
       <link>https://luozhaohui.github.io/post/2026/2026-12-21-astc-memory/</link>
       <pubDate>Mon, 21 Dec 2026 21:00:00 +0800</pubDate>
@@ -3789,27 +3837,6 @@
 &lt;li&gt;涉及&lt;code&gt;40%&lt;/code&gt;诗作的&lt;strong&gt;欢乐&lt;/strong&gt;与涉及&lt;code&gt;24%&lt;/code&gt;诗作的&lt;strong&gt;忧愁&lt;/strong&gt;相关字的对比，体现了陶渊明“洒落与忧勤”（戴建业语）或“诚之以求真”（刘奕语）的人生哲学——他既能承担人生的痛苦（不自欺、不逃避于生死、穷达、贫富、耕禄的内心交战），也能在德性自律中获得“孔颜乐处”的快乐，在委心委运中获得庄子式任真自得的逍遥，这正是其“&lt;strong&gt;既超旷又沉着&lt;/strong&gt;”的人生境界。快乐用字远比忧愁多，这是他能固穷并超越之的体现。&lt;/li&gt;
 &lt;li&gt;涉及&lt;code&gt;97%&lt;/code&gt;诗作，占总字数&lt;code&gt;7.6%&lt;/code&gt;的&lt;strong&gt;虚词&lt;/strong&gt;的大量使用，体现了陶渊明“&lt;strong&gt;通文于诗&lt;/strong&gt;”和“&lt;strong&gt;运思成诗&lt;/strong&gt;”的艺术特色，正如钱锺书所言，陶渊明“稍引厥绪，&lt;strong&gt;朴茂流转&lt;/strong&gt;，别开风格”，将虚词引入诗歌，形成质朴而灵动的风格，这也是陶诗&lt;strong&gt;即拙且放&lt;/strong&gt;特色的重要体现。&lt;/li&gt;
 &lt;/ul&gt;&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-char-freq-analysis/&#34;&gt;阅读原文&lt;/a&gt;&lt;/p&gt;</description>
-      
-    </item>
-    
-    <item>
-      <title>陶渊明诗集字频统计</title>
-      <link>https://luozhaohui.github.io/post/taoyuanming/2025-11-22-char-frequency/</link>
-      <pubDate>Sat, 22 Nov 2025 22:30:00 +0800</pubDate>
-      
-      <guid>https://luozhaohui.github.io/post/taoyuanming/2025-11-22-char-frequency/</guid>
-      
-        <description>&lt;h2 id=&#34;陶渊明诗集字频统计&#34;&gt;陶渊明诗集字频统计&lt;/h2&gt;
-&lt;h3 id=&#34;规则&#34;&gt;规则&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;诗的总数&lt;/strong&gt;: &lt;code&gt;157&lt;/code&gt; 首&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;不重复字数&lt;/strong&gt;: &lt;code&gt;1745&lt;/code&gt; 个&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;总字数&lt;/strong&gt;: &lt;code&gt;9344&lt;/code&gt; 个&lt;/li&gt;
-&lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;说明&lt;/strong&gt;：字词统计不包括诗题、诗序和散文，仅包括诗的正文部分。&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h3 id=&#34;诗集字频分析&#34;&gt;诗集字频分析&lt;/h3&gt;
-&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-char-freq-analysis/&#34;&gt;陶渊明诗集字频分析&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&#34;https://luozhaohui.github.io/post/taoyuanming/2025-11-22-char-frequency/&#34;&gt;阅读原文&lt;/a&gt;&lt;/p&gt;</description>
       
     </item>
     

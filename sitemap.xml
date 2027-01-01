@@ -65,6 +65,41 @@
   </url>
   
   <url>
+    <loc>https://luozhaohui.github.io/post/2027/2027-01-02-starship-academy/</loc>
+    <lastmod>2027-01-02T13:19:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/tags/python/</loc>
+    <lastmod>2027-01-02T13:19:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/categories/%E7%BC%96%E7%A8%8B/</loc>
+    <lastmod>2027-01-02T13:19:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/tags/%E6%95%99%E8%82%B2/</loc>
+    <lastmod>2027-01-02T13:19:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://luozhaohui.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</loc>
+    <lastmod>2027-01-02T13:19:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
     <loc>https://luozhaohui.github.io/post/2026/2026-12-21-astc-memory/</loc>
     <lastmod>2026-12-21T21:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -100,13 +135,6 @@
   </url>
   
   <url>
-    <loc>https://luozhaohui.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</loc>
-    <lastmod>2026-12-07T00:00:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
     <loc>https://luozhaohui.github.io/tags/%E7%BB%84%E7%BB%87%E7%AE%A1%E7%90%86/</loc>
     <lastmod>2026-12-07T00:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -122,13 +150,6 @@
   
   <url>
     <loc>https://luozhaohui.github.io/post/2026/2026-12-02-getting-along-with-ai/</loc>
-    <lastmod>2026-12-02T20:00:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  
-  <url>
-    <loc>https://luozhaohui.github.io/tags/%E6%95%99%E8%82%B2/</loc>
     <lastmod>2026-12-02T20:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
