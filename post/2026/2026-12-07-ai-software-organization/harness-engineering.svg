@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="556" viewBox="0 0 684 556" role="img" aria-labelledby="title">
+  <title id="title">Harness Engineering</title>
+  <style>
+    text { font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; text-anchor:middle; fill:#202d36 }
+    .title { font-size:24px; font-weight:700 }
+    .sub { font-size:14px; font-weight:400; fill:#566771 }
+    .head { font-size:18px }
+    .plain { fill:#f5f8fa; stroke:#adbec7 }
+    .agent { fill:#e3f4f0; stroke:#89bfb4 }
+    .tool { fill:white; stroke:#b4d9cf }
+    .wire { stroke:#405f70; stroke-width:1.8; fill:none; stroke-linejoin:round }
+    .accent { fill:#0c5753 }
+  </style>
+  <defs>
+    <marker id="ink" markerWidth="5" markerHeight="5" refX="4.7" refY="2.5" orient="auto">
+      <path fill="#405f70" d="M0 0 5 2.5 0 5Z"/>
+    </marker>
+    <marker id="teal" markerWidth="5" markerHeight="5" refX="4.7" refY="2.5" orient="auto">
+      <path fill="#106b65" d="M0 0 5 2.5 0 5Z"/>
+    </marker>
+  </defs>
+  <rect width="684" height="556" fill="white"/>
+  <path stroke="#106b65" stroke-width="5" d="M0 2.5H684"/>
+  <text class="title" x="16" y="40" style="text-anchor:start">Harness Engineering</text>
+  <text class="sub" x="16" y="66" style="text-anchor:start">从直接编写软件，到构建能够持续构建软件的系统</text>
+
+  <rect class="plain" x="150" y="89" width="408" height="66" rx="9"/>
+  <text class="head" x="354" y="116">Human Engineers</text>
+  <text class="sub" x="354" y="141">需求 · 决策 · 架构 · 质量标准</text>
+  <path class="wire" marker-end="url(#ink)" d="M354 155V181"/>
+
+  <rect class="agent" x="53" y="183" width="602" height="155" rx="10"/>
+  <text class="head accent" x="354" y="215">Harness Engineering · 智能体支撑体系工程</text>
+  <g class="tool">
+    <rect x="69" y="231" width="184" height="40" rx="6"/>
+    <rect x="262" y="231" width="184" height="40" rx="6"/>
+    <rect x="455" y="231" width="184" height="40" rx="6"/>
+    <rect x="69" y="281" width="184" height="40" rx="6"/>
+    <rect x="262" y="281" width="184" height="40" rx="6"/>
+    <rect x="455" y="281" width="184" height="40" rx="6"/>
+  </g>
+  <text x="161" y="257">知识库与规格</text><text x="354" y="257">工具与权限</text><text x="547" y="257">架构约束</text>
+  <text x="161" y="307">测试与监控</text><text x="354" y="307">运行环境</text><text x="547" y="307">质量规则</text>
+
+  <path class="wire" marker-end="url(#ink)" d="M354 338V361"/>
+  <path class="wire" d="M161 363H547"/>
+  <g stroke="#106b65" stroke-width="1.8" marker-end="url(#teal)">
+    <path d="M161 363V382"/><path d="M354 363V382"/><path d="M547 363V382"/>
+  </g>
+  <g class="agent">
+    <rect x="69" y="384" width="184" height="50" rx="8"/>
+    <rect x="262" y="384" width="184" height="50" rx="8"/>
+    <rect x="455" y="384" width="184" height="50" rx="8"/>
+  </g>
+  <text x="161" y="415">开发 Agent</text><text x="354" y="415">测试 Agent</text><text x="547" y="415">Review Agent</text>
+  <path class="wire" d="M161 434V457H547V434"/>
+  <path class="wire" marker-end="url(#ink)" d="M354 434V479"/>
+  <rect class="plain" x="191" y="481" width="326" height="56" rx="8"/>
+  <text class="head" x="354" y="516">产品交付与使用反馈</text>
+  <path stroke="#106b65" stroke-dasharray="6 4" stroke-width="1.8" marker-end="url(#teal)" fill="none" d="M191 509H17V122H148"/>
+  <text class="accent" x="104" y="498" style="font-size:14px">反馈回到下一轮判断</text>
+</svg>

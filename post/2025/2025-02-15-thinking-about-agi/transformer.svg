@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="684" height="670" viewBox="0 0 684 670" role="img" aria-labelledby="title">
+  <title id="title">Transformer 架构图</title>
+  <style>
+    text { font: 600 17px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; fill:#202d36; text-anchor:middle }
+    .repeat { font:italic 600 18px Georgia,serif; fill:#566771 }
+    .note { font-size:15px; font-weight:400; fill:#334550 }
+    .stack { fill:#f5f8fa; stroke:#c9d7dd; stroke-width:1.4 }
+    .norm { fill:#e3f4f0; stroke:#89bfb4 }
+    .ff { fill:#e8f1f6; stroke:#a5c3d3 }
+    .attention { fill:#fff2d4; stroke:#dfb965 }
+    .token { fill:#fae9e2; stroke:#dfab96 }
+    .wire, .skip { fill:none; stroke:#405f70; stroke-width:1.8; stroke-linejoin:round }
+    .skip { stroke:#106b65; marker-end:url(#teal) }
+    .arrow { marker-end:url(#ink) }
+  </style>
+  <defs>
+    <marker id="ink" markerWidth="5" markerHeight="5" refX="4.7" refY="2.5" orient="auto">
+      <path fill="#405f70" d="M0 0 5 2.5 0 5Z"/>
+    </marker>
+    <marker id="teal" markerWidth="5" markerHeight="5" refX="4.7" refY="2.5" orient="auto">
+      <path fill="#106b65" d="M0 0 5 2.5 0 5Z"/>
+    </marker>
+    <g id="plus" class="wire">
+      <circle r="15" fill="white"/><path d="M-15 0H15M0-15V15"/>
+    </g>
+    <g id="wave" class="wire">
+      <circle r="15" fill="white"/><path d="M-15 0Q-7.5-15 0 0T15 0"/>
+    </g>
+  </defs>
+  <rect width="684" height="670" fill="white"/>
+  <rect class="stack" x="49" y="265" width="260" height="295" rx="24"/>
+  <rect class="stack" x="350" y="110" width="282" height="450" rx="24"/>
+  <text class="repeat" x="23" y="416">6×</text>
+  <text class="repeat" x="657" y="416">6×</text>
+
+  <!-- Source and target embeddings -->
+  <rect class="token" x="92" y="618" width="195" height="44" rx="8"/>
+  <rect class="token" x="386" y="618" width="206" height="44" rx="8"/>
+  <text x="189.5" y="646">源语词向量</text><text x="489" y="646">目标语词向量</text>
+  <use href="#wave" x="94" y="585"/><use href="#wave" x="584" y="585"/>
+  <use href="#plus" x="189.5" y="585"/><use href="#plus" x="489" y="585"/>
+  <text class="note" x="261" y="591">位置编码信息</text>
+  <g class="wire">
+    <path class="arrow" d="M189.5 618V601"/><path class="arrow" d="M489 618V601"/>
+    <path class="arrow" d="M109 585H173"/><path class="arrow" d="M569 585H505"/>
+  </g>
+
+  <!-- Encoder -->
+  <rect class="norm" x="92" y="284" width="195" height="37" rx="7"/>
+  <text x="189.5" y="309">残差&amp;正则</text>
+  <rect class="ff" x="92" y="337" width="195" height="54" rx="8"/>
+  <text x="189.5" y="370">前馈网络</text>
+  <rect class="norm" x="92" y="416" width="195" height="37" rx="7"/>
+  <text x="189.5" y="441">残差&amp;正则</text>
+  <rect class="attention" x="92" y="466" width="195" height="54" rx="8"/>
+  <text x="189.5" y="499">多头自注意力</text>
+  <g class="wire">
+    <path d="M189.5 337V321M189.5 416V391M189.5 466V453"/>
+    <path class="arrow" d="M189.5 570V521"/>
+    <path class="arrow" d="M189.5 537Q135 537 130 521"/>
+  </g>
+  <path class="skip" d="M189.5 404H68V302.5H91"/>
+  <path class="skip" d="M189.5 547H68V434.5H91"/>
+
+  <!-- Decoder and output -->
+  <rect class="token" x="386" y="6" width="206" height="37" rx="7"/>
+  <text x="489" y="31">归一化</text>
+  <rect class="stack" x="386" y="62" width="206" height="37" rx="7"/>
+  <text x="489" y="87">线性变换</text>
+  <rect class="norm" x="386" y="126" width="206" height="37" rx="7"/>
+  <text x="489" y="151">残差&amp;正则</text>
+  <rect class="ff" x="386" y="180" width="206" height="54" rx="8"/>
+  <text x="489" y="213">前馈网络</text>
+  <rect class="norm" x="386" y="260" width="206" height="37" rx="7"/>
+  <text x="489" y="285">残差&amp;正则</text>
+  <rect class="attention" x="386" y="312" width="206" height="54" rx="8"/>
+  <text x="489" y="345">多头编码-解码注意力</text>
+  <rect class="norm" x="386" y="395" width="206" height="37" rx="7"/>
+  <text x="489" y="420">残差&amp;正则</text>
+  <rect class="attention" x="386" y="445" width="206" height="75" rx="8"/>
+  <text x="489" y="477">多头自注意力<tspan x="489" dy="24">（对未来屏蔽）</tspan></text>
+  <g class="wire">
+    <path class="arrow" d="M489 62V44"/>
+    <path class="arrow" d="M489 126V100"/>
+    <path class="arrow" d="M489 180V164"/>
+    <path class="arrow" d="M489 260V235"/>
+    <path d="M489 312V297M489 445V432"/>
+    <path class="arrow" d="M489 570V521"/>
+    <path class="arrow" d="M489 537Q438 537 432 521"/>
+    <path class="arrow" d="M489 537Q540 537 546 521"/>
+    <path class="arrow" d="M189.5 284V246H329V378H489V367"/>
+    <path class="arrow" d="M441 378V367"/>
+    <path class="arrow" d="M489 395V386H537V367"/>
+  </g>
+  <path class="skip" d="M489 247H612V144.5H593"/>
+  <path class="skip" d="M489 386H612V278.5H593"/>
+  <path class="skip" d="M489 547H612V413.5H593"/>
+</svg>
